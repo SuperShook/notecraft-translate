@@ -1,0 +1,746 @@
+{
+ "verdict": "FAIL",
+ "counts": {
+  "PASS": 6,
+  "FAIL": 3,
+  "SKIP": 0
+ },
+ "subject": "产品 ocrpdf.inject",
+ "elapsed_sec": 3.22,
+ "rows": [
+  {
+   "name": "A1_parsers_agree",
+   "status": "FAIL",
+   "detail": {
+    "summary": "4 页中 8 处解析器互不一致、24 处 span 原文缺失、0 个解析器异常",
+    "parsers": [
+     "mupdf",
+     "pdfium",
+     "pypdf",
+     "pdfminer"
+    ],
+    "pages_checked": 4,
+    "first_60_chars_per_parser": {
+     "page0": {
+      "mupdf": "采购合同编号确认无误HT2026-0187 甲方代表签字盖章即日生效 Delivery Date 2026-01-15 ",
+      "pdfium": "",
+      "pypdf": "�� �� �� �� �� �� �� �� �� �� ���������������������� �� �� �",
+      "pdfminer": "采购合同编号确认无误HT2026-0187甲方代表签字盖章即日生效Delivery Date 2026-01-15 单据"
+     },
+     "page1": {
+      "mupdf": "采购合同编号确认无误HT2026-0187 甲方代表签字盖章即日生效 Delivery Date 2026-01-15 ",
+      "pdfium": "",
+      "pypdf": "�� �� �� �� �� �� �� �� �� �� ���������������������� �� �� �",
+      "pdfminer": "采购合同编号确认无误HT2026-0187甲方代表签字盖章即日生效Delivery Date 2026-01-15 单据"
+     },
+     "page2": {
+      "mupdf": "采购合同编号确认无误HT2026-0187 甲方代表签字盖章即日生效 Delivery Date 2026-01-15 ",
+      "pdfium": "",
+      "pypdf": "�� �� �� �� �� �� �� �� �� �� ���������������������� �� �� �",
+      "pdfminer": "采购合同编号确认无误HT2026-0187甲方代表签字盖章即日生效Delivery Date 2026-01-15 单据"
+     },
+     "page3": {
+      "mupdf": "采购合同编号确认无误HT2026-0187 甲方代表签字盖章即日生效 Delivery Date 2026-01-15 ",
+      "pdfium": "",
+      "pypdf": "�� �� �� �� �� �� �� �� �� �� ���������������������� �� �� �",
+      "pdfminer": "采购合同编号确认无误HT2026-0187甲方代表签字盖章即日生效Delivery Date 2026-01-15 单据"
+     }
+    },
+    "mismatches": [
+     {
+      "page": 0,
+      "parser": "pdfium",
+      "expected_len": 64,
+      "actual_len": 0,
+      "expected_head": "采购合同编号确认无误HT2026-0187甲方代表签字盖章即日生效DeliveryDate2026-01-15单据已全部",
+      "actual_head": ""
+     },
+     {
+      "page": 0,
+      "parser": "pypdf",
+      "expected_len": 64,
+      "actual_len": 134,
+      "expected_head": "采购合同编号确认无误HT2026-0187甲方代表签字盖章即日生效DeliveryDate2026-01-15单据已全部",
+      "actual_head": "������������������������������������������������������������"
+     },
+     {
+      "page": 1,
+      "parser": "pdfium",
+      "expected_len": 64,
+      "actual_len": 0,
+      "expected_head": "采购合同编号确认无误HT2026-0187甲方代表签字盖章即日生效DeliveryDate2026-01-15单据已全部",
+      "actual_head": ""
+     },
+     {
+      "page": 1,
+      "parser": "pypdf",
+      "expected_len": 64,
+      "actual_len": 134,
+      "expected_head": "采购合同编号确认无误HT2026-0187甲方代表签字盖章即日生效DeliveryDate2026-01-15单据已全部",
+      "actual_head": "������������������������������������������������������������"
+     },
+     {
+      "page": 2,
+      "parser": "pdfium",
+      "expected_len": 64,
+      "actual_len": 0,
+      "expected_head": "采购合同编号确认无误HT2026-0187甲方代表签字盖章即日生效DeliveryDate2026-01-15单据已全部",
+      "actual_head": ""
+     },
+     {
+      "page": 2,
+      "parser": "pypdf",
+      "expected_len": 64,
+      "actual_len": 134,
+      "expected_head": "采购合同编号确认无误HT2026-0187甲方代表签字盖章即日生效DeliveryDate2026-01-15单据已全部",
+      "actual_head": "������������������������������������������������������������"
+     },
+     {
+      "page": 3,
+      "parser": "pdfium",
+      "expected_len": 64,
+      "actual_len": 0,
+      "expected_head": "采购合同编号确认无误HT2026-0187甲方代表签字盖章即日生效DeliveryDate2026-01-15单据已全部",
+      "actual_head": ""
+     },
+     {
+      "page": 3,
+      "parser": "pypdf",
+      "expected_len": 64,
+      "actual_len": 134,
+      "expected_head": "采购合同编号确认无误HT2026-0187甲方代表签字盖章即日生效DeliveryDate2026-01-15单据已全部",
+      "actual_head": "������������������������������������������������������������"
+     }
+    ],
+    "missing_spans": [
+     {
+      "page": 0,
+      "parser": "pdfium",
+      "span": "采购合同编号确认无误HT2026-0187",
+      "needle_len": 21,
+      "found": ""
+     },
+     {
+      "page": 0,
+      "parser": "pypdf",
+      "span": "采购合同编号确认无误HT2026-0187",
+      "needle_len": 21,
+      "found": "������������������������������������������������������������"
+     },
+     {
+      "page": 0,
+      "parser": "pdfium",
+      "span": "甲方代表签字盖章即日生效",
+      "needle_len": 12,
+      "found": ""
+     },
+     {
+      "page": 0,
+      "parser": "pypdf",
+      "span": "甲方代表签字盖章即日生效",
+      "needle_len": 12,
+      "found": "������������������������������������������������������������"
+     },
+     {
+      "page": 0,
+      "parser": "pdfium",
+      "span": "Delivery Date 2026-01-15 单据已全部核验完成",
+      "needle_len": 31,
+      "found": ""
+     },
+     {
+      "page": 0,
+      "parser": "pypdf",
+      "span": "Delivery Date 2026-01-15 单据已全部核验完成",
+      "needle_len": 31,
+      "found": "������������������������������������������������������������"
+     },
+     {
+      "page": 1,
+      "parser": "pdfium",
+      "span": "采购合同编号确认无误HT2026-0187",
+      "needle_len": 21,
+      "found": ""
+     },
+     {
+      "page": 1,
+      "parser": "pypdf",
+      "span": "采购合同编号确认无误HT2026-0187",
+      "needle_len": 21,
+      "found": "������������������������������������������������������������"
+     },
+     {
+      "page": 1,
+      "parser": "pdfium",
+      "span": "甲方代表签字盖章即日生效",
+      "needle_len": 12,
+      "found": ""
+     },
+     {
+      "page": 1,
+      "parser": "pypdf",
+      "span": "甲方代表签字盖章即日生效",
+      "needle_len": 12,
+      "found": "������������������������������������������������������������"
+     }
+    ],
+    "parser_errors": {}
+   },
+   "subject": "产品 ocrpdf.inject"
+  },
+  {
+   "name": "A2_invisible",
+   "status": "PASS",
+   "detail": {
+    "summary": "4 页灰度直方图逐桶差之和 = 0（文字层真隐形）",
+    "dpi": 110,
+    "histogram_diff_total": 0,
+    "max_pixel_delta": 0,
+    "per_page": [
+     {
+      "page": 0,
+      "pass": true,
+      "histogram_bucket_diff": 0,
+      "max_pixel_delta": 0,
+      "size": "910x1287",
+      "nonempty_buckets_original": 233
+     },
+     {
+      "page": 1,
+      "pass": true,
+      "histogram_bucket_diff": 0,
+      "max_pixel_delta": 0,
+      "size": "1287x910",
+      "nonempty_buckets_original": 233
+     },
+     {
+      "page": 2,
+      "pass": true,
+      "histogram_bucket_diff": 0,
+      "max_pixel_delta": 0,
+      "size": "910x1287",
+      "nonempty_buckets_original": 233
+     },
+     {
+      "page": 3,
+      "pass": true,
+      "histogram_bucket_diff": 0,
+      "max_pixel_delta": 0,
+      "size": "1287x910",
+      "nonempty_buckets_original": 233
+     }
+    ]
+   },
+   "subject": "产品 ocrpdf.inject"
+  },
+  {
+   "name": "A3_size",
+   "status": "PASS",
+   "detail": {
+    "summary": "每页增量 1.46 KB/页（上限 40 KB/页），共 4 页",
+    "bytes_in": 221934,
+    "bytes_out": 227932,
+    "delta_bytes": 5998,
+    "pages_stamped": 4,
+    "kb_per_page": 1.464,
+    "limit_kb_per_page": 40.0,
+    "embedded_font_bytes": 0,
+    "embedded_font_streams": 0,
+    "body_kb_per_page_excluding_font": 1.464,
+    "headroom_kb": 38.536
+   },
+   "subject": "产品 ocrpdf.inject"
+  },
+  {
+   "name": "A4_searchable",
+   "status": "PASS",
+   "detail": {
+    "summary": "12 个 span 全部命中，最大中心误差 4.19 pt（上限 6.0 pt）",
+    "tolerance_pt": 6.0,
+    "spans_checked": 12,
+    "spans_hit": 12,
+    "max_center_error_pt": 4.192,
+    "failures": [],
+    "per_span": [
+     {
+      "page": 0,
+      "span_index": 0,
+      "needle": "采购",
+      "err_pt": 0.36,
+      "outside_span_pt": 0.0,
+      "pass": true,
+      "expected_center": [
+       74.52,
+       125.64
+      ],
+      "found_center": [
+       74.16,
+       125.64
+      ],
+      "hits": 1
+     },
+     {
+      "page": 0,
+      "span_index": 1,
+      "needle": "甲方",
+      "err_pt": 0.36,
+      "outside_span_pt": 0.0,
+      "pass": true,
+      "expected_center": [
+       74.52,
+       294.12
+      ],
+      "found_center": [
+       74.16,
+       294.12
+      ],
+      "hits": 1
+     },
+     {
+      "page": 0,
+      "span_index": 2,
+      "needle": "单据",
+      "err_pt": 4.192,
+      "outside_span_pt": 0.0,
+      "pass": true,
+      "expected_center": [
+       259.15,
+       462.78
+      ],
+      "found_center": [
+       263.34,
+       462.78
+      ],
+      "hits": 1
+     },
+     {
+      "page": 1,
+      "span_index": 0,
+      "needle": "采购",
+      "err_pt": 0.36,
+      "outside_span_pt": 0.0,
+      "pass": true,
+      "expected_center": [
+       91.08,
+       743.0
+      ],
+      "found_center": [
+       91.08,
+       743.36
+      ],
+      "hits": 1
+     },
+     {
+      "page": 1,
+      "span_index": 1,
+      "needle": "甲方",
+      "err_pt": 0.36,
+      "outside_span_pt": 0.0,
+      "pass": true,
+      "expected_center": [
+       210.24,
+       743.0
+      ],
+      "found_center": [
+       210.24,
+       743.36
+      ],
+      "hits": 1
+     },
+     {
+      "page": 1,
+      "span_index": 2,
+      "needle": "单据",
+      "err_pt": 4.192,
+      "outside_span_pt": 0.0,
+      "pass": true,
+      "expected_center": [
+       329.22,
+       558.37
+      ],
+      "found_center": [
+       329.22,
+       554.18
+      ],
+      "hits": 1
+     },
+     {
+      "page": 2,
+      "span_index": 0,
+      "needle": "采购",
+      "err_pt": 0.36,
+      "outside_span_pt": 0.0,
+      "pass": true,
+      "expected_center": [
+       520.48,
+       716.36
+      ],
+      "found_center": [
+       520.84,
+       716.36
+      ],
+      "hits": 1
+     },
+     {
+      "page": 2,
+      "span_index": 1,
+      "needle": "甲方",
+      "err_pt": 0.36,
+      "outside_span_pt": 0.0,
+      "pass": true,
+      "expected_center": [
+       520.48,
+       547.88
+      ],
+      "found_center": [
+       520.84,
+       547.88
+      ],
+      "hits": 1
+     },
+     {
+      "page": 2,
+      "span_index": 2,
+      "needle": "单据",
+      "err_pt": 4.192,
+      "outside_span_pt": 0.0,
+      "pass": true,
+      "expected_center": [
+       335.85,
+       379.22
+      ],
+      "found_center": [
+       331.66,
+       379.22
+      ],
+      "hits": 1
+     },
+     {
+      "page": 3,
+      "span_index": 0,
+      "needle": "采购",
+      "err_pt": 0.36,
+      "outside_span_pt": 0.0,
+      "pass": true,
+      "expected_center": [
+       503.92,
+       99.0
+      ],
+      "found_center": [
+       503.92,
+       98.64
+      ],
+      "hits": 1
+     },
+     {
+      "page": 3,
+      "span_index": 1,
+      "needle": "甲方",
+      "err_pt": 0.36,
+      "outside_span_pt": 0.0,
+      "pass": true,
+      "expected_center": [
+       384.76,
+       99.0
+      ],
+      "found_center": [
+       384.76,
+       98.64
+      ],
+      "hits": 1
+     },
+     {
+      "page": 3,
+      "span_index": 2,
+      "needle": "单据",
+      "err_pt": 4.192,
+      "outside_span_pt": 0.0,
+      "pass": true,
+      "expected_center": [
+       265.78,
+       283.63
+      ],
+      "found_center": [
+       265.78,
+       287.82
+      ],
+      "hits": 1
+     }
+    ]
+   },
+   "subject": "产品 ocrpdf.inject"
+  },
+  {
+   "name": "geometry_matches_pdf",
+   "status": "PASS",
+   "detail": {
+    "summary": "4 页 SpanList 几何与 PDF 实际一致",
+    "problems": []
+   },
+   "subject": "产品 ocrpdf.inject"
+  },
+  {
+   "name": "font_embedded",
+   "status": "FAIL",
+   "detail": {
+    "summary": "1 个嵌入字体的字形轮廓被清空（/OCRPDFText: 0/52 个字形有轮廓），PDFium/Chrome/Edge 将读不到这些文字",
+    "fonts": [
+     {
+      "font_name": "/OCRPDFText",
+      "subset_prefix": false,
+      "embedded_streams": [
+       "/FontFile2"
+      ],
+      "embedded_bytes": 1368,
+      "format": "truetype",
+      "glyphs": 52,
+      "glyphs_with_outline": 0
+     }
+    ],
+    "total_font_descriptors": 1,
+    "fonts_with_stripped_outlines": 1
+   },
+   "subject": "产品 ocrpdf.inject"
+  },
+  {
+   "name": "A5_idempotent",
+   "status": "FAIL",
+   "detail": {
+    "summary": "第二次 pages_skipped=0 / pages_total=4，pages_stamped=4，字节数 227931 -> 228539（+608），重复文字 12 处",
+    "pass1": {
+     "pages_total": 4,
+     "pages_stamped": 4,
+     "pages_skipped": 0,
+     "bytes_in": 221934,
+     "bytes_out": 227931
+    },
+    "pass2": {
+     "pages_total": 4,
+     "pages_stamped": 4,
+     "pages_skipped": 0,
+     "bytes_in": 227931,
+     "bytes_out": 228539
+    },
+    "bytes_pass1": 227931,
+    "bytes_pass2": 228539,
+    "byte_growth": 608,
+    "duplicated_spans": [
+     {
+      "page": 0,
+      "span": "采购合同编号确认无误HT2026-0187",
+      "count": 2
+     },
+     {
+      "page": 0,
+      "span": "甲方代表签字盖章即日生效",
+      "count": 2
+     },
+     {
+      "page": 0,
+      "span": "Delivery Date 2026-01-15 单据已全部",
+      "count": 2
+     },
+     {
+      "page": 1,
+      "span": "采购合同编号确认无误HT2026-0187",
+      "count": 2
+     },
+     {
+      "page": 1,
+      "span": "甲方代表签字盖章即日生效",
+      "count": 2
+     },
+     {
+      "page": 1,
+      "span": "Delivery Date 2026-01-15 单据已全部",
+      "count": 2
+     },
+     {
+      "page": 2,
+      "span": "采购合同编号确认无误HT2026-0187",
+      "count": 2
+     },
+     {
+      "page": 2,
+      "span": "甲方代表签字盖章即日生效",
+      "count": 2
+     },
+     {
+      "page": 2,
+      "span": "Delivery Date 2026-01-15 单据已全部",
+      "count": 2
+     },
+     {
+      "page": 3,
+      "span": "采购合同编号确认无误HT2026-0187",
+      "count": 2
+     }
+    ],
+    "pass2_warnings": []
+   },
+   "subject": "产品 ocrpdf.inject"
+  },
+  {
+   "name": "A6_rotation_origin",
+   "status": "PASS",
+   "detail": {
+    "summary": "8 组（rot×原点）全部通过 A2+A4，最大中心误差 4.19 pt",
+    "tolerance_pt": 6.0,
+    "groups": [
+     {
+      "page": 0,
+      "rotation": 0,
+      "media_box_origin": [
+       0.0,
+       0.0
+      ],
+      "A2_histogram_diff": 0,
+      "A2_pass": true,
+      "A4_max_center_error_pt": 4.192,
+      "A4_misses": [],
+      "A4_pass": true,
+      "pass": true
+     },
+     {
+      "page": 1,
+      "rotation": 0,
+      "media_box_origin": [
+       20.0,
+       20.0
+      ],
+      "A2_histogram_diff": 0,
+      "A2_pass": true,
+      "A4_max_center_error_pt": 4.192,
+      "A4_misses": [],
+      "A4_pass": true,
+      "pass": true
+     },
+     {
+      "page": 2,
+      "rotation": 90,
+      "media_box_origin": [
+       0.0,
+       0.0
+      ],
+      "A2_histogram_diff": 0,
+      "A2_pass": true,
+      "A4_max_center_error_pt": 4.192,
+      "A4_misses": [],
+      "A4_pass": true,
+      "pass": true
+     },
+     {
+      "page": 3,
+      "rotation": 90,
+      "media_box_origin": [
+       20.0,
+       20.0
+      ],
+      "A2_histogram_diff": 0,
+      "A2_pass": true,
+      "A4_max_center_error_pt": 4.192,
+      "A4_misses": [],
+      "A4_pass": true,
+      "pass": true
+     },
+     {
+      "page": 4,
+      "rotation": 180,
+      "media_box_origin": [
+       0.0,
+       0.0
+      ],
+      "A2_histogram_diff": 0,
+      "A2_pass": true,
+      "A4_max_center_error_pt": 4.192,
+      "A4_misses": [],
+      "A4_pass": true,
+      "pass": true
+     },
+     {
+      "page": 5,
+      "rotation": 180,
+      "media_box_origin": [
+       20.0,
+       20.0
+      ],
+      "A2_histogram_diff": 0,
+      "A2_pass": true,
+      "A4_max_center_error_pt": 4.192,
+      "A4_misses": [],
+      "A4_pass": true,
+      "pass": true
+     },
+     {
+      "page": 6,
+      "rotation": 270,
+      "media_box_origin": [
+       0.0,
+       0.0
+      ],
+      "A2_histogram_diff": 0,
+      "A2_pass": true,
+      "A4_max_center_error_pt": 4.192,
+      "A4_misses": [],
+      "A4_pass": true,
+      "pass": true
+     },
+     {
+      "page": 7,
+      "rotation": 270,
+      "media_box_origin": [
+       20.0,
+       20.0
+      ],
+      "A2_histogram_diff": 0,
+      "A2_pass": true,
+      "A4_max_center_error_pt": 4.192,
+      "A4_misses": [],
+      "A4_pass": true,
+      "pass": true
+     }
+    ],
+    "missing_combinations": []
+   },
+   "subject": "产品 ocrpdf.inject"
+  },
+  {
+   "name": "A7_cjk_space",
+   "status": "PASS",
+   "detail": {
+    "summary": "4 条清洗用例全部通过",
+    "cases": [
+     {
+      "input": "合 同 编 号",
+      "expected": "合同编号",
+      "actual": "合同编号",
+      "pass": true,
+      "rule": "CJK 字符之间的空格必须全部删除"
+     },
+     {
+      "input": "PDF 隐形 文字",
+      "expected": "PDF 隐形文字",
+      "actual": "PDF 隐形文字",
+      "pass": true,
+      "rule": "拉丁与 CJK 之间的单个空格保留；CJK 之间的空格删除"
+     },
+     {
+      "input": "  Hello  World  ",
+      "expected": "Hello World",
+      "actual": "Hello World",
+      "pass": true,
+      "rule": "去首尾空白，拉丁单词间保留一个空格"
+     },
+     {
+      "input": "合 同 编 号 HT2026-0187",
+      "expected": "合同编号 HT2026-0187",
+      "actual": "合同编号 HT2026-0187",
+      "pass": true,
+      "rule": "CJK 段内空格删除，CJK 与拉丁交界保留单空格"
+     }
+    ]
+   },
+   "subject": "产品 ocrpdf.ocr"
+  }
+ ]
+}

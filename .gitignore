@@ -1,0 +1,83 @@
+# ===== 构建产物 / 缓存 =====
+build/
+**/build/
+.dart_tool/
+**/.dart_tool/
+.flutter-plugins-dependencies
+.packages
+pubspec.lock.bak
+*.iml
+.idea/
+.vscode/
+
+# 原生构建产物
+**/Pods/
+**/.symlinks/
+**/Flutter/ephemeral/
+**/Flutter/Generated.xcconfig
+**/Flutter/flutter_export_environment.sh
+android/.gradle/
+android/local.properties
+
+# 可执行 / 二进制中间物
+*.exe
+*.dll
+*.so
+*.dylib
+*.pdb
+*.lib
+*.exp
+!third_party/**/pdfium*
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+
+# 临时 / 取证产物（很大，不入库）
+.tmp/
+tmp/
+out/
+dart_probe/
+gui/
+wheels/
+ocr_test/
+$t/
+
+# 日志与临时文件
+*.log
+*.bak
+*.swp
+.DS_Store
+Thumbs.db
+*.pdf.tmp
+
+# 模型权重：用 Git LFS（见 .gitattributes）
+# 注意：flutter_ocr/assets/models/*.onnx 需要入库，由 LFS 托管
+
+# 构建期依赖缓存 / 探测目录（体积巨大，不入库）
+.build/
+.probe/
+.deps/
+.dsh-ops/
+.dsh/
+piplog.txt
+
+# 桌面工具链的临时输出
+*.dmp
+
+# 根目录的一次性探测脚本
+/_poc*.py
+/_tmp_*.py
+/_*.txt
+/_*.json
+
+# Windows 专用 onnxruntime 二进制（macOS/Linux 由插件自动下载）
+toc_app/third_party/onnxruntime/
+
+# 规范要求的临时提交信息文件（不许入库）
+REQ_*.txt
+*.bak
+*.orig

@@ -1,0 +1,28 @@
+name: toc_app
+description: "目录书签 — scan a PDF's table-of-contents pages and write a hierarchical outline plus clickable links."
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.13.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_ocr:
+    path: ../flutter_ocr
+  file_selector: ^1.0.3
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+# Windows 上要 DirectML 加速，必须用仓库内的 flutter_onnxruntime 副本
+# （上游只实现 CPU/CUDA）。其它平台走原版分支，行为不变。
+dependency_overrides:
+  flutter_onnxruntime:
+    path: ../third_party/flutter_onnxruntime
+
+flutter:
+  uses-material-design: true

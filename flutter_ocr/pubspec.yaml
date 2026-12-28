@@ -1,0 +1,46 @@
+name: flutter_ocr
+description: PP-OCRv4 Chinese OCR for Flutter (ONNX Runtime).
+version: 0.1.0
+environment:
+  sdk: ^3.9.0
+dependencies:
+  flutter:
+    sdk: flutter
+  path: ^1.9.0
+  # 用仓库内 vendored 副本：Windows 上加了 DirectML 分支（见 windows/
+  # flutter_onnxruntime_plugin.cpp 的 DIRECT_ML 段），pub 上游没有。
+  flutter_onnxruntime: ^1.9.0
+  image: ^4.3.0
+  ffi: ^2.1.4
+  pdfium_dart: ^0.4.1
+  # PDF 写入（书签 /Outlines + 目录页内链 /Link）只靠这个包，纯 Dart、零 Flutter 依赖。
+  # 许可 Apache-2.0（连带 pdf_cos，同为 Apache-2.0），替代了原先的商业许可写入库。
+  #
+  # 为什么 pin 精确版本而不带 ^：pdf_document / pdf_cos 都是单维护者包
+  # （ben-milanko/dart-pdf），一次小版本就可能改 COS/编辑器语义，而书签与内链的
+  # 写入正确性正是我们依赖它的地方（跨 3 本真书、148+ 条书签、y 翻转换算）——
+  # 升级必须重跑 test/pdf/ 整组（outline / bookmark / marker / incremental）验收，
+  # 不能由 pub 自动滚上去。要升级：改这里的版本号 -> flutter analyze -> 跑
+  # test/pdf/ -> 再合。
+  #
+  # 12.0.0 -> 16.3.0 已按上述流程验收：analyze 零问题、509 测试全过、API 无破坏。
+  # 备选：Apache-2.0 允许 vendor/fork，真出问题可把 12.0.0 源码拉进 third_party/
+  # 自己维护（仓库已有 third_party/flutter_onnxruntime 的先例）。
+  pdf_document: 16.3.0
+  # 直接依赖：pdf_outline_writer.dart 要拿 CosReference（清空重建时逐条
+  # removeOutlineItem）和 CosDictionary（走 /Outlines 根），pdf_document 不
+  # 转出 COS 类型。与 pdf_document 同版本、同维护者，pin 的理由同上。
+  pdf_cos: 16.3.0
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  lints: ^5.0.0
+
+# Windows 上要 DirectML 加速，必须用仓库内的副本（上游只实现 CPU/CUDA）。
+# 其它平台走原版分支，行为不变。
+dependency_overrides:
+  flutter_onnxruntime:
+    path: ../third_party/flutter_onnxruntime
+flutter:
+  assets:
+    - assets/models/

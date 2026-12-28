@@ -1,0 +1,1387 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" />
+  <meta name="readthedocs-addons-api-version" content="1"><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Advanced features &mdash; ocrmypdf 17.13.1 documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=ced7992f"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script type="module">import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11.12.1/dist/mermaid.esm.min.mjs";
+
+
+
+
+
+const initStyles = () => {
+    const defaultStyle = document.createElement('style');
+    defaultStyle.textContent = "pre.mermaid {\n    /* Same as .mermaid-container > pre */\n    display: block;\n    width: 100%;\n}\n\npre.mermaid > svg {\n    /* Same as .mermaid-container > pre > svg */\n    height: 500px;\n    width: 100%;\n    max-width: 100% !important;\n}";
+    document.head.appendChild(defaultStyle);
+
+    const fullscreenStyle = document.createElement('style');
+    fullscreenStyle.textContent = ".mermaid-container {\n    position: relative;\n    display: flex;\n    flex-direction: row;\n    width: 100%;\n}\n\n.mermaid-container > pre {\n    display: block;\n    width: 100%;\n}\n\n.mermaid-container > pre > svg {\n    height: 500px;\n    width: 100%;\n    max-width: 100% !important;\n}\n\n.mermaid-fullscreen-btn {\n    position: absolute;\n    width: 28px;\n    height: 28px;\n    background: rgba(255, 255, 255, 0.95);\n    border: 1px solid rgba(0, 0, 0, 0.3);\n    border-radius: 4px;\n    cursor: pointer;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n    transition: all 0.2s;\n    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);\n    font-size: 14px;\n    line-height: 1;\n    padding: 0;\n    color: #333;\n}\n\n.mermaid-fullscreen-btn:hover {\n    opacity: 100% !important;\n    background: rgba(255, 255, 255, 1);\n    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);\n    transform: scale(1.1);\n}\n\n.mermaid-fullscreen-btn.dark-theme {\n    background: rgba(50, 50, 50, 0.95);\n    border: 1px solid rgba(255, 255, 255, 0.3);\n    color: #e0e0e0;\n}\n\n.mermaid-fullscreen-btn.dark-theme:hover {\n    background: rgba(60, 60, 60, 1);\n    box-shadow: 0 3px 10px rgba(255, 255, 255, 0.2);\n}\n\n.mermaid-fullscreen-modal {\n    display: none;\n    position: fixed !important;\n    top: 0 !important;\n    left: 0 !important;\n    width: 95vw;\n    height: 100vh;\n    background: rgba(255, 255, 255, 0.98);\n    z-index: 9999;\n    padding: 20px;\n    overflow: auto;\n}\n\n.mermaid-fullscreen-modal.dark-theme {\n    background: rgba(0, 0, 0, 0.98);\n}\n\n.mermaid-fullscreen-modal.active {\n    display: flex;\n    align-items: center;\n    justify-content: center;\n}\n\n.mermaid-container-fullscreen {\n    position: relative;\n    width: 95vw;\n    height: 90vh;\n    max-width: 95vw;\n    max-height: 90vh;\n    background: white;\n    border-radius: 8px;\n    padding: 20px;\n    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);\n    overflow: auto;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n}\n\n.mermaid-container-fullscreen.dark-theme {\n    background: #1a1a1a;\n    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.8);\n}\n\n.mermaid-container-fullscreen pre.mermaid {\n    width: 100%;\n    height: 100%;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n}\n\n.mermaid-container-fullscreen .mermaid svg {\n    height: 100% !important;\n    width: 100% !important;\n    cursor: grab;\n}\n\n.mermaid-fullscreen-close {\n    position: fixed !important;\n    top: 20px !important;\n    right: 20px !important;\n    width: 40px;\n    height: 40px;\n    background: rgba(255, 255, 255, 0.95);\n    border: 1px solid rgba(0, 0, 0, 0.2);\n    border-radius: 50%;\n    cursor: pointer;\n    z-index: 10000;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);\n    transition: all 0.2s;\n    font-size: 24px;\n    line-height: 1;\n    color: #333;\n}\n\n.mermaid-fullscreen-close:hover {\n    background: white;\n    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);\n    transform: scale(1.1);\n}\n\n.mermaid-fullscreen-close.dark-theme {\n    background: rgba(50, 50, 50, 0.95);\n    border: 1px solid rgba(255, 255, 255, 0.2);\n    color: #e0e0e0;\n}\n\n.mermaid-fullscreen-close.dark-theme:hover {\n    background: rgba(60, 60, 60, 1);\n    box-shadow: 0 6px 16px rgba(255, 255, 255, 0.2);\n}\n\n.mermaid-fullscreen-modal .mermaid-fullscreen-btn {\n    display: none !important;\n}";
+    document.head.appendChild(fullscreenStyle);
+}
+
+// Detect if page has dark background
+const isDarkTheme = () => {
+    // We use a set of heuristics:
+    // 1. Check for common dark mode classes or attributes
+    // 2. Check computed background color brightness
+    if (document.documentElement.classList.contains('dark') ||
+        document.documentElement.getAttribute('data-theme') === 'dark' ||
+        document.body.classList.contains('dark') ||
+        document.body.getAttribute('data-theme') === 'dark') {
+        // console.log("Dark theme detected via class/attribute");
+        return true;
+    }
+    if (document.documentElement.classList.contains('light') ||
+        document.documentElement.getAttribute('data-theme') === 'light' ||
+        document.body.classList.contains('light') ||
+        document.body.getAttribute('data-theme') === 'light') {
+        // console.log("Light theme detected via class/attribute");
+        return false;
+    }
+    if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        // console.log("Dark theme detected via prefers-color-scheme");
+        return true;
+    }
+    const bgColor = window.getComputedStyle(document.body).backgroundColor;
+    const match = bgColor.match(/rgb\((\d+),\s*(\d+),\s*(\d+)/);
+    if (match) {
+        const r = parseInt(match[1]);
+        const g = parseInt(match[2]);
+        const b = parseInt(match[3]);
+        const brightness = (r * 299 + g * 587 + b * 114) / 1000;
+        // console.log("Background color brightness:", brightness);
+        return brightness < 128;
+    }
+    // console.log("No dark or light theme detected, defaulting to light theme");
+    return false;
+};
+
+let darkTheme = isDarkTheme();
+let modal = null;
+let modalContent = null;
+let previousScrollOffset = [window.scrollX, window.scrollY];
+let _lazyObserver = null;
+let _renderQueue = Promise.resolve();
+let closeModal = () => {};
+
+document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && modal?.classList.contains('active')) {
+        closeModal();
+    }
+});
+
+// Apply d3 zoom to each SVG. Idempotent: an SVG already wrapped is skipped,
+// so this is safe to call both for the initial batch and for diagrams that
+// render lazily once they become visible.
+const addZoomToSvgs = (svgs) => {
+    svgs.each(function() {
+        if (this.getAttribute('data-zoom-applied') === 'true') return;
+        var svg = d3.select(this);
+        svg.html("<g class='wrapper'>" + svg.html() + "</g>");
+        var inner = svg.select("g");
+        var zoom = d3.zoom().on("zoom", function(event) {
+            inner.attr("transform", event.transform);
+        });
+        svg.call(zoom);
+        this.setAttribute('data-zoom-applied', 'true');
+    });
+};
+
+const runMermaid = async (rerun) => {
+    console.log("Running mermaid diagrams, rerun =", rerun);
+    // clear all existing mermaid charts
+    let all_mermaids = document.querySelectorAll(".mermaid");
+
+    if (rerun) {
+        // Disconnect any previous lazy rendering observer
+        if (_lazyObserver) {
+            _lazyObserver.disconnect();
+            _lazyObserver = null;
+        }
+
+        all_mermaids.forEach((el) => {
+            el.removeAttribute('data-mermaid-deferred');
+            el.removeAttribute('data-mermaid-render-failed');
+            if(!el.hasAttribute("data-original-code")) {
+                // store original code
+                // console.log(`Storing original code for first run: `, el.innerHTML);
+                el.setAttribute('data-original-code', el.innerHTML);
+            }
+            if(el.getAttribute("data-processed") === "true") {
+                // remove and restore original
+                el.removeAttribute("data-processed");
+                // console.log(`Restoring original code for re-run: `, el.getAttribute('data-original-code'));
+                el.innerHTML = el.getAttribute('data-original-code');
+            } else {
+                // store original code
+                // console.log(`Storing original code for re-run: `, el.innerHTML);
+                el.setAttribute('data-original-code', el.innerHTML);
+            }
+        });
+
+        // Separate visible and hidden elements. Mermaid's layout engine measures
+        // text dimensions via the DOM, which fails for elements hidden by a parent
+        // (e.g., Reveal.js non-active slides, sphinx-design unopened tabs),
+        // producing broken SVGs. Render visible elements now, defer hidden ones.
+        const visible = [];
+        const hidden = [];
+        all_mermaids.forEach((el) => {
+            // offsetParent is null for display:none ancestors.
+            // getClientRects().length > 0 catches position:fixed elements
+            // (which also have null offsetParent but are still visible).
+            if (el.offsetParent !== null || el.getClientRects().length > 0) {
+                visible.push(el);
+            } else {
+                hidden.push(el);
+                el.setAttribute('data-mermaid-deferred', 'true');
+            }
+        });
+
+        if (visible.length > 0) {
+            try {
+                await mermaid.run({ nodes: visible });
+            } catch (e) {
+                console.error("Mermaid rendering failed:", e);
+            }
+        }
+
+        // Lazily render hidden elements when they become visible.
+        // Uses a promise chain (_renderQueue) to serialize rendering,
+        // since IntersectionObserver may report multiple entries at once
+        // and mermaid.run() is not safe to call concurrently.
+        if (hidden.length > 0) {
+            if (typeof IntersectionObserver === 'undefined') {
+                console.warn("IntersectionObserver not available; hidden mermaid diagrams will not render.");
+            } else {
+                _renderQueue = Promise.resolve();
+                _lazyObserver = new IntersectionObserver((entries) => {
+                    for (const entry of entries) {
+                        if (entry.isIntersecting && entry.target.getAttribute("data-processed") !== "true") {
+                            _lazyObserver.unobserve(entry.target);
+                            const el = entry.target;
+                            _renderQueue = _renderQueue.then(async () => {
+                                try {
+                                    await mermaid.run({ nodes: [el] });
+                                    el.removeAttribute('data-mermaid-deferred');
+                                    // Apply zoom to the now-rendered diagram, matching
+                                    // the decoration visible diagrams receive.
+                                    if (false) {
+                                        addZoomToSvgs(d3.selectAll("").select(function() {
+                                            return this.querySelector("svg");
+                                        }));
+                                    }
+                                } catch (e) {
+                                    console.error("Mermaid deferred rendering failed:", e);
+                                    el.removeAttribute('data-mermaid-deferred');
+                                    el.setAttribute('data-mermaid-render-failed', 'true');
+                                }
+                            });
+                        }
+                    }
+                });
+                hidden.forEach((el) => _lazyObserver.observe(el));
+            }
+        }
+    }
+
+    all_mermaids = document.querySelectorAll(".mermaid");
+    // Exclude deferred (hidden) and render-failed elements from completion checks
+    const mermaids_active = document.querySelectorAll(".mermaid:not([data-mermaid-deferred]):not([data-mermaid-render-failed])");
+    const mermaids_processed = document.querySelectorAll(".mermaid:not([data-mermaid-deferred]):not([data-mermaid-render-failed])[data-processed='true']");
+
+    if (false) {
+        const mermaids_to_add_zoom = 0 === -1 ? mermaids_active.length : 0;
+        if(mermaids_to_add_zoom > 0) {
+            var svgs = d3.selectAll("").select(function() {
+                return this.querySelector("svg");
+            });
+            // Wait until every active (visible) diagram has rendered. Deferred
+            // diagrams are excluded, so a fixed d3_node_count that counts a
+            // hidden diagram no longer loops forever waiting for its SVG.
+            if(mermaids_active.length !== mermaids_processed.length) {
+                setTimeout(() => runMermaid(false), 200);
+                return;
+            }
+            addZoomToSvgs(svgs);
+        }
+    } else if(mermaids_active.length !== mermaids_processed.length) {
+        // Wait for mermaid to process all diagrams
+        setTimeout(() => runMermaid(false), 200);
+        return;
+    }
+
+    // Stop here if not adding fullscreen capability
+    if (!true) return;
+
+    if (modal !== null ) {
+        // Destroy existing modal
+        modal.remove();
+        modal = null;
+        modalContent = null;
+    }
+
+    modal = document.createElement('div');
+    modal.className = 'mermaid-fullscreen-modal' + (darkTheme ? ' dark-theme' : '');
+    modal.setAttribute('role', 'dialog');
+    modal.setAttribute('aria-modal', 'true');
+    modal.setAttribute('aria-label', 'Fullscreen diagram viewer');
+    modal.innerHTML = `
+        <button class="mermaid-fullscreen-close${darkTheme ? ' dark-theme' : ''}" aria-label="Close fullscreen">✕</button>
+        <div class="mermaid-container-fullscreen${darkTheme ? ' dark-theme' : ''}"></div>
+    `;
+    document.body.appendChild(modal);
+
+    modalContent = modal.querySelector('.mermaid-container-fullscreen');
+    const closeBtn = modal.querySelector('.mermaid-fullscreen-close');
+
+    closeModal = () => {
+        modal.classList.remove('active');
+        modalContent.innerHTML = '';
+        document.body.style.overflow = ''
+        window.scrollTo({left: previousScrollOffset[0], top: previousScrollOffset[1], behavior: 'instant'});
+    };
+
+    closeBtn.addEventListener('click', closeModal);
+    modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeModal();
+    });
+    document.querySelectorAll('.mermaid').forEach((mermaidDiv) => {
+        if (mermaidDiv.parentNode.classList.contains('mermaid-container') ||
+            mermaidDiv.closest('.mermaid-fullscreen-modal')) {
+            // Already processed, adjust button class if needed
+            const existingBtn = mermaidDiv.parentNode.querySelector('.mermaid-fullscreen-btn');
+            if (existingBtn) {
+                existingBtn.className = 'mermaid-fullscreen-btn' + (darkTheme ? ' dark-theme' : '');
+            }
+            return;
+        }
+
+        const container = document.createElement('div');
+        container.className = 'mermaid-container';
+        mermaidDiv.parentNode.insertBefore(container, mermaidDiv);
+        container.appendChild(mermaidDiv);
+
+        const fullscreenBtn = document.createElement('button');
+        fullscreenBtn.className = 'mermaid-fullscreen-btn' + (darkTheme ? ' dark-theme' : '');
+        fullscreenBtn.setAttribute('aria-label', 'View diagram in fullscreen');
+        fullscreenBtn.textContent = "\u26f6";
+        fullscreenBtn.style.opacity = "50%";
+
+        // Calculate dynamic position based on diagram's margin and padding
+        const diagramStyle = window.getComputedStyle(mermaidDiv);
+        const marginTop = parseFloat(diagramStyle.marginTop) || 0;
+        const marginRight = parseFloat(diagramStyle.marginRight) || 0;
+        const paddingTop = parseFloat(diagramStyle.paddingTop) || 0;
+        const paddingRight = parseFloat(diagramStyle.paddingRight) || 0;
+        fullscreenBtn.style.top = `${marginTop + paddingTop + 4}px`;
+        fullscreenBtn.style.right = `${marginRight + paddingRight + 4}px`;
+
+        fullscreenBtn.addEventListener('click', () => {
+            previousScrollOffset = [window.scrollX, window.scrollY];
+            const clone = mermaidDiv.cloneNode(true);
+            modalContent.innerHTML = '';
+            modalContent.appendChild(clone);
+
+            const svg = clone.querySelector('svg');
+            if (svg) {
+                svg.removeAttribute('width');
+                svg.removeAttribute('height');
+                svg.style.width = '100%';
+                svg.style.height = 'auto';
+                svg.style.maxWidth = '100%';
+                svg.style.display = 'block';
+
+                if (false) {
+                    setTimeout(() => {
+                        const g = svg.querySelector('g');
+                        if (g) {
+                            var svgD3 = d3.select(svg);
+                            svgD3.html("<g class='wrapper'>" + svgD3.html() + "</g>");
+                            var inner = svgD3.select("g");
+                            var zoom = d3.zoom().on("zoom", function(event) {
+                                inner.attr("transform", event.transform);
+                            });
+                            svgD3.call(zoom);
+                        }
+                    }, 100);
+                }
+            }
+
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        });
+        container.appendChild(fullscreenBtn);
+    });
+};
+
+
+
+const load = async () => {
+    initStyles();
+
+
+    await runMermaid(true);
+
+    const reRunIfThemeChanges = async () => {
+        const newDarkTheme = isDarkTheme();
+        if (newDarkTheme !== darkTheme) {
+            darkTheme = newDarkTheme;
+            console.log("Theme change detected, re-running mermaid with", darkTheme ? "dark" : "default", "theme");
+            await mermaid.initialize(
+                {...{"startOnLoad": false},
+                ...{ darkMode: darkTheme, theme: darkTheme ? "dark" : "default" },
+                }
+            );
+            await runMermaid(true);
+        }
+    };
+
+    // Update theme classes when theme changes
+    const themeObserver = new MutationObserver(reRunIfThemeChanges);
+    themeObserver.observe(document.documentElement, {
+        attributes: true,
+        attributeFilter: ['class', 'style', 'data-theme']
+    });
+    themeObserver.observe(document.body, {
+        attributes: true,
+        attributeFilter: ['class', 'style', 'data-theme']
+    });
+};
+
+
+
+
+
+console.log("Initializing mermaid with", darkTheme ? "dark" : "default", "theme");
+mermaid.initialize(
+    {...{"startOnLoad": false},
+    ...{ darkMode: darkTheme, theme: darkTheme ? "dark" : "default" },
+    }
+);
+
+window.addEventListener("load", load);
+window.runMermaid = runMermaid;</script>
+    <script src="_static/js/theme.js"></script>
+    <script src="_static/js/versions.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Batch processing" href="batch.html" />
+    <link rel="prev" title="OCRmyPDF Docker image {#docker}" href="docker.html" /> 
+<script async type="text/javascript" src="/_/static/javascript/readthedocs-addons.js"></script><meta name="readthedocs-project-slug" content="ocrmypdf" /><meta name="readthedocs-version-slug" content="latest" /><meta name="readthedocs-resolver-filename" content="/advanced.html" /><meta name="readthedocs-http-status" content="200" /></head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            ocrmypdf
+          </a>
+              <div class="switch-menus">
+                <div class="version-switch"></div>
+                <div class="language-switch"></div>
+              </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="introduction.html">Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="releasenotes/index.html">Release notes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="installation.html">Installing OCRmyPDF</a></li>
+<li class="toctree-l1"><a class="reference internal" href="languages.html">Installing additional language packs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="jbig2.html">Installing the JBIG2 encoder</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Usage</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="cookbook.html">Cookbook</a></li>
+<li class="toctree-l1"><a class="reference internal" href="optimizer.html">PDF optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="docker.html">OCRmyPDF Docker image {#docker}</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Advanced features</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#control-of-unpaper">Control of unpaper</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#control-of-ocr-options">Control of OCR options</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#ocr-processing-mode">OCR processing mode</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#when-ocr-is-skipped">When OCR is skipped</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#tagged-pdfs-and-structural-markup">Tagged PDFs and structural markup</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#time-and-image-size-limits">Time and image size limits</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#ocr-for-huge-images">OCR for huge images</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#overriding-default-tesseract">Overriding default tesseract</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#overriding-other-support-programs">Overriding other support programs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#changing-tesseract-configuration-variables">Changing Tesseract configuration variables</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#changing-page-segmentation-mode">Changing page segmentation mode</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#choosing-a-pdf-rasterizer">Choosing a PDF rasterizer</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#changing-the-pdf-renderer">Changing the PDF renderer</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#the-fpdf2-renderer-default">The <code class="docutils literal notranslate"><span class="pre">fpdf2</span></code> renderer (default)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#the-sandwich-renderer">The <code class="docutils literal notranslate"><span class="pre">sandwich</span></code> renderer</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#legacy-renderer-options">Legacy renderer options</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#rendering-and-rasterizing-options">Rendering and rasterizing options</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#color-conversion-strategy">Color conversion strategy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#advanced-ghostscript-tuning">Advanced Ghostscript tuning</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#ghostscript-jpeg-quality-q"><code class="docutils literal notranslate"><span class="pre">--ghostscript-jpeg-quality</span> <span class="pre">Q</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#ghostscript-jpeg-maxdpi-dpi"><code class="docutils literal notranslate"><span class="pre">--ghostscript-jpeg-maxdpi</span> <span class="pre">DPI</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#pdf-a-output-modes">PDF/A output modes</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#non-embedded-fonts-and-pdf-a">Non-embedded fonts and PDF/A</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#speculative-pdf-a-conversion">Speculative PDF/A conversion</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#choosing-the-pdf-a-backend">Choosing the PDF/A backend</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#pdf-a-conversion-flow">PDF/A conversion flow</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#return-code-policy">Return code policy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#changing-temporary-storage-location">Changing temporary storage location</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#debugging-the-intermediate-files">Debugging the intermediate files</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="batch.html">Batch processing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cloud.html">Online deployments</a></li>
+<li class="toctree-l1"><a class="reference internal" href="performance.html">Performance</a></li>
+<li class="toctree-l1"><a class="reference internal" href="pdfsecurity.html">PDF security issues</a></li>
+<li class="toctree-l1"><a class="reference internal" href="errors.html">Common error messages</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Developers</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="api.html">Using the OCRmyPDF API</a></li>
+<li class="toctree-l1"><a class="reference internal" href="plugins.html">Plugins</a></li>
+<li class="toctree-l1"><a class="reference internal" href="apiref.html">API reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="design_notes.html">Design notes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="contributing.html">Contributing guidelines</a></li>
+<li class="toctree-l1"><a class="reference internal" href="maintainers.html">Maintainer notes</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">ocrmypdf</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Advanced features</li>
+      <li class="wy-breadcrumbs-aside">
+              <a href="https://github.com/ocrmypdf/OCRmyPDF/blob/main/docs/advanced.md" class="fa fa-github"> Edit on GitHub</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="advanced-features">
+<h1>Advanced features<a class="headerlink" href="#advanced-features" title="Link to this heading"></a></h1>
+<section id="control-of-unpaper">
+<h2>Control of unpaper<a class="headerlink" href="#control-of-unpaper" title="Link to this heading"></a></h2>
+<p>OCRmyPDF uses <code class="docutils literal notranslate"><span class="pre">unpaper</span></code> to provide the implementation of the
+<code class="docutils literal notranslate"><span class="pre">--clean</span></code> and <code class="docutils literal notranslate"><span class="pre">--clean-final</span></code> arguments.
+<a class="reference external" href="https://github.com/Flameeyes/unpaper/blob/main/doc/basic-concepts.md">unpaper</a>
+provides a variety of image processing filters to improve images.</p>
+<p>By default, OCRmyPDF uses only <code class="docutils literal notranslate"><span class="pre">unpaper</span></code> arguments that were found to
+be safe to use on almost all files without having to inspect every page
+of the file afterwards. This is particularly true when only <code class="docutils literal notranslate"><span class="pre">--clean</span></code>
+is used, since that instructs OCRmyPDF to only clean the image before
+OCR and not the final image.</p>
+<p>However, if you wish to use the more aggressive options in <code class="docutils literal notranslate"><span class="pre">unpaper</span></code>,
+you may use <code class="docutils literal notranslate"><span class="pre">--unpaper-args</span> <span class="pre">'...'</span></code> to override the OCRmyPDF’s defaults
+and forward other arguments to unpaper. This option will forward
+arguments to <code class="docutils literal notranslate"><span class="pre">unpaper</span></code> without any knowledge of what that program
+considers to be valid arguments. The string of arguments must be quoted
+as shown in the examples below. No filename arguments may be included.
+OCRmyPDF will assume it can append input and output filename of
+intermediate images to the <code class="docutils literal notranslate"><span class="pre">--unpaper-args</span></code> string.</p>
+<p>In this example, we tell <code class="docutils literal notranslate"><span class="pre">unpaper</span></code> to expect two pages of text on a
+sheet (image), such as occurs when two facing pages of a book are
+scanned. <code class="docutils literal notranslate"><span class="pre">unpaper</span></code> uses this information to deskew each independently
+and clean up the margins of both.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ocrmypdf<span class="w"> </span>--clean<span class="w"> </span>--clean-final<span class="w"> </span>--unpaper-args<span class="w"> </span><span class="s1">'--layout double'</span><span class="w"> </span>input.pdf<span class="w"> </span>output.pdf
+ocrmypdf<span class="w"> </span>--clean<span class="w"> </span>--clean-final<span class="w"> </span>--unpaper-args<span class="w"> </span><span class="s1">'--layout double --no-noisefilter'</span><span class="w"> </span>input.pdf<span class="w"> </span>output.pdf
+</pre></div>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>Some <code class="docutils literal notranslate"><span class="pre">unpaper</span></code> features will reposition text within the image.
+<code class="docutils literal notranslate"><span class="pre">--clean-final</span></code> is recommended to avoid this issue.</p>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>Some <code class="docutils literal notranslate"><span class="pre">unpaper</span></code> features cause multiple input or output files to be
+consumed or produced. OCRmyPDF requires <code class="docutils literal notranslate"><span class="pre">unpaper</span></code> to consume one
+file and produce one file; errors will result if this assumption is not
+met.</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p><code class="docutils literal notranslate"><span class="pre">unpaper</span></code> uses uncompressed PBM/PGM/PPM files for its intermediate
+files. For large images or documents, it can take a lot of temporary
+disk space.</p>
+</div>
+</section>
+<section id="control-of-ocr-options">
+<h2>Control of OCR options<a class="headerlink" href="#control-of-ocr-options" title="Link to this heading"></a></h2>
+<p>OCRmyPDF provides many features to control the behavior of the OCR
+engine, Tesseract.</p>
+<section id="ocr-processing-mode">
+<h3>OCR processing mode<a class="headerlink" href="#ocr-processing-mode" title="Link to this heading"></a></h3>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 17.0.0: </span>The <code class="docutils literal notranslate"><span class="pre">--mode</span></code> (<code class="docutils literal notranslate"><span class="pre">-m</span></code>) argument consolidates OCR processing options.</p>
+</div>
+<p>OCRmyPDF provides a unified <code class="docutils literal notranslate"><span class="pre">--mode</span></code> argument to control how pages with
+existing text are handled:</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Mode</p></th>
+<th class="head"><p>Behavior</p></th>
+<th class="head"><p>Legacy equivalent</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">default</span></code></p></td>
+<td><p>Error if text is found</p></td>
+<td><p>(no flag)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">force</span></code></p></td>
+<td><p>Rasterize all content and run OCR, keeping hyperlinks</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">--force-ocr</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">force-ocr-no-links</span></code></p></td>
+<td><p>Like <code class="docutils literal notranslate"><span class="pre">force</span></code>, but also discard hyperlinks</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">skip</span></code></p></td>
+<td><p>Skip pages with existing text</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">--skip-text</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">redo</span></code></p></td>
+<td><p>Re-OCR pages, stripping old OCR layer</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">--redo-ocr</span></code></p></td>
+</tr>
+</tbody>
+</table>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Skip pages that already have text</span>
+ocrmypdf<span class="w"> </span>--mode<span class="w"> </span>skip<span class="w"> </span>input.pdf<span class="w"> </span>output.pdf
+<span class="c1"># or equivalently:</span>
+ocrmypdf<span class="w"> </span>-m<span class="w"> </span>skip<span class="w"> </span>input.pdf<span class="w"> </span>output.pdf
+
+<span class="c1"># Force OCR on all pages (rasterizes everything)</span>
+ocrmypdf<span class="w"> </span>--mode<span class="w"> </span>force<span class="w"> </span>input.pdf<span class="w"> </span>output.pdf
+
+<span class="c1"># Re-do OCR, replacing old invisible text</span>
+ocrmypdf<span class="w"> </span>--mode<span class="w"> </span>redo<span class="w"> </span>input.pdf<span class="w"> </span>output.pdf
+</pre></div>
+</div>
+<p>The legacy flags (<code class="docutils literal notranslate"><span class="pre">--force-ocr</span></code>, <code class="docutils literal notranslate"><span class="pre">--skip-text</span></code>, <code class="docutils literal notranslate"><span class="pre">--redo-ocr</span></code>) remain as
+silent aliases for backward compatibility.</p>
+</section>
+<section id="when-ocr-is-skipped">
+<h3>When OCR is skipped<a class="headerlink" href="#when-ocr-is-skipped" title="Link to this heading"></a></h3>
+<p>If a page in a PDF seems to have text, by default OCRmyPDF will exit
+without modifying the PDF. This is to ensure that PDFs that were
+previously OCRed or were “born digital” rather than scanned are not
+processed.</p>
+<p>If <code class="docutils literal notranslate"><span class="pre">--mode</span> <span class="pre">skip</span></code> (or <code class="docutils literal notranslate"><span class="pre">--skip-text</span></code>) is issued, then no image processing or OCR will be
+performed on pages that already have text. The page will be copied to
+the output. This may be useful for documents that contain both “born
+digital” and scanned content, or to use OCRmyPDF to normalize and
+convert to PDF/A regardless of their contents.</p>
+<p>If <code class="docutils literal notranslate"><span class="pre">--mode</span> <span class="pre">redo</span></code> (or <code class="docutils literal notranslate"><span class="pre">--redo-ocr</span></code>) is issued, then a detailed text analysis is performed.
+Text is categorized as either visible or invisible. Invisible text (OCR)
+is stripped out. Then an image of each page is created with visible text
+masked out. The page image is sent for OCR, and any additional text is
+inserted as OCR. If a file contains a mix of text and bitmap images that
+contain text, OCRmyPDF will locate the additional text in images without
+disrupting the existing text. Some PDF OCR solutions render text as
+technically printable or visible in some way, perhaps by drawing it and
+then painting over it. OCRmyPDF cannot distinguish this type of OCR
+text from real text, so it will not be “redone”.</p>
+<p>If <code class="docutils literal notranslate"><span class="pre">--mode</span> <span class="pre">force</span></code> (or <code class="docutils literal notranslate"><span class="pre">--force-ocr</span></code>) is issued, then all pages will be rasterized to
+images, discarding any hidden OCR text, rasterizing any printable
+text, and flattening form fields or interactive objects into their visual
+representation. This is useful for redoing OCR, for fixing OCR text
+with a damaged character map (text is selectable but not searchable),
+and destroying redacted information.</p>
+<p>Hyperlinks (link annotations) are kept, so links to web pages and to other
+places in the document still work in the rasterized output; they are clickable
+areas over the page image. Other annotations are flattened into the image.
+Use <code class="docutils literal notranslate"><span class="pre">--mode</span> <span class="pre">force-ocr-no-links</span></code> to rasterize in the same way but discard the
+hyperlinks too, for example when the link targets themselves are sensitive.</p>
+</section>
+<section id="tagged-pdfs-and-structural-markup">
+<h3>Tagged PDFs and structural markup<a class="headerlink" href="#tagged-pdfs-and-structural-markup" title="Link to this heading"></a></h3>
+<p>Some PDFs carry a logical structure tree (<code class="docutils literal notranslate"><span class="pre">/StructTreeRoot</span></code>), the markup that
+makes a “Tagged PDF” — typically the result of layout analysis or a born-digital
+export. By default OCRmyPDF treats this as a signal that the document may not need
+OCR and exits, in the same way it stops on PDFs that already contain text. Use
+<code class="docutils literal notranslate"><span class="pre">--tagged-pdf-mode</span> <span class="pre">ignore</span></code>, or one of <code class="docutils literal notranslate"><span class="pre">--mode</span> <span class="pre">skip</span></code>/<code class="docutils literal notranslate"><span class="pre">redo</span></code>/<code class="docutils literal notranslate"><span class="pre">force</span></code>, to process
+such a file anyway.</p>
+<p>OCRmyPDF cannot rebuild a structure tree to match newly recognized text. When
+<code class="docutils literal notranslate"><span class="pre">--force-ocr</span></code> rasterizes pages, or <code class="docutils literal notranslate"><span class="pre">--redo-ocr</span></code> strips and rewrites the text layer,
+the structure tree no longer corresponds to the page content, so it is discarded.
+<code class="docutils literal notranslate"><span class="pre">--mode</span> <span class="pre">skip</span></code> leaves text pages untouched, so their structural markup is preserved.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Preservation under <code class="docutils literal notranslate"><span class="pre">--mode</span> <span class="pre">skip</span></code> only holds when the output is not converted to
+PDF/A. PDF/A conversion is performed by Ghostscript, and Ghostscript 10.x discards
+the structure tree during conversion (Ghostscript 9.x preserved it). Because the
+default <code class="docutils literal notranslate"><span class="pre">--output-type</span> <span class="pre">auto</span></code> may fall back to Ghostscript, use
+<code class="docutils literal notranslate"><span class="pre">--output-type</span> <span class="pre">pdf</span></code> if you need to guarantee that a Tagged PDF’s structural markup
+survives. Speculative PDF/A conversion, which does not use Ghostscript,
+sidesteps this issue whenever the file passes pikepdf’s PDF/A validator.</p>
+</div>
+</section>
+<section id="time-and-image-size-limits">
+<h3>Time and image size limits<a class="headerlink" href="#time-and-image-size-limits" title="Link to this heading"></a></h3>
+<p>By default, OCRmyPDF permits tesseract to run for three minutes (180
+seconds) per page. This is usually more than enough time to find all
+text on a reasonably sized page with modern hardware.</p>
+<p>If a page is skipped, it will be inserted without OCR. If preprocessing
+was requested, the preprocessed image layer will be inserted.</p>
+<p>If you want to adjust the amount of time spent on OCR, change
+<code class="docutils literal notranslate"><span class="pre">--tesseract-timeout</span></code>. You can also automatically skip images that
+exceed a certain number of megapixels with <code class="docutils literal notranslate"><span class="pre">--skip-big</span></code>. (A 300 DPI,
+8.5×11” page image is 8.4 megapixels.)</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Allow 300 seconds for OCR; skip any page larger than 50 megapixels</span>
+ocrmypdf<span class="w"> </span>--tesseract-timeout<span class="w"> </span><span class="m">300</span><span class="w"> </span>--skip-big<span class="w"> </span><span class="m">50</span><span class="w"> </span>bigfile.pdf<span class="w"> </span>output.pdf
+</pre></div>
+</div>
+</section>
+<section id="ocr-for-huge-images">
+<h3>OCR for huge images<a class="headerlink" href="#ocr-for-huge-images" title="Link to this heading"></a></h3>
+<p>Tesseract has internal limits on the size
+of images it will process. By default,
+<code class="docutils literal notranslate"><span class="pre">--tesseract-downsample-large-images</span></code> is enabled, and OCRmyPDF will
+downsample images to fit Tesseract limits. (The limits are usually encountered
+only for scanned images of oversized media, such as large maps or blueprints exceeding
+110 cm or 43 inches in either dimension, and at high DPI.) This feature can disabled
+using <code class="docutils literal notranslate"><span class="pre">--no-tesseract-downsample-large-images</span></code>.</p>
+<p><code class="docutils literal notranslate"><span class="pre">--tesseract-downsample-above</span> <span class="pre">Npixels</span></code> adjusts the threshold at which images
+will be downsampled. By default, only images that exceed any of Tesseract’s
+internal limits are downsampled (32767 pixels on either dimension).</p>
+<p>You will also need to set <code class="docutils literal notranslate"><span class="pre">--tesseract-timeout</span></code> high enough to allow
+for processing.</p>
+<p>Only the image sent for OCR is downsampled. The original image is
+preserved.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Allow 600 seconds for OCR on huge images</span>
+ocrmypdf<span class="w"> </span>--tesseract-timeout<span class="w"> </span><span class="m">600</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--tesseract-downsample-large-images<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>bigfile.pdf<span class="w"> </span>output.pdf
+
+<span class="c1"># Downsample images above 5000 pixels on the longest dimension to</span>
+<span class="c1"># 5000 pixels</span>
+ocrmypdf<span class="w"> </span>--tesseract-timeout<span class="w"> </span><span class="m">120</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--tesseract-downsample-large-images<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--tesseract-downsample-above<span class="w"> </span><span class="m">5000</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>bigfile.pdf<span class="w"> </span>output_downsampled_ocr.pdf
+</pre></div>
+</div>
+</section>
+<section id="overriding-default-tesseract">
+<h3>Overriding default tesseract<a class="headerlink" href="#overriding-default-tesseract" title="Link to this heading"></a></h3>
+<p>OCRmyPDF checks the system <code class="docutils literal notranslate"><span class="pre">PATH</span></code> for the <code class="docutils literal notranslate"><span class="pre">tesseract</span></code> binary.</p>
+<p>Some relevant environment variables that influence Tesseract’s behavior
+include:</p>
+<dl class="std envvar">
+<dt class="sig sig-object std" id="envvar-TESSDATA_PREFIX">
+<span class="sig-name descname"><span class="pre">TESSDATA_PREFIX</span></span><a class="headerlink" href="#envvar-TESSDATA_PREFIX" title="Link to this definition"></a></dt>
+<dd><p>Overrides the path to Tesseract’s data files. This can allow
+simultaneous installation of the “best” and “fast” training data
+sets. OCRmyPDF does not manage this environment variable.</p>
+<p>If you point <code class="docutils literal notranslate"><span class="pre">TESSDATA_PREFIX</span></code> at a hand-assembled <code class="docutils literal notranslate"><span class="pre">tessdata</span></code>
+folder (for example, individual <code class="docutils literal notranslate"><span class="pre">.traineddata</span></code> files downloaded
+from tessdata_best), make sure it also contains the <code class="docutils literal notranslate"><span class="pre">configs/</span></code>
+subdirectory with the <code class="docutils literal notranslate"><span class="pre">hocr</span></code> and <code class="docutils literal notranslate"><span class="pre">txt</span></code> files. OCRmyPDF requires
+these; without them Tesseract produces no output. See
+<a class="reference internal" href="errors.html#tesseract-config-missing"><span class="std std-ref">Tesseract cannot open its config file</span></a>.</p>
+</dd></dl>
+
+<dl class="std envvar">
+<dt class="sig sig-object std" id="envvar-OMP_THREAD_LIMIT">
+<span class="sig-name descname"><span class="pre">OMP_THREAD_LIMIT</span></span><a class="headerlink" href="#envvar-OMP_THREAD_LIMIT" title="Link to this definition"></a></dt>
+<dd><p>Controls the number of threads Tesseract will use. OCRmyPDF will
+manage this environment variable if it is not already set.</p>
+</dd></dl>
+
+<p>For example, if you have a development build of Tesseract don’t wish to
+use the system installation, you can launch OCRmyPDF as follows:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>env<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span><span class="nv">PATH</span><span class="o">=</span>/home/user/src/tesseract/api:<span class="nv">$PATH</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span><span class="nv">TESSDATA_PREFIX</span><span class="o">=</span>/home/user/src/tesseract<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>ocrmypdf<span class="w"> </span>input.pdf<span class="w"> </span>output.pdf
+</pre></div>
+</div>
+<p>In this example <code class="docutils literal notranslate"><span class="pre">TESSDATA_PREFIX</span></code> is required to redirect Tesseract to
+an alternate folder for its “tessdata” files.</p>
+</section>
+<section id="overriding-other-support-programs">
+<h3>Overriding other support programs<a class="headerlink" href="#overriding-other-support-programs" title="Link to this heading"></a></h3>
+<p>In addition to tesseract, OCRmyPDF uses the following external binaries:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">gs</span></code> (Ghostscript)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">unpaper</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">pngquant</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">jbig2</span></code></p></li>
+</ul>
+<p>In each case OCRmyPDF will search the <code class="docutils literal notranslate"><span class="pre">PATH</span></code> environment variable to
+locate the binaries. By modifying the <code class="docutils literal notranslate"><span class="pre">PATH</span></code> environment variable, you
+can override the binaries that OCRmyPDF uses.</p>
+</section>
+<section id="changing-tesseract-configuration-variables">
+<h3>Changing Tesseract configuration variables<a class="headerlink" href="#changing-tesseract-configuration-variables" title="Link to this heading"></a></h3>
+<p>You can override Tesseract’s default <a class="reference external" href="https://tesseract-ocr.github.io/tessdoc/tess3/ControlParams.html">control
+parameters</a>
+with a configuration file.</p>
+<p>As an example, this configuration will disable Tesseract’s dictionary
+for current language. Normally the dictionary is helpful for
+interpolating words that are unclear, but it may interfere with OCR if
+the document does not contain many words (for example, a list of part
+numbers).</p>
+<p>Create a file named “no-dict.cfg” with these contents:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">load_system_dawg</span> <span class="mi">0</span>
+<span class="n">language_model_penalty_non_dict_word</span> <span class="mi">0</span>
+<span class="n">language_model_penalty_non_freq_dict_word</span> <span class="mi">0</span>
+</pre></div>
+</div>
+<p>then run ocrmypdf as follows (along with any other desired arguments):</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ocrmypdf<span class="w"> </span>--tesseract-config<span class="w"> </span>no-dict.cfg<span class="w"> </span>input.pdf<span class="w"> </span>output.pdf
+</pre></div>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>Some combinations of control parameters will break Tesseract or break
+assumptions that OCRmyPDF makes about Tesseract’s output.</p>
+</div>
+</section>
+<section id="changing-page-segmentation-mode">
+<h3>Changing page segmentation mode<a class="headerlink" href="#changing-page-segmentation-mode" title="Link to this heading"></a></h3>
+<p>The directive <code class="docutils literal notranslate"><span class="pre">--tesseract-pagesegmode</span> <span class="pre">Nmode</span></code> forwards the desired page segmentation
+mode to Tesseract OCR. The default is 3.</p>
+<p>Page segmentation can improve OCR results when you know that a PDF ought to be
+analyzed a particular way, such as PDFs whose pages contain only a single line of
+text. For the vast majority of users, changing the page segmentation mode will only
+make things worse.</p>
+<p>As of June 2024, the Tesseract page segmentation modes are:</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>ID</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>0</p></td>
+<td><p>Orientation and script detection (OSD) only.</p></td>
+</tr>
+<tr class="row-odd"><td><p>1</p></td>
+<td><p>Automatic page segmentation with OSD.</p></td>
+</tr>
+<tr class="row-even"><td><p>2</p></td>
+<td><p>Automatic page segmentation, but no OSD, or OCR. (not implemented)</p></td>
+</tr>
+<tr class="row-odd"><td><p>3</p></td>
+<td><p>Fully automatic page segmentation, but no OSD. (Default)</p></td>
+</tr>
+<tr class="row-even"><td><p>4</p></td>
+<td><p>Assume a single column of text of variable sizes.</p></td>
+</tr>
+<tr class="row-odd"><td><p>5</p></td>
+<td><p>Assume a single uniform block of vertically aligned text.</p></td>
+</tr>
+<tr class="row-even"><td><p>6</p></td>
+<td><p>Assume a single uniform block of text.</p></td>
+</tr>
+<tr class="row-odd"><td><p>7</p></td>
+<td><p>Treat the image as a single text line.</p></td>
+</tr>
+<tr class="row-even"><td><p>8</p></td>
+<td><p>Treat the image as a single word.</p></td>
+</tr>
+<tr class="row-odd"><td><p>9</p></td>
+<td><p>Treat the image as a single word in a circle.</p></td>
+</tr>
+<tr class="row-even"><td><p>10</p></td>
+<td><p>Treat the image as a single character.</p></td>
+</tr>
+<tr class="row-odd"><td><p>11</p></td>
+<td><p>Sparse text. Find as much text as possible in no particular order.</p></td>
+</tr>
+<tr class="row-even"><td><p>12</p></td>
+<td><p>Sparse text with OSD.</p></td>
+</tr>
+<tr class="row-odd"><td><p>13</p></td>
+<td><p>Raw line. Treat the image as a single text line, bypassing hacks that are Tesseract-specific.</p></td>
+</tr>
+</tbody>
+</table>
+<p>Modes 0, 1, 2, and 12 (all of those that enable orientation and script detection)
+are not compatible with OCRmyPDF, which performs OSD in a separate step from OCR.
+Their use may interfere with <code class="docutils literal notranslate"><span class="pre">--rotate-pages</span></code> and other features.</p>
+<p>It is currently not possible to use advanced Tesseract OCR features, such as creating
+OCR information, when using Tesseract through OCRmyPDF.</p>
+</section>
+</section>
+<section id="choosing-a-pdf-rasterizer">
+<h2>Choosing a PDF rasterizer<a class="headerlink" href="#choosing-a-pdf-rasterizer" title="Link to this heading"></a></h2>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 17.0.0.</span></p>
+</div>
+<p>rasterizing</p>
+<p>: Converting a PDF page to an image for OCR processing.</p>
+<p>OCRmyPDF supports two PDF rasterizers:</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Rasterizer</p></th>
+<th class="head"><p>Package</p></th>
+<th class="head"><p>Advantages</p></th>
+<th class="head"><p>Disadvantages</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>pypdfium2</p></td>
+<td><p>Python package</p></td>
+<td><p>Faster, fewer version issues</p></td>
+<td><p>Requires pypdfium2 package</p></td>
+</tr>
+<tr class="row-odd"><td><p>Ghostscript</p></td>
+<td><p>System binary</p></td>
+<td><p>More widely packaged</p></td>
+<td><p>Version consistency issues, restrictive AGPLv3</p></td>
+</tr>
+</tbody>
+</table>
+<p>The <code class="docutils literal notranslate"><span class="pre">--rasterizer</span></code> argument controls which rasterizer is used:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Automatic selection (default) - prefers pypdfium when available</span>
+ocrmypdf<span class="w"> </span>--rasterizer<span class="w"> </span>auto<span class="w"> </span>input.pdf<span class="w"> </span>output.pdf
+
+<span class="c1"># Force pypdfium2</span>
+ocrmypdf<span class="w"> </span>--rasterizer<span class="w"> </span>pypdfium<span class="w"> </span>input.pdf<span class="w"> </span>output.pdf
+
+<span class="c1"># Force Ghostscript</span>
+ocrmypdf<span class="w"> </span>--rasterizer<span class="w"> </span>ghostscript<span class="w"> </span>input.pdf<span class="w"> </span>output.pdf
+</pre></div>
+</div>
+<p>pypdfium2 is a Python binding for pdfium, the PDF rendering library used
+by Google Chrome and Chromium. It generally produces output identical to
+Ghostscript but with better performance.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>If pypdfium2 is not installed and <code class="docutils literal notranslate"><span class="pre">--rasterizer</span> <span class="pre">pypdfium</span></code> is requested,
+OCRmyPDF will exit with an error. Install it with: <code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">pypdfium2</span></code></p>
+</div>
+</section>
+<section id="changing-the-pdf-renderer">
+<h2>Changing the PDF renderer<a class="headerlink" href="#changing-the-pdf-renderer" title="Link to this heading"></a></h2>
+<p>rendering</p>
+<p>: Creating a new PDF from other data (such as an existing PDF).</p>
+<div class="versionchanged">
+<p><span class="versionmodified changed">Changed in version 17.0.0: </span>The fpdf2 renderer is now the default, replacing the legacy hOCR renderer.</p>
+</div>
+<p>OCRmyPDF uses PDF renderers to create the invisible text layer. The
+renderer may be selected using <code class="docutils literal notranslate"><span class="pre">--pdf-renderer</span></code>. The default is
+<code class="docutils literal notranslate"><span class="pre">auto</span></code> which selects <code class="docutils literal notranslate"><span class="pre">fpdf2</span></code>.</p>
+<section id="the-fpdf2-renderer-default">
+<h3>The <code class="docutils literal notranslate"><span class="pre">fpdf2</span></code> renderer (default)<a class="headerlink" href="#the-fpdf2-renderer-default" title="Link to this heading"></a></h3>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 17.0.0.</span></p>
+</div>
+<p>The fpdf2 renderer creates text layers using the fpdf2 library. It provides:</p>
+<ul class="simple">
+<li><p>Full multilingual support including RTL languages (Arabic, Hebrew, Persian)</p></li>
+<li><p>Accurate text positioning aligned with OCR bounding boxes</p></li>
+<li><p>Improved “Occulta” glyphless font handling:</p>
+<ul>
+<li><p>Zero-width markers are properly handled</p></li>
+<li><p>Double-width CJK characters are properly sized</p></li>
+</ul>
+</li>
+<li><p>Direct OcrElement tree input (no hOCR intermediate format required)</p></li>
+</ul>
+<p>The fpdf2 renderer is the recommended choice for all installations.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The fpdf2 renderer may be slightly slower than the legacy hocrtransform
+renderer for some workloads. This is an area of ongoing optimization.</p>
+</div>
+<p>In both renderers, a text-only layer is rendered and sandwiched (overlaid)
+on to either the original PDF page, or newly rasterized version of the
+original PDF page (when <code class="docutils literal notranslate"><span class="pre">--mode</span> <span class="pre">force</span></code> is used). In this way, loss
+of PDF information is generally avoided. (You may need to disable PDF/A
+conversion and optimization to eliminate all lossy transformations.)</p>
+</section>
+<section id="the-sandwich-renderer">
+<h3>The <code class="docutils literal notranslate"><span class="pre">sandwich</span></code> renderer<a class="headerlink" href="#the-sandwich-renderer" title="Link to this heading"></a></h3>
+<p>The <code class="docutils literal notranslate"><span class="pre">sandwich</span></code> renderer uses Tesseract’s text-only PDF feature,
+which produces a PDF page that lays out the OCR in invisible text.</p>
+<p>Currently some problematic PDF viewers like Mozilla PDF.js and macOS
+Preview have problems with segmenting its text output, and
+mightrunseveralwordstogether. It also does not implement right to left
+fonts (Arabic, Hebrew, Persian). The output of this renderer cannot
+be edited. The sandwich renderer is retained for testing.</p>
+<p>When image preprocessing features like <code class="docutils literal notranslate"><span class="pre">--deskew</span></code> are used, the
+original PDF will be rendered as a full page and the OCR layer will be
+placed on top.</p>
+</section>
+<section id="legacy-renderer-options">
+<h3>Legacy renderer options<a class="headerlink" href="#legacy-renderer-options" title="Link to this heading"></a></h3>
+<p>The <code class="docutils literal notranslate"><span class="pre">hocr</span></code> and <code class="docutils literal notranslate"><span class="pre">hocrdebug</span></code> renderer options are deprecated and
+automatically redirect to <code class="docutils literal notranslate"><span class="pre">fpdf2</span></code>. They will be removed in a future version.</p>
+</section>
+</section>
+<section id="rendering-and-rasterizing-options">
+<h2>Rendering and rasterizing options<a class="headerlink" href="#rendering-and-rasterizing-options" title="Link to this heading"></a></h2>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 14.3.0.</span></p>
+</div>
+<p>The <code class="docutils literal notranslate"><span class="pre">--continue-on-soft-render-error</span></code> option allows OCRmyPDF to
+proceed if a page cannot be rasterized/rendered. This is useful if you are
+trying to get the best possible OCR from a PDF that is not well-formed,
+and you are willing to accept some pages that may not visually match the
+input, and that may not OCR well.</p>
+</section>
+<section id="color-conversion-strategy">
+<h2>Color conversion strategy<a class="headerlink" href="#color-conversion-strategy" title="Link to this heading"></a></h2>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 15.0.0.</span></p>
+</div>
+<p>OCRmyPDF uses Ghostscript to convert PDF to PDF/A. In some cases, this
+conversion requires color conversion. The default strategy is to convert
+using the <code class="docutils literal notranslate"><span class="pre">LeaveColorUnchanged</span></code> strategy, which preserves the original
+color space wherever possible (some rare color spaces might still be
+converted).</p>
+<p>Usually document scanners produce PDFs in the sRGB color space, and do
+not need to be converted, so the default strategy is appropriate.</p>
+<p>Suppose that you have a document that was prepared for professional
+printing in a Separation or CMYK color space, and text was converted to
+curves. In this case, you may want to use a different color conversion
+strategy. The <code class="docutils literal notranslate"><span class="pre">--color-conversion-strategy</span></code> option allows you to select a
+different strategy, such as <code class="docutils literal notranslate"><span class="pre">RGB</span></code>.</p>
+</section>
+<section id="advanced-ghostscript-tuning">
+<h2>Advanced Ghostscript tuning<a class="headerlink" href="#advanced-ghostscript-tuning" title="Link to this heading"></a></h2>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 17.5.0.</span></p>
+</div>
+<p>OCRmyPDF intentionally hides most Ghostscript controls because Ghostscript
+is a legacy code path. The preferred PDF/A pipeline in v17+ uses pypdfium2
+as the rasterizer and pikepdf’s PDF/A validator to check speculative PDF/A output, with
+Ghostscript reserved as a fallback for PDFs that cannot be made compliant
+without it. OCRmyPDF’s separate optimizer (controlled by <code class="docutils literal notranslate"><span class="pre">--optimize</span></code>,
+<code class="docutils literal notranslate"><span class="pre">--jpeg-quality</span></code>, <code class="docutils literal notranslate"><span class="pre">--png-quality</span></code>, etc.) is the supported way to shrink
+output PDFs: it gives consistent results across input files, and isolates
+Ghostscript so it can focus on producing a PDF/A with as few image
+transformations as possible.</p>
+<p>The two options below are exposed for advanced users who want to tune
+Ghostscript’s intermediate PDF/A output directly. Most users will get
+more predictable results from the optimizer.</p>
+<section id="ghostscript-jpeg-quality-q">
+<h3><code class="docutils literal notranslate"><span class="pre">--ghostscript-jpeg-quality</span> <span class="pre">Q</span></code><a class="headerlink" href="#ghostscript-jpeg-quality-q" title="Link to this heading"></a></h3>
+<p>Sets Ghostscript’s <code class="docutils literal notranslate"><span class="pre">-dJPEGQ</span></code> switch for images that Ghostscript chooses
+to recompress to JPEG while building a PDF/A. <code class="docutils literal notranslate"><span class="pre">Q=0</span></code> requests maximum
+compression and <code class="docutils literal notranslate"><span class="pre">Q=100</span></code> requests best quality; if the flag is omitted,
+OCRmyPDF passes <code class="docutils literal notranslate"><span class="pre">95</span></code> (the historical default). This only affects images
+Ghostscript transcodes — existing JPEGs pass through unchanged on modern
+Ghostscript releases. For end-to-end JPEG quality tuning, prefer
+<code class="docutils literal notranslate"><span class="pre">--jpeg-quality</span></code>, which is implemented by the OCRmyPDF optimizer and is
+applied independently of whatever Ghostscript decides to do.</p>
+<p>Note: setting both <code class="docutils literal notranslate"><span class="pre">--ghostscript-jpeg-quality</span></code> and <code class="docutils literal notranslate"><span class="pre">--jpeg-quality</span></code> can
+result in double JPEG recompression, since the optimizer may re-encode
+images that Ghostscript already recompressed. This can degrade quality
+in subtle ways.</p>
+</section>
+<section id="ghostscript-jpeg-maxdpi-dpi">
+<h3><code class="docutils literal notranslate"><span class="pre">--ghostscript-jpeg-maxdpi</span> <span class="pre">DPI</span></code><a class="headerlink" href="#ghostscript-jpeg-maxdpi-dpi" title="Link to this heading"></a></h3>
+<p>Enables Ghostscript’s image downsampling and caps color, grayscale, and
+monochrome image resolution to <code class="docutils literal notranslate"><span class="pre">DPI</span></code>. The downsample threshold is set to
+<code class="docutils literal notranslate"><span class="pre">1.0</span></code>, so any image whose effective DPI exceeds the cap will be
+downsampled.</p>
+<p>Reducing JPEG quality is almost always a better trade than downsampling
+at the same compression budget: a 400 DPI JPEG at modest quality usually
+looks much better than a 200 DPI JPEG, because the JPEG codec can spend
+bits where they count. Downsampling is also dangerous for PDFs that
+combine a low-resolution color image with a high-resolution monochrome
+mask — capping the mask resolution can produce visible quality loss.
+For these reasons, prefer <code class="docutils literal notranslate"><span class="pre">--jpeg-quality</span></code> over <code class="docutils literal notranslate"><span class="pre">--ghostscript-jpeg-maxdpi</span></code>
+unless you specifically want to force a hard DPI cap.</p>
+<p>Example:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ocrmypdf<span class="w"> </span>--output-type<span class="w"> </span>pdfa<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--ghostscript-jpeg-quality<span class="w"> </span><span class="m">80</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--ghostscript-jpeg-maxdpi<span class="w"> </span><span class="m">150</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span><span class="k">in</span>.pdf<span class="w"> </span>out.pdf
+</pre></div>
+</div>
+<p>These options only take effect when Ghostscript is invoked for PDF/A
+conversion (<code class="docutils literal notranslate"><span class="pre">--output-type</span> <span class="pre">pdfa</span></code>, <code class="docutils literal notranslate"><span class="pre">pdfa-1</span></code>, <code class="docutils literal notranslate"><span class="pre">pdfa-2</span></code>, or <code class="docutils literal notranslate"><span class="pre">pdfa-3</span></code>, or
+when <code class="docutils literal notranslate"><span class="pre">--output-type</span> <span class="pre">auto</span></code> falls back to Ghostscript).</p>
+</section>
+</section>
+<section id="pdf-a-output-modes">
+<h2>PDF/A output modes<a class="headerlink" href="#pdf-a-output-modes" title="Link to this heading"></a></h2>
+<div class="versionchanged">
+<p><span class="versionmodified changed">Changed in version 17.0.0: </span>The default <code class="docutils literal notranslate"><span class="pre">--output-type</span></code> is now <code class="docutils literal notranslate"><span class="pre">auto</span></code> instead of <code class="docutils literal notranslate"><span class="pre">pdfa</span></code>.</p>
+</div>
+<p>OCRmyPDF can produce PDF/A compliant output for long-term archival. The
+<code class="docutils literal notranslate"><span class="pre">--output-type</span></code> argument controls PDF/A conversion:</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Output type</p></th>
+<th class="head"><p>Behavior</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">auto</span></code></p></td>
+<td><p>Best-effort PDF/A without requiring Ghostscript (default)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">pdfa</span></code></p></td>
+<td><p>PDF/A-2b via Ghostscript</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">pdfa-1</span></code></p></td>
+<td><p>PDF/A-1b via Ghostscript</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">pdfa-2</span></code></p></td>
+<td><p>PDF/A-2b via Ghostscript (same as <code class="docutils literal notranslate"><span class="pre">pdfa</span></code>)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">pdfa-3</span></code></p></td>
+<td><p>PDF/A-3b via Ghostscript</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">pdf</span></code></p></td>
+<td><p>Standard PDF, no PDF/A conversion</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">none</span></code></p></td>
+<td><p>No output file (useful with <code class="docutils literal notranslate"><span class="pre">--sidecar</span></code>)</p></td>
+</tr>
+</tbody>
+</table>
+<section id="non-embedded-fonts-and-pdf-a">
+<h3>Non-embedded fonts and PDF/A<a class="headerlink" href="#non-embedded-fonts-and-pdf-a" title="Link to this heading"></a></h3>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 17.8.0: </span>OCRmyPDF now refuses to corrupt non-embedded CID text layers during PDF/A
+conversion.</p>
+</div>
+<p>PDF/A requires every font to be embedded. If your input already has a text
+layer that uses <em>non-embedded</em> CID fonts — most commonly a CJK
+(Chinese-Japanese-Korean) OCR layer
+produced by Adobe Acrobat, which relies on the reader’s system fonts —
+Ghostscript would have to substitute and re-embed a replacement font to make
+the file PDF/A. For CID-keyed (CJK) fonts this routinely corrupts the
+character-to-Unicode mapping, so the text silently becomes garbage or stops
+being searchable even though the page still <em>looks</em> correct.</p>
+<p>Rather than emit corrupted output, OCRmyPDF detects this situation and:</p>
+<ul class="simple">
+<li><p>with <code class="docutils literal notranslate"><span class="pre">--output-type</span> <span class="pre">auto</span></code> (the default), produces a regular PDF instead of
+PDF/A, preserving the existing text layer exactly;</p></li>
+<li><p>with an explicit <code class="docutils literal notranslate"><span class="pre">--output-type</span> <span class="pre">pdfa</span></code> (or <code class="docutils literal notranslate"><span class="pre">pdfa-1</span></code>/<code class="docutils literal notranslate"><span class="pre">pdfa-2</span></code>/<code class="docutils literal notranslate"><span class="pre">pdfa-3</span></code>), stops
+with an error.</p></li>
+</ul>
+<p>This is a Ghostscript limitation that OCRmyPDF cannot repair, because a
+non-embedded font cannot be made PDF/A-compliant without re-embedding it. To
+keep the existing text layer, use <code class="docutils literal notranslate"><span class="pre">--output-type</span> <span class="pre">pdf</span></code>. To produce PDF/A anyway,
+re-run OCR with <code class="docutils literal notranslate"><span class="pre">--force-ocr</span></code>, which discards the original text layer and
+rebuilds it with embedded fonts. Text layers whose fonts are <em>already embedded</em>
+are converted to PDF/A normally.</p>
+</section>
+<section id="speculative-pdf-a-conversion">
+<h3>Speculative PDF/A conversion<a class="headerlink" href="#speculative-pdf-a-conversion" title="Link to this heading"></a></h3>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 17.0.0.</span></p>
+</div>
+<div class="versionchanged">
+<p><span class="versionmodified changed">Changed in version 17.13.0: </span>Speculative conversion is checked by pikepdf’s PDF/A validator
+(<code class="docutils literal notranslate"><span class="pre">pikepdf.pdfa</span></code>) instead of veraPDF, so it no longer depends on veraPDF
+being installed, and it now works for PDF/A-1b as well as PDF/A-2b and
+PDF/A-3b.</p>
+</div>
+<p>For all PDF/A output types, including the default <code class="docutils literal notranslate"><span class="pre">--output-type</span> <span class="pre">auto</span></code>,
+OCRmyPDF first attempts a fast “speculative” PDF/A conversion that avoids
+Ghostscript when possible:</p>
+<ol class="arabic simple">
+<li><p>Using <code class="docutils literal notranslate"><span class="pre">pikepdf.pdfa</span></code>, OCRmyPDF replaces the output intents with an sRGB ICC
+profile, removes image interpolation flags, removes annotations that are
+hidden or not viewable (as Ghostscript does, with a warning) and sets the
+Print flag on the others, adds the <code class="docutils literal notranslate"><span class="pre">/CIDSet</span></code> that PDF/A-1 requires
+for subset CID fonts, removes XMP metadata properties that PDF/A does not
+permit, and adds the PDF/A identification to the XMP metadata.</p></li>
+<li><p>pikepdf’s PDF/A validator checks the file as written, and OCRmyPDF
+checks the final output file again after its metadata and optimization
+steps, which rewrite it.</p></li>
+<li><p>If validation passes, Ghostscript is skipped entirely.</p></li>
+<li><p>If validation fails, OCRmyPDF falls back to Ghostscript.</p></li>
+</ol>
+<p>pikepdf’s validator is deliberately conservative: it approves only
+constructs it recognizes and knows to conform. A file with a violation
+fails; a file containing constructs the validator does not check is <em>not
+checked</em>, which OCRmyPDF also treats as a reason to use Ghostscript. It is
+not a replacement for a reference PDF/A validator such as veraPDF. Run
+<code class="docutils literal notranslate"><span class="pre">ocrmypdf</span> <span class="pre">-v1</span></code> to see why a file was not approved. See pikepdf’s
+documentation of <code class="docutils literal notranslate"><span class="pre">pikepdf.pdfa</span></code> for what the validator covers.</p>
+<p>This fast path avoids some Ghostscript limitations (such as image
+transcoding) and is used whenever it can produce valid PDF/A. When it
+cannot, because the input needs real conversion (for example, fonts that
+are not embedded, or transparency in PDF/A-1), <code class="docutils literal notranslate"><span class="pre">auto</span></code> falls back to
+Ghostscript so that it still produces PDF/A by default, matching OCRmyPDF 16
+and earlier. If even Ghostscript cannot safely produce PDF/A, <code class="docutils literal notranslate"><span class="pre">auto</span></code> outputs
+a regular PDF instead of failing.</p>
+</section>
+<section id="choosing-the-pdf-a-backend">
+<h3>Choosing the PDF/A backend<a class="headerlink" href="#choosing-the-pdf-a-backend" title="Link to this heading"></a></h3>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 17.13.0.</span></p>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">--pdfa-backend</span></code> selects how PDF/A is produced:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">auto</span></code> (the default) tries speculative conversion first and falls back to
+Ghostscript, as described above.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">internal</span></code> uses speculative conversion only and never uses Ghostscript to
+make PDF/A. JPEG images pass through unchanged and the result is checked
+by pikepdf’s validator. If the validator does not approve the file,
+<code class="docutils literal notranslate"><span class="pre">--output-type</span> <span class="pre">pdfa</span></code> (or <code class="docutils literal notranslate"><span class="pre">pdfa-1</span></code>, <code class="docutils literal notranslate"><span class="pre">pdfa-2</span></code>, <code class="docutils literal notranslate"><span class="pre">pdfa-3</span></code>) fails with exit
+code 10 (<code class="docutils literal notranslate"><span class="pre">pdfa_conversion_failed</span></code>) and logs the validator’s findings;
+<code class="docutils literal notranslate"><span class="pre">--output-type</span> <span class="pre">auto</span></code> outputs a regular PDF instead. Ghostscript need not
+be installed for PDF/A output.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ghostscript</span></code> always converts with Ghostscript, which re-encodes images
+and converts colours as needed, and requires Ghostscript to be installed.</p></li>
+</ul>
+<p>The options that only Ghostscript applies, <code class="docutils literal notranslate"><span class="pre">--pdfa-image-compression</span></code>
+(other than <code class="docutils literal notranslate"><span class="pre">auto</span></code>), <code class="docutils literal notranslate"><span class="pre">--ghostscript-jpeg-quality</span></code> and
+<code class="docutils literal notranslate"><span class="pre">--ghostscript-jpeg-maxdpi</span></code>, select the Ghostscript backend when
+<code class="docutils literal notranslate"><span class="pre">--pdfa-backend</span></code> is <code class="docutils literal notranslate"><span class="pre">auto</span></code>, and are an error with <code class="docutils literal notranslate"><span class="pre">--pdfa-backend</span> <span class="pre">internal</span></code>.
+OCRmyPDF does no colour conversion of its own, so the same applies to
+<code class="docutils literal notranslate"><span class="pre">--color-conversion-strategy</span></code> <code class="docutils literal notranslate"><span class="pre">CMYK</span></code>, <code class="docutils literal notranslate"><span class="pre">Gray</span></code> and <code class="docutils literal notranslate"><span class="pre">UseDeviceIndependentColor</span></code>;
+<code class="docutils literal notranslate"><span class="pre">LeaveColorUnchanged</span></code> (the default) and <code class="docutils literal notranslate"><span class="pre">RGB</span></code> need no conversion in any file
+pikepdf’s validator approves, so they work with every backend.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># PDF/A without Ghostscript, or fail</span>
+ocrmypdf<span class="w"> </span>--output-type<span class="w"> </span>pdfa<span class="w"> </span>--pdfa-backend<span class="w"> </span>internal<span class="w"> </span>input.pdf<span class="w"> </span>output.pdf
+
+<span class="c1"># PDF/A from Ghostscript, as in OCRmyPDF 16 and earlier</span>
+ocrmypdf<span class="w"> </span>--output-type<span class="w"> </span>pdfa<span class="w"> </span>--pdfa-backend<span class="w"> </span>ghostscript<span class="w"> </span>input.pdf<span class="w"> </span>output.pdf
+</pre></div>
+</div>
+</section>
+<section id="pdf-a-conversion-flow">
+<h3>PDF/A conversion flow<a class="headerlink" href="#pdf-a-conversion-flow" title="Link to this heading"></a></h3>
+<p>The following diagram illustrates the PDF/A conversion decision tree:</p>
+<pre  class="mermaid">
+        flowchart TD
+    A[Start] --&gt; B{--output-type?}
+    B --&gt;|pdf| C[Output standard PDF]
+    B --&gt;|pdfa/pdfa-N/auto| G{--pdfa-backend?}
+    G --&gt;|auto/internal| E[Attempt speculative conversion]
+    G --&gt;|ghostscript| D
+
+    E --&gt; F[&quot;Repair and declare PDF/A (pikepdf)&quot;]
+    F --&gt; I[Validate with pikepdf]
+
+    I --&gt; J{Validation passed?}
+    J --&gt;|Yes| K[Output PDF/A - Ghostscript skipped]
+    J --&gt;|No, internal + pdfa| Y[Error: PDF/A conversion failed]
+    J --&gt;|No, internal + auto| L
+    J --&gt;|No, auto backend| H{Ghostscript available?}
+
+    H --&gt;|Yes| D[Ghostscript PDF/A conversion]
+    H --&gt;|No, auto| L[Output standard PDF]
+    H --&gt;|No, pdfa| X[Error: Ghostscript required]
+
+    D --&gt; N[Output PDF/A]
+
+    style K fill:#90EE90
+    style N fill:#90EE90
+    style L fill:#FFB6C1
+    </pre><div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p><strong>Breaking change:</strong> If Ghostscript is not installed and the file does not
+pass speculative conversion, <code class="docutils literal notranslate"><span class="pre">--output-type</span> <span class="pre">auto</span></code> will produce a standard
+PDF instead of PDF/A. This is a change from previous versions where
+Ghostscript was required and PDF/A was always produced.</p>
+</div>
+</section>
+</section>
+<section id="return-code-policy">
+<h2>Return code policy<a class="headerlink" href="#return-code-policy" title="Link to this heading"></a></h2>
+<p>OCRmyPDF writes all messages to <code class="docutils literal notranslate"><span class="pre">stderr</span></code>. <code class="docutils literal notranslate"><span class="pre">stdout</span></code> is reserved for
+piping output files. <code class="docutils literal notranslate"><span class="pre">stdin</span></code> is reserved for piping input files.</p>
+<p>The return codes generated by the OCRmyPDF are considered part of the
+stable user interface. They may be imported from
+<code class="docutils literal notranslate"><span class="pre">ocrmypdf.exceptions</span></code>.</p>
+<table class="docutils align-default" id="id1">
+<caption><span class="caption-text">Return codes</span><a class="headerlink" href="#id1" title="Link to this table"></a></caption>
+<colgroup>
+<col style="width: 5.0%" />
+<col style="width: 35.0%" />
+<col style="width: 60.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Code</p></th>
+<th class="head"><p>Name</p></th>
+<th class="head"><p>Interpretation</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>0</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ExitCode.ok</span></code></p></td>
+<td><p>Everything worked as expected.</p></td>
+</tr>
+<tr class="row-odd"><td><p>1</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ExitCode.bad_args</span></code></p></td>
+<td><p>Invalid arguments, exited with an error.</p></td>
+</tr>
+<tr class="row-even"><td><p>2</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ExitCode.input_file</span></code></p></td>
+<td><p>The input file does not seem to be a valid PDF.</p></td>
+</tr>
+<tr class="row-odd"><td><p>3</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ExitCode.missing_dependency</span></code></p></td>
+<td><p>An external program required by OCRmyPDF is missing.</p></td>
+</tr>
+<tr class="row-even"><td><p>4</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ExitCode.invalid_output_pdf</span></code></p></td>
+<td><p>An output file was created, but it does not seem to be a valid PDF. The file will be available.</p></td>
+</tr>
+<tr class="row-odd"><td><p>5</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ExitCode.file_access_error</span></code></p></td>
+<td><p>The user running OCRmyPDF does not have sufficient permissions to read the input file and write the output file.</p></td>
+</tr>
+<tr class="row-even"><td><p>6</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ExitCode.already_done_ocr</span></code></p></td>
+<td><p>The file already appears to contain text so it may not need OCR. See output message.</p></td>
+</tr>
+<tr class="row-odd"><td><p>7</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ExitCode.child_process_error</span></code></p></td>
+<td><p>An error occurred in an external program (child process) and OCRmyPDF cannot continue.</p></td>
+</tr>
+<tr class="row-even"><td><p>8</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ExitCode.encrypted_pdf</span></code></p></td>
+<td><p>The input PDF is encrypted. OCRmyPDF does not read encrypted PDFs. Use another program such as <code class="docutils literal notranslate"><span class="pre">qpdf</span></code> to remove encryption.</p></td>
+</tr>
+<tr class="row-odd"><td><p>9</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ExitCode.invalid_config</span></code></p></td>
+<td><p>A custom configuration file was forwarded to Tesseract using <code class="docutils literal notranslate"><span class="pre">--tesseract-config</span></code>, and Tesseract rejected this file.</p></td>
+</tr>
+<tr class="row-even"><td><p>10</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ExitCode.pdfa_conversion_failed</span></code></p></td>
+<td><p>A valid PDF was created, PDF/A conversion failed. The file will be available.</p></td>
+</tr>
+<tr class="row-odd"><td><p>15</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ExitCode.other_error</span></code></p></td>
+<td><p>Some other error occurred.</p></td>
+</tr>
+<tr class="row-even"><td><p>130</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ExitCode.ctrl_c</span></code></p></td>
+<td><p>The program was interrupted by pressing Ctrl+C.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="changing-temporary-storage-location">
+<span id="tmpdir"></span><h2>Changing temporary storage location<a class="headerlink" href="#changing-temporary-storage-location" title="Link to this heading"></a></h2>
+<p>OCRmyPDF generates many temporary files during processing.</p>
+<p>To change where temporary files are stored, change the <code class="docutils literal notranslate"><span class="pre">TMPDIR</span></code>
+environment variable for ocrmypdf’s environment. (Python’s
+<code class="docutils literal notranslate"><span class="pre">tempfile.gettempdir()</span></code> returns the root directory in which temporary
+files will be stored.) For example, one could redirect <code class="docutils literal notranslate"><span class="pre">TMPDIR</span></code> to a
+large RAM disk to avoid wear on HDD/SSD and potentially improve
+performance.</p>
+<p>On Windows, the <code class="docutils literal notranslate"><span class="pre">TEMP</span></code> environment variable is used instead.</p>
+</section>
+<section id="debugging-the-intermediate-files">
+<h2>Debugging the intermediate files<a class="headerlink" href="#debugging-the-intermediate-files" title="Link to this heading"></a></h2>
+<p>OCRmyPDF normally saves its intermediate results to a temporary folder
+and deletes this folder when it exits, whether it succeeded or failed.</p>
+<p>If the <code class="docutils literal notranslate"><span class="pre">--keep-temporary-files</span></code> (<code class="docutils literal notranslate"><span class="pre">-k</span></code>) argument is issued on the
+command line, OCRmyPDF will keep the temporary folder and print the location,
+whether it succeeded or failed. An example message is:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>Temporary working files retained at:
+/tmp/ocrmypdf.io.u20wpz07
+</pre></div>
+</div>
+<p>When OCRmyPDF is launched as a snap, this corresponds to the snap filesystem, for instance:</p>
+<blockquote>
+<div><p>/tmp/snap-private-tmp/snap.ocrmypdf/tmp/ocrmypdf.io.u20wpz07</p>
+</div></blockquote>
+<p>The organization of this folder is an implementation detail and subject
+to change between releases. However the general organization is that
+working files on a per page basis have the page number as a prefix
+(starting with page 1), an infix indicates the processing stage, and a
+suffix indicates the file type. Some important files include:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">_rasterize.png</span></code> - what the input page looks like</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">_ocr.png</span></code> - the file that is sent to Tesseract for OCR; depending
+on arguments this may differ from the presentation image</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">_pp_deskew.png</span></code> - the image, after deskewing</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">_pp_clean.png</span></code> - the image, after cleaning with unpaper</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">_ocr_hocr.pdf</span></code> - the OCR file; appears as a blank page with invisible
+text embedded</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">_ocr_hocr.txt</span></code> - the OCR text (not necessarily all text on the page,
+if the page is mixed format)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">fix_docinfo.pdf</span></code> - a temporary file created to fix the PDF DocumentInfo
+data structure</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">graft_layers.pdf</span></code> - the rendered PDF with OCR layers grafted on</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">pdfa.pdf</span></code> - <code class="docutils literal notranslate"><span class="pre">graft_layers.pdf</span></code> after conversion to PDF/A</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">pdfa.ps</span></code> - a PostScript file used by Ghostscript for PDF/A conversion</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">optimize.pdf</span></code> - the PDF generated before optimization</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">optimize.out.pdf</span></code> - the PDF generated by optimization</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">origin</span></code> - the input file</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">origin.pdf</span></code> - the input file or the input image converted to PDF</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">images/*</span></code> - images extracted during the optimization process; here
+the prefix indicates a PDF object ID not a page number</p></li>
+</ul>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="docker.html" class="btn btn-neutral float-left" title="OCRmyPDF Docker image {#docker}" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="batch.html" class="btn btn-neutral float-right" title="Batch processing" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, James R. Barlow. Licensed under Creative Commons Attribution-ShareAlike 4.0.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

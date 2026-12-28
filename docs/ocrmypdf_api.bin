@@ -1,0 +1,342 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" />
+  <meta name="readthedocs-addons-api-version" content="1"><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Using the OCRmyPDF API &mdash; ocrmypdf 17.13.1 documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=ced7992f"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/js/theme.js"></script>
+    <script src="_static/js/versions.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Plugins" href="plugins.html" />
+    <link rel="prev" title="Common error messages" href="errors.html" /> 
+<script async type="text/javascript" src="/_/static/javascript/readthedocs-addons.js"></script><meta name="readthedocs-project-slug" content="ocrmypdf" /><meta name="readthedocs-version-slug" content="latest" /><meta name="readthedocs-resolver-filename" content="/api.html" /><meta name="readthedocs-http-status" content="200" /></head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            ocrmypdf
+          </a>
+              <div class="switch-menus">
+                <div class="version-switch"></div>
+                <div class="language-switch"></div>
+              </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="introduction.html">Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="releasenotes/index.html">Release notes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="installation.html">Installing OCRmyPDF</a></li>
+<li class="toctree-l1"><a class="reference internal" href="languages.html">Installing additional language packs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="jbig2.html">Installing the JBIG2 encoder</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Usage</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="cookbook.html">Cookbook</a></li>
+<li class="toctree-l1"><a class="reference internal" href="optimizer.html">PDF optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="docker.html">OCRmyPDF Docker image {#docker}</a></li>
+<li class="toctree-l1"><a class="reference internal" href="advanced.html">Advanced features</a></li>
+<li class="toctree-l1"><a class="reference internal" href="batch.html">Batch processing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cloud.html">Online deployments</a></li>
+<li class="toctree-l1"><a class="reference internal" href="performance.html">Performance</a></li>
+<li class="toctree-l1"><a class="reference internal" href="pdfsecurity.html">PDF security issues</a></li>
+<li class="toctree-l1"><a class="reference internal" href="errors.html">Common error messages</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Developers</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Using the OCRmyPDF API</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#example">Example</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#modern-api-recommended">Modern API (recommended)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#legacy-api">Legacy API</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#parent-process-requirements">Parent process requirements</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#logging">Logging</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#progress-monitoring">Progress monitoring</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#standard-output">Standard output</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#exceptions">Exceptions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#bundling-with-pyinstaller">Bundling with PyInstaller</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#plugin-development-changes">Plugin Development Changes</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="plugins.html">Plugins</a></li>
+<li class="toctree-l1"><a class="reference internal" href="apiref.html">API reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="design_notes.html">Design notes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="contributing.html">Contributing guidelines</a></li>
+<li class="toctree-l1"><a class="reference internal" href="maintainers.html">Maintainer notes</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">ocrmypdf</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Using the OCRmyPDF API</li>
+      <li class="wy-breadcrumbs-aside">
+              <a href="https://github.com/ocrmypdf/OCRmyPDF/blob/main/docs/api.md" class="fa fa-github"> Edit on GitHub</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="using-the-ocrmypdf-api">
+<h1>Using the OCRmyPDF API<a class="headerlink" href="#using-the-ocrmypdf-api" title="Link to this heading"></a></h1>
+<p>OCRmyPDF originated as a command line program and continues to have this
+legacy, but parts of it can be imported and used in other Python
+applications.</p>
+<p>Some applications may want to consider running ocrmypdf from a
+subprocess call anyway, as this provides isolation of its activities.</p>
+<section id="example">
+<h2>Example<a class="headerlink" href="#example" title="Link to this heading"></a></h2>
+<p>OCRmyPDF provides one high-level function to run its main engine from an
+application.</p>
+<div class="versionchanged">
+<p><span class="versionmodified changed">Changed in version 17.0: </span>The <code class="xref py py-func docutils literal notranslate"><span class="pre">ocrmypdf.ocr()</span></code> function now accepts an <code class="xref py py-class docutils literal notranslate"><span class="pre">OcrOptions</span></code>
+object as its first argument, providing a cleaner API with full type hints
+and validation. The previous positional argument style remains supported.</p>
+</div>
+<section id="modern-api-recommended">
+<h3>Modern API (recommended)<a class="headerlink" href="#modern-api-recommended" title="Link to this heading"></a></h3>
+<p>The recommended way to call <code class="xref py py-func docutils literal notranslate"><span class="pre">ocrmypdf.ocr()</span></code> is to construct an
+<code class="xref py py-class docutils literal notranslate"><span class="pre">OcrOptions</span></code> object with all settings, then pass it
+as the sole argument:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">ocrmypdf</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">ocrmypdf</span><span class="w"> </span><span class="kn">import</span> <span class="n">OcrOptions</span>
+
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s1">'__main__'</span><span class="p">:</span>  <span class="c1"># To ensure correct behavior on Windows and macOS</span>
+    <span class="n">options</span> <span class="o">=</span> <span class="n">OcrOptions</span><span class="p">(</span>
+        <span class="n">input_file</span><span class="o">=</span><span class="s1">'input.pdf'</span><span class="p">,</span>
+        <span class="n">output_file</span><span class="o">=</span><span class="s1">'output.pdf'</span><span class="p">,</span>
+        <span class="n">deskew</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+        <span class="n">languages</span><span class="o">=</span><span class="p">[</span><span class="s1">'eng'</span><span class="p">],</span>
+    <span class="p">)</span>
+    <span class="n">ocrmypdf</span><span class="o">.</span><span class="n">ocr</span><span class="p">(</span><span class="n">options</span><span class="p">)</span>
+</pre></div>
+</div>
+<p><code class="xref py py-class docutils literal notranslate"><span class="pre">OcrOptions</span></code> is a Pydantic model that provides:</p>
+<ul class="simple">
+<li><p>Full type hints and IDE autocompletion</p></li>
+<li><p>Validation of option values at construction time</p></li>
+<li><p>Clear documentation of all available options</p></li>
+</ul>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 17.0: </span>The <code class="xref py py-class docutils literal notranslate"><span class="pre">OcrOptions</span></code> class is now exported from the top-level
+<code class="docutils literal notranslate"><span class="pre">ocrmypdf</span></code> module.</p>
+</div>
+</section>
+<section id="legacy-api">
+<h3>Legacy API<a class="headerlink" href="#legacy-api" title="Link to this heading"></a></h3>
+<p>For compatibility with OCRmyPDF &lt; v17, the traditional calling style
+with positional arguments is still fully supported:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">ocrmypdf</span>
+
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s1">'__main__'</span><span class="p">:</span>  <span class="c1"># To ensure correct behavior on Windows and macOS</span>
+    <span class="n">ocrmypdf</span><span class="o">.</span><span class="n">ocr</span><span class="p">(</span><span class="s1">'input.pdf'</span><span class="p">,</span> <span class="s1">'output.pdf'</span><span class="p">,</span> <span class="n">deskew</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>With this style, all of the command line arguments are available
+and may be passed as equivalent keywords.</p>
+<p>A few differences are that <code class="docutils literal notranslate"><span class="pre">verbose</span></code> and <code class="docutils literal notranslate"><span class="pre">quiet</span></code> are not available.
+Instead, output should be managed by configuring logging.</p>
+</section>
+<section id="parent-process-requirements">
+<h3>Parent process requirements<a class="headerlink" href="#parent-process-requirements" title="Link to this heading"></a></h3>
+<p>The <code class="xref py py-func docutils literal notranslate"><span class="pre">ocrmypdf.ocr()</span></code> function runs OCRmyPDF similar to command line
+execution. To do this, it will:</p>
+<ul class="simple">
+<li><p>create worker processes or threads</p></li>
+<li><p>manage the signal flags of its worker processes</p></li>
+<li><p>execute other subprocesses (forking and executing other programs)</p></li>
+</ul>
+<p>The Python process that calls <code class="xref py py-func docutils literal notranslate"><span class="pre">ocrmypdf.ocr()</span></code> must be sufficiently
+privileged to perform these actions.</p>
+<p>There currently is no option to manage how jobs are scheduled other
+than the argument <code class="docutils literal notranslate"><span class="pre">jobs=</span></code> which will limit the number of worker
+processes.</p>
+<p>Creating a child process to call <code class="xref py py-func docutils literal notranslate"><span class="pre">ocrmypdf.ocr()</span></code> is suggested. That
+way your application will survive and remain interactive even if
+OCRmyPDF fails for any reason. For example:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">multiprocessing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Process</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">ocrmypdf</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">ocrmypdf</span><span class="w"> </span><span class="kn">import</span> <span class="n">OcrOptions</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">ocrmypdf_process</span><span class="p">():</span>
+    <span class="n">options</span> <span class="o">=</span> <span class="n">OcrOptions</span><span class="p">(</span><span class="n">input_file</span><span class="o">=</span><span class="s1">'input.pdf'</span><span class="p">,</span> <span class="n">output_file</span><span class="o">=</span><span class="s1">'output.pdf'</span><span class="p">)</span>
+    <span class="n">ocrmypdf</span><span class="o">.</span><span class="n">ocr</span><span class="p">(</span><span class="n">options</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">call_ocrmypdf_from_my_app</span><span class="p">():</span>
+    <span class="n">p</span> <span class="o">=</span> <span class="n">Process</span><span class="p">(</span><span class="n">target</span><span class="o">=</span><span class="n">ocrmypdf_process</span><span class="p">)</span>
+    <span class="n">p</span><span class="o">.</span><span class="n">start</span><span class="p">()</span>
+    <span class="n">p</span><span class="o">.</span><span class="n">join</span><span class="p">()</span>
+</pre></div>
+</div>
+<p>Programs that call <code class="xref py py-func docutils literal notranslate"><span class="pre">ocrmypdf.ocr()</span></code> should also install a SIGBUS signal
+handler (except on Windows), to raise an exception if access to a memory
+mapped file fails. OCRmyPDF may use memory mapping.</p>
+<p>Several OCR jobs may run concurrently in the same Python interpreter process.</p>
+<p>Installing a plugin set mutates interpreter-global state, because of how OCRmyPDF’s
+plugins and Python’s library import system work, and a running job cannot survive
+that state being replaced underneath it. <code class="xref py py-func docutils literal notranslate"><span class="pre">ocrmypdf.ocr()</span></code> therefore takes a
+readers-writer lock: installing a plugin set takes it exclusively, so it waits for
+every job already running, while a job holds it shared for its own run. A plugin set
+is installed once per interpreter and reused thereafter, so a job that asks for a
+plugin set some earlier job already installed never blocks.</p>
+<p>The practical consequence is that concurrent jobs should all use the same plugin
+set. Jobs requesting different plugin sets serialize against each other. They must
+also use the same <code class="docutils literal notranslate"><span class="pre">max_image_mpixels</span></code>, since Pillow’s decompression-bomb limit is
+interpreter-global and the last job to set it wins. If you need to run jobs with
+differing configurations, use separate processes.</p>
+<p>Because a plugin set is installed only once, a plugin module given as a file path is
+executed once per interpreter rather than once per call. Plugins must not rely on
+being re-executed for each job, and must not store per-job state on the plugin
+manager, which concurrent jobs may share.</p>
+<p>Note that N concurrent jobs each configured with <code class="docutils literal notranslate"><span class="pre">jobs=M</span></code> may spawn up to N*M
+workers, so size <code class="docutils literal notranslate"><span class="pre">jobs</span></code> accordingly.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>On Windows and macOS, the script that calls <code class="xref py py-func docutils literal notranslate"><span class="pre">ocrmypdf.ocr()</span></code> must be
+protected by an “ifmain” guard (<code class="docutils literal notranslate"><span class="pre">if</span> <span class="pre">__name__</span> <span class="pre">==</span> <span class="pre">'__main__'</span></code>). If you do
+not take at least one of these steps, process semantics will prevent
+OCRmyPDF from working correctly.</p>
+</div>
+</section>
+<section id="logging">
+<h3>Logging<a class="headerlink" href="#logging" title="Link to this heading"></a></h3>
+<p>OCRmyPDF will log under loggers named <code class="docutils literal notranslate"><span class="pre">ocrmypdf</span></code>. In addition, it
+imports <code class="docutils literal notranslate"><span class="pre">pdfminer</span></code> and <code class="docutils literal notranslate"><span class="pre">PIL</span></code>, both of which post log messages under
+those logging namespaces.</p>
+<p>You can configure the logging as desired for your application or call
+<code class="xref py py-func docutils literal notranslate"><span class="pre">ocrmypdf.configure_logging()</span></code> to configure logging the same way
+OCRmyPDF itself does. The command line parameters such as <code class="docutils literal notranslate"><span class="pre">--quiet</span></code>
+and <code class="docutils literal notranslate"><span class="pre">--verbose</span></code> have no equivalents in the API; you must use the
+provided configuration function or do configuration in a way that suits
+your use case.</p>
+</section>
+<section id="progress-monitoring">
+<h3>Progress monitoring<a class="headerlink" href="#progress-monitoring" title="Link to this heading"></a></h3>
+<p>OCRmyPDF uses the <code class="docutils literal notranslate"><span class="pre">rich</span></code> package to implement its progress bars.
+<code class="xref py py-func docutils literal notranslate"><span class="pre">ocrmypdf.configure_logging()</span></code> will set up logging output to
+<code class="docutils literal notranslate"><span class="pre">sys.stderr</span></code> in a way that is compatible with the display of the
+progress bar. Use <code class="docutils literal notranslate"><span class="pre">ocrmypdf.ocr(...progress_bar=False)</span></code> to disable
+the progress bar.</p>
+</section>
+<section id="standard-output">
+<h3>Standard output<a class="headerlink" href="#standard-output" title="Link to this heading"></a></h3>
+<p>OCRmyPDF is strict about not writing to standard output so that
+users can safely use it in a pipeline and produce a valid output
+file. A caller application will have to ensure it does not write to
+standard output either, if it wants to be compatible with this
+behavior and support piping to a file. Another benefit of running
+OCRmyPDF in a child process, as recommended above, is that it will
+not interfere with the parent process’s standard output.</p>
+</section>
+<section id="exceptions">
+<h3>Exceptions<a class="headerlink" href="#exceptions" title="Link to this heading"></a></h3>
+<p>OCRmyPDF may throw standard Python exceptions, <code class="docutils literal notranslate"><span class="pre">ocrmypdf.exceptions.*</span></code>
+exceptions, some exceptions related to multiprocessing, and
+<a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#KeyboardInterrupt" title="(in Python v3.15)"><code class="xref py py-exc docutils literal notranslate"><span class="pre">KeyboardInterrupt</span></code></a>. The parent process should provide an exception
+handler. OCRmyPDF will clean up its temporary files and worker processes
+automatically when an exception occurs.</p>
+<p>When OCRmyPDF succeeds conditionally, it returns an integer exit code.</p>
+</section>
+<section id="bundling-with-pyinstaller">
+<h3>Bundling with PyInstaller<a class="headerlink" href="#bundling-with-pyinstaller" title="Link to this heading"></a></h3>
+<p>OCRmyPDF ships a PyInstaller hook, which PyInstaller finds automatically,
+so applications that call <code class="xref py py-func docutils literal notranslate"><span class="pre">ocrmypdf.ocr()</span></code> can be frozen without extra
+<code class="docutils literal notranslate"><span class="pre">--collect-*</span></code> options. The hook bundles OCRmyPDF’s builtin plugins, fonts
+and color profiles, and the pikepdf data needed for PDF/A output.</p>
+<p>The external programs are not bundled. Tesseract and Ghostscript must still
+be installed on the target machine and be on the <code class="docutils literal notranslate"><span class="pre">PATH</span></code>, as must any optional
+tools you use, such as unpaper or pngquant. Third party plugins must be
+bundled by your application.</p>
+<p>Like any frozen application that uses multiprocessing, call
+<a class="reference external" href="https://docs.python.org/3/library/multiprocessing.html#multiprocessing.freeze_support" title="(in Python v3.15)"><code class="xref py py-func docutils literal notranslate"><span class="pre">multiprocessing.freeze_support()</span></code></a> at the start of your
+<code class="docutils literal notranslate"><span class="pre">if</span> <span class="pre">__name__</span> <span class="pre">==</span> <span class="pre">'__main__':</span></code> block.</p>
+</section>
+<section id="plugin-development-changes">
+<h3>Plugin Development Changes<a class="headerlink" href="#plugin-development-changes" title="Link to this heading"></a></h3>
+<div class="versionchanged">
+<p><span class="versionmodified changed">Changed in version 16.13: </span>Plugin hooks now receive <code class="xref py py-class docutils literal notranslate"><span class="pre">OcrOptions</span></code> objects instead of
+<code class="docutils literal notranslate"><span class="pre">argparse.Namespace</span></code>.</p>
+</div>
+<ul class="simple">
+<li><p><code class="xref py py-class docutils literal notranslate"><span class="pre">OcrOptions</span></code> provides the same attribute access as <code class="docutils literal notranslate"><span class="pre">Namespace</span></code> (duck-typing compatible)</p></li>
+<li><p>Plugin developers should update type hints: <code class="docutils literal notranslate"><span class="pre">from</span> <span class="pre">ocrmypdf</span> <span class="pre">import</span> <span class="pre">OcrOptions</span></code></p></li>
+<li><p>Built-in plugins no longer modify options in-place for better immutability</p></li>
+</ul>
+<p>Most existing plugins will continue working without modification due to the
+duck-typing compatibility between <code class="xref py py-class docutils literal notranslate"><span class="pre">OcrOptions</span></code> and <code class="docutils literal notranslate"><span class="pre">Namespace</span></code>.</p>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="errors.html" class="btn btn-neutral float-left" title="Common error messages" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="plugins.html" class="btn btn-neutral float-right" title="Plugins" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, James R. Barlow. Licensed under Creative Commons Attribution-ShareAlike 4.0.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

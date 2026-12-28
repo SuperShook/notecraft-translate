@@ -1,0 +1,15 @@
+WARNING: There was an error checking the latest version of pip.
+Collecting pymupdf
+ERROR: Could not install packages due to an OSError: [Errno 13] Permission denied: 'C:\\Users\\THEST\\AppData\\Local\\Temp\\dsh-7P2bXJ\\pip-unpack-hc7pzgvw\\pymupdf-2.0-cp311-abi3-win_amd64.whl.metadata'
+Consider using the `--user` option or check the permissions.
+
+WARNING: Failed to remove contents in a temporary directory 'C:\Users\THEST\AppData\Local\Temp\dsh-7P2bXJ\pip-build-tracker-ujgm2mqi'.
+You can safely remove it manually.
+WARNING: Failed to remove contents in a temporary directory 'C:\Users\THEST\AppData\Local\Temp\dsh-7P2bXJ\pip-target-owbq90rz'.
+You can safely remove it manually.
+WARNING: Failed to remove contents in a temporary directory 'C:\Users\THEST\AppData\Local\Temp\dsh-7P2bXJ\pip-unpack-hc7pzgvw'.
+You can safely remove it manually.
+WARNING: Failed to remove contents in a temporary directory 'C:\Users\THEST\AppData\Local\Temp\dsh-7P2bXJ\pip-ephem-wheel-cache-2lokpa6s'.
+You can safely remove it manually.
+WARNING: Failed to remove contents in a temporary directory 'C:\Users\THEST\AppData\Local\Temp\dsh-7P2bXJ\pip-install-i89fqo8m'.
+You can safely remove it manually.

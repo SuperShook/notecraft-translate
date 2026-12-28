@@ -1,0 +1,5162 @@
+{
+  "manual_desktop_drag_verified": false,
+  "cases": [
+    {
+      "case": "CJK",
+      "steps": [
+        {
+          "step": "baseline",
+          "fonts": [
+            {
+              "glyphs": 3,
+              "bytes": 640
+            }
+          ],
+          "objects": 7,
+          "lines_spans": [
+            7,
+            7
+          ],
+          "literal_text_equal": true,
+          "pixels_equal_at_200dpi": true
+        },
+        {
+          "step": "step1",
+          "fonts": [
+            {
+              "glyphs": 5,
+              "bytes": 720
+            }
+          ],
+          "objects": 7,
+          "lines_spans": [
+            7,
+            7
+          ],
+          "literal_text_equal": true,
+          "pixels_equal_at_200dpi": true
+        },
+        {
+          "step": "step2",
+          "fonts": [
+            {
+              "glyphs": 2,
+              "bytes": 600
+            }
+          ],
+          "objects": 7,
+          "lines_spans": [
+            7,
+            7
+          ],
+          "literal_text_equal": true,
+          "pixels_equal_at_200dpi": true
+        },
+        {
+          "step": "step3",
+          "fonts": [
+            {
+              "glyphs": 87,
+              "bytes": 4000
+            },
+            {
+              "glyphs": 22,
+              "bytes": 1400
+            }
+          ],
+          "objects": 7,
+          "lines_spans": [
+            7,
+            7
+          ],
+          "literal_text_equal": true,
+          "pixels_equal_at_200dpi": true
+        }
+      ],
+      "step3_origin_max_delta_pt": 0.0,
+      "step3_loose_box_max_delta_pt": 3.0517578125e-05,
+      "step3_occurrence_advances_equal": true,
+      "ink_boundaries": {
+        "boundary_samples": 298,
+        "before_median_pt": 0.9836750030517507,
+        "after_median_pt": 0.014822387695303973,
+        "before_mean_pt": 1.6758560774630342,
+        "after_mean_pt": 0.15111944416225334,
+        "normalized_fullwidth_origin_samples": 9,
+        "normalized_fullwidth_origin_median_pt": 0.0310211181640625,
+        "normalized_fullwidth_origin_max_pt": 0.480865478515625
+      },
+      "origins": [
+        {
+          "case": "CJK",
+          "product_sha256": "0367264f10c5e34ed52976eb55b3c8c22d326a08ea7f72c921fe28d435385bce",
+          "mupdf_equals_ocr_spans": true,
+          "pdfium_equals_mupdf_literal_text": true,
+          "text_objects": 7,
+          "pixels_equal_at_200dpi": true,
+          "lines": 7,
+          "spans": 7,
+          "exact_matched_nonspace_chars": 140,
+          "reference_nonspace_chars": 149,
+          "matching_coverage": 0.9395973154362416,
+          "geometry": {
+            "all": {
+              "n": 140,
+              "origin_abs_median_pt": 0.0884246826171875,
+              "origin_abs_p90_pt": 13.67266845703125,
+              "origin_signed_median_pt": -0.06439208984375
+            },
+            "cjk": {
+              "n": 121,
+              "origin_abs_median_pt": 0.085906982421875,
+              "origin_abs_p90_pt": 12.094482421875,
+              "origin_signed_median_pt": -0.0667572021484375
+            },
+            "ascii": {
+              "n": 0,
+              "origin_abs_median_pt": null,
+              "origin_abs_p90_pt": null,
+              "origin_signed_median_pt": null
+            },
+            "punctuation_or_fullwidth": {
+              "n": 19,
+              "origin_abs_median_pt": 0.103607177734375,
+              "origin_abs_p90_pt": 15.556358337402344,
+              "origin_signed_median_pt": -0.052734375
+            }
+          },
+          "geometry_on_exact_nonspace_lines": {
+            "all": {
+              "n": 102,
+              "origin_abs_median_pt": 0.06715011596679688,
+              "origin_abs_p90_pt": 0.1286468505859375,
+              "origin_signed_median_pt": -0.06439208984375
+            },
+            "cjk": {
+              "n": 90,
+              "origin_abs_median_pt": 0.06787490844726562,
+              "origin_abs_p90_pt": 0.1313018798828125,
+              "origin_signed_median_pt": -0.06748199462890625
+            },
+            "ascii": {
+              "n": 0,
+              "origin_abs_median_pt": null,
+              "origin_abs_p90_pt": null,
+              "origin_signed_median_pt": null
+            },
+            "punctuation_or_fullwidth": {
+              "n": 12,
+              "origin_abs_median_pt": 0.056049346923828125,
+              "origin_abs_p90_pt": 0.1286468505859375,
+              "origin_signed_median_pt": -0.05091094970703125
+            }
+          },
+          "line_results": [
+            {
+              "expected_text": "酶，及下游的用于修复、凋亡、检验点激活的蛋白机制。",
+              "ocr_text": "酶，及下游的用于修复、凋亡、检验点激活的蛋白机制。",
+              "matched_nonspace_chars": 25,
+              "expected_nonspace_chars": 25,
+              "substitutions": [],
+              "geometry": {
+                "n": 25,
+                "origin_abs_median_pt": 0.057037353515625,
+                "origin_abs_p90_pt": 0.11980438232421875,
+                "origin_signed_median_pt": -0.0314178466796875
+              }
+            },
+            {
+              "expected_text": "损伤应答的一系列过程，由蛋白激酶参与调节。",
+              "ocr_text": "损伤应答的一系列过程，由蛋白激酶参与调节。",
+              "matched_nonspace_chars": 21,
+              "expected_nonspace_chars": 21,
+              "substitutions": [],
+              "geometry": {
+                "n": 21,
+                "origin_abs_median_pt": 0.052734375,
+                "origin_abs_p90_pt": 0.09643173217773438,
+                "origin_signed_median_pt": -0.052734375
+              }
+            },
+            {
+              "expected_text": "磷酸化的效应，涉及修复及细胞周期。",
+              "ocr_text": "磷酸化的效应，涉及修复及细胞周期。",
+              "matched_nonspace_chars": 17,
+              "expected_nonspace_chars": 17,
+              "substitutions": [],
+              "geometry": {
+                "n": 17,
+                "origin_abs_median_pt": 0.054290771484375,
+                "origin_abs_p90_pt": 0.1313018798828125,
+                "origin_signed_median_pt": -0.038482666015625
+              }
+            },
+            {
+              "expected_text": "中文标点和汉字的墨迹宽度，并不等于排版步长。",
+              "ocr_text": "中文标点和汉字的墨迹宽度，并不等于排版步长。",
+              "matched_nonspace_chars": 22,
+              "expected_nonspace_chars": 22,
+              "substitutions": [],
+              "geometry": {
+                "n": 22,
+                "origin_abs_median_pt": 0.1075592041015625,
+                "origin_abs_p90_pt": 0.15869140625,
+                "origin_signed_median_pt": -0.1075592041015625
+              }
+            },
+            {
+              "expected_text": "检测基因表达，比较不同细胞的变化。",
+              "ocr_text": "检测基因表达，比较不同细胞的变化。",
+              "matched_nonspace_chars": 17,
+              "expected_nonspace_chars": 17,
+              "substitutions": [],
+              "geometry": {
+                "n": 17,
+                "origin_abs_median_pt": 0.068206787109375,
+                "origin_abs_p90_pt": 0.09918212890625,
+                "origin_signed_median_pt": -0.068206787109375
+              }
+            },
+            {
+              "expected_text": "全角ＤＮＡ、ＡＴＭ及中文标点，保持原来的字符宽度。",
+              "ocr_text": "全角DNA、ATM及中文标点，保持原来的字符宽度。",
+              "matched_nonspace_chars": 19,
+              "expected_nonspace_chars": 25,
+              "substitutions": [
+                {
+                  "operation": "replace",
+                  "expected": "ＤＮＡ",
+                  "actual": "DNA"
+                },
+                {
+                  "operation": "replace",
+                  "expected": "ＡＴＭ",
+                  "actual": "ATM"
+                }
+              ],
+              "geometry": {
+                "n": 19,
+                "origin_abs_median_pt": 18.4072265625,
+                "origin_abs_p90_pt": 31.03271484375,
+                "origin_signed_median_pt": -18.4072265625
+              }
+            },
+            {
+              "expected_text": "正常排版的留白：括号（修复）及百分比５０％。",
+              "ocr_text": "正常排版的留白：括号（修复）及百分比50%。",
+              "matched_nonspace_chars": 19,
+              "expected_nonspace_chars": 22,
+              "substitutions": [
+                {
+                  "operation": "replace",
+                  "expected": "５０％",
+                  "actual": "50%"
+                }
+              ],
+              "geometry": {
+                "n": 19,
+                "origin_abs_median_pt": 6.4087677001953125,
+                "origin_abs_p90_pt": 11.175567626953125,
+                "origin_signed_median_pt": 5.7277984619140625
+              }
+            }
+          ]
+        },
+        {
+          "case": "CJK",
+          "product_sha256": "3aafb097491b940cd559f0939740298eb2d8b6aeae5f809faac2a0961cb4a931",
+          "mupdf_equals_ocr_spans": true,
+          "pdfium_equals_mupdf_literal_text": true,
+          "text_objects": 7,
+          "pixels_equal_at_200dpi": true,
+          "lines": 7,
+          "spans": 7,
+          "exact_matched_nonspace_chars": 140,
+          "reference_nonspace_chars": 149,
+          "matching_coverage": 0.9395973154362416,
+          "geometry": {
+            "all": {
+              "n": 140,
+              "origin_abs_median_pt": 0.08099365234375,
+              "origin_abs_p90_pt": 13.67266845703125,
+              "origin_signed_median_pt": -0.06439208984375
+            },
+            "cjk": {
+              "n": 121,
+              "origin_abs_median_pt": 0.080047607421875,
+              "origin_abs_p90_pt": 12.094482421875,
+              "origin_signed_median_pt": -0.0667572021484375
+            },
+            "ascii": {
+              "n": 0,
+              "origin_abs_median_pt": null,
+              "origin_abs_p90_pt": null,
+              "origin_signed_median_pt": null
+            },
+            "punctuation_or_fullwidth": {
+              "n": 19,
+              "origin_abs_median_pt": 0.103607177734375,
+              "origin_abs_p90_pt": 15.556358337402344,
+              "origin_signed_median_pt": -0.052734375
+            }
+          },
+          "geometry_on_exact_nonspace_lines": {
+            "all": {
+              "n": 102,
+              "origin_abs_median_pt": 0.06715011596679688,
+              "origin_abs_p90_pt": 0.1286468505859375,
+              "origin_signed_median_pt": -0.06439208984375
+            },
+            "cjk": {
+              "n": 90,
+              "origin_abs_median_pt": 0.06787490844726562,
+              "origin_abs_p90_pt": 0.1313018798828125,
+              "origin_signed_median_pt": -0.06748199462890625
+            },
+            "ascii": {
+              "n": 0,
+              "origin_abs_median_pt": null,
+              "origin_abs_p90_pt": null,
+              "origin_signed_median_pt": null
+            },
+            "punctuation_or_fullwidth": {
+              "n": 12,
+              "origin_abs_median_pt": 0.056049346923828125,
+              "origin_abs_p90_pt": 0.1286468505859375,
+              "origin_signed_median_pt": -0.05091094970703125
+            }
+          },
+          "line_results": [
+            {
+              "expected_text": "酶，及下游的用于修复、凋亡、检验点激活的蛋白机制。",
+              "ocr_text": "酶，及下游的用于修复、凋亡、检验点激活的蛋白机制。",
+              "matched_nonspace_chars": 25,
+              "expected_nonspace_chars": 25,
+              "substitutions": [],
+              "geometry": {
+                "n": 25,
+                "origin_abs_median_pt": 0.057037353515625,
+                "origin_abs_p90_pt": 0.11980438232421875,
+                "origin_signed_median_pt": -0.0314178466796875
+              }
+            },
+            {
+              "expected_text": "损伤应答的一系列过程，由蛋白激酶参与调节。",
+              "ocr_text": "损伤应答的一系列过程，由蛋白激酶参与调节。",
+              "matched_nonspace_chars": 21,
+              "expected_nonspace_chars": 21,
+              "substitutions": [],
+              "geometry": {
+                "n": 21,
+                "origin_abs_median_pt": 0.052734375,
+                "origin_abs_p90_pt": 0.09643173217773438,
+                "origin_signed_median_pt": -0.052734375
+              }
+            },
+            {
+              "expected_text": "磷酸化的效应，涉及修复及细胞周期。",
+              "ocr_text": "磷酸化的效应，涉及修复及细胞周期。",
+              "matched_nonspace_chars": 17,
+              "expected_nonspace_chars": 17,
+              "substitutions": [],
+              "geometry": {
+                "n": 17,
+                "origin_abs_median_pt": 0.054290771484375,
+                "origin_abs_p90_pt": 0.1313018798828125,
+                "origin_signed_median_pt": -0.038482666015625
+              }
+            },
+            {
+              "expected_text": "中文标点和汉字的墨迹宽度，并不等于排版步长。",
+              "ocr_text": "中文标点和汉字的墨迹宽度，并不等于排版步长。",
+              "matched_nonspace_chars": 22,
+              "expected_nonspace_chars": 22,
+              "substitutions": [],
+              "geometry": {
+                "n": 22,
+                "origin_abs_median_pt": 0.1075592041015625,
+                "origin_abs_p90_pt": 0.15869140625,
+                "origin_signed_median_pt": -0.1075592041015625
+              }
+            },
+            {
+              "expected_text": "检测基因表达，比较不同细胞的变化。",
+              "ocr_text": "检测基因表达，比较不同细胞的变化。",
+              "matched_nonspace_chars": 17,
+              "expected_nonspace_chars": 17,
+              "substitutions": [],
+              "geometry": {
+                "n": 17,
+                "origin_abs_median_pt": 0.068206787109375,
+                "origin_abs_p90_pt": 0.09918212890625,
+                "origin_signed_median_pt": -0.068206787109375
+              }
+            },
+            {
+              "expected_text": "全角ＤＮＡ、ＡＴＭ及中文标点，保持原来的字符宽度。",
+              "ocr_text": "全角DNA、ATM及中文标点，保持原来的字符宽度。",
+              "matched_nonspace_chars": 19,
+              "expected_nonspace_chars": 25,
+              "substitutions": [
+                {
+                  "operation": "replace",
+                  "expected": "ＤＮＡ",
+                  "actual": "DNA"
+                },
+                {
+                  "operation": "replace",
+                  "expected": "ＡＴＭ",
+                  "actual": "ATM"
+                }
+              ],
+              "geometry": {
+                "n": 19,
+                "origin_abs_median_pt": 18.4072265625,
+                "origin_abs_p90_pt": 31.03271484375,
+                "origin_signed_median_pt": -18.4072265625
+              }
+            },
+            {
+              "expected_text": "正常排版的留白：括号（修复）及百分比５０％。",
+              "ocr_text": "正常排版的留白：括号（修复）及百分比50%。",
+              "matched_nonspace_chars": 19,
+              "expected_nonspace_chars": 22,
+              "substitutions": [
+                {
+                  "operation": "replace",
+                  "expected": "５０％",
+                  "actual": "50%"
+                }
+              ],
+              "geometry": {
+                "n": 19,
+                "origin_abs_median_pt": 0.19000244140625,
+                "origin_abs_p90_pt": 0.401519775390625,
+                "origin_signed_median_pt": 0.1635589599609375
+              }
+            }
+          ]
+        },
+        {
+          "case": "CJK",
+          "product_sha256": "1372403b5494d6124d286daa410ccd4292fdd49f635d01db5adb005aa8646e6f",
+          "mupdf_equals_ocr_spans": true,
+          "pdfium_equals_mupdf_literal_text": true,
+          "text_objects": 7,
+          "pixels_equal_at_200dpi": true,
+          "lines": 7,
+          "spans": 7,
+          "exact_matched_nonspace_chars": 140,
+          "reference_nonspace_chars": 149,
+          "matching_coverage": 0.9395973154362416,
+          "geometry": {
+            "all": {
+              "n": 140,
+              "origin_abs_median_pt": 0.0688323974609375,
+              "origin_abs_p90_pt": 0.15869140625,
+              "origin_signed_median_pt": -0.05548858642578125
+            },
+            "cjk": {
+              "n": 121,
+              "origin_abs_median_pt": 0.06854248046875,
+              "origin_abs_p90_pt": 0.1466522216796875,
+              "origin_signed_median_pt": -0.05792236328125
+            },
+            "ascii": {
+              "n": 0,
+              "origin_abs_median_pt": null,
+              "origin_abs_p90_pt": null,
+              "origin_signed_median_pt": null
+            },
+            "punctuation_or_fullwidth": {
+              "n": 19,
+              "origin_abs_median_pt": 0.074737548828125,
+              "origin_abs_p90_pt": 0.2957763671875,
+              "origin_signed_median_pt": -0.04443359375
+            }
+          },
+          "geometry_on_exact_nonspace_lines": {
+            "all": {
+              "n": 102,
+              "origin_abs_median_pt": 0.06715011596679688,
+              "origin_abs_p90_pt": 0.1286468505859375,
+              "origin_signed_median_pt": -0.06439208984375
+            },
+            "cjk": {
+              "n": 90,
+              "origin_abs_median_pt": 0.06787490844726562,
+              "origin_abs_p90_pt": 0.1313018798828125,
+              "origin_signed_median_pt": -0.06748199462890625
+            },
+            "ascii": {
+              "n": 0,
+              "origin_abs_median_pt": null,
+              "origin_abs_p90_pt": null,
+              "origin_signed_median_pt": null
+            },
+            "punctuation_or_fullwidth": {
+              "n": 12,
+              "origin_abs_median_pt": 0.056049346923828125,
+              "origin_abs_p90_pt": 0.1286468505859375,
+              "origin_signed_median_pt": -0.05091094970703125
+            }
+          },
+          "line_results": [
+            {
+              "expected_text": "酶，及下游的用于修复、凋亡、检验点激活的蛋白机制。",
+              "ocr_text": "酶，及下游的用于修复、凋亡、检验点激活的蛋白机制。",
+              "matched_nonspace_chars": 25,
+              "expected_nonspace_chars": 25,
+              "substitutions": [],
+              "geometry": {
+                "n": 25,
+                "origin_abs_median_pt": 0.057037353515625,
+                "origin_abs_p90_pt": 0.11980438232421875,
+                "origin_signed_median_pt": -0.0314178466796875
+              }
+            },
+            {
+              "expected_text": "损伤应答的一系列过程，由蛋白激酶参与调节。",
+              "ocr_text": "损伤应答的一系列过程，由蛋白激酶参与调节。",
+              "matched_nonspace_chars": 21,
+              "expected_nonspace_chars": 21,
+              "substitutions": [],
+              "geometry": {
+                "n": 21,
+                "origin_abs_median_pt": 0.052734375,
+                "origin_abs_p90_pt": 0.09643173217773438,
+                "origin_signed_median_pt": -0.052734375
+              }
+            },
+            {
+              "expected_text": "磷酸化的效应，涉及修复及细胞周期。",
+              "ocr_text": "磷酸化的效应，涉及修复及细胞周期。",
+              "matched_nonspace_chars": 17,
+              "expected_nonspace_chars": 17,
+              "substitutions": [],
+              "geometry": {
+                "n": 17,
+                "origin_abs_median_pt": 0.054290771484375,
+                "origin_abs_p90_pt": 0.1313018798828125,
+                "origin_signed_median_pt": -0.038482666015625
+              }
+            },
+            {
+              "expected_text": "中文标点和汉字的墨迹宽度，并不等于排版步长。",
+              "ocr_text": "中文标点和汉字的墨迹宽度，并不等于排版步长。",
+              "matched_nonspace_chars": 22,
+              "expected_nonspace_chars": 22,
+              "substitutions": [],
+              "geometry": {
+                "n": 22,
+                "origin_abs_median_pt": 0.1075592041015625,
+                "origin_abs_p90_pt": 0.15869140625,
+                "origin_signed_median_pt": -0.1075592041015625
+              }
+            },
+            {
+              "expected_text": "检测基因表达，比较不同细胞的变化。",
+              "ocr_text": "检测基因表达，比较不同细胞的变化。",
+              "matched_nonspace_chars": 17,
+              "expected_nonspace_chars": 17,
+              "substitutions": [],
+              "geometry": {
+                "n": 17,
+                "origin_abs_median_pt": 0.068206787109375,
+                "origin_abs_p90_pt": 0.09918212890625,
+                "origin_signed_median_pt": -0.068206787109375
+              }
+            },
+            {
+              "expected_text": "全角ＤＮＡ、ＡＴＭ及中文标点，保持原来的字符宽度。",
+              "ocr_text": "全角DNA、ATM及中文标点，保持原来的字符宽度。",
+              "matched_nonspace_chars": 19,
+              "expected_nonspace_chars": 25,
+              "substitutions": [
+                {
+                  "operation": "replace",
+                  "expected": "ＤＮＡ",
+                  "actual": "DNA"
+                },
+                {
+                  "operation": "replace",
+                  "expected": "ＡＴＭ",
+                  "actual": "ATM"
+                }
+              ],
+              "geometry": {
+                "n": 19,
+                "origin_abs_median_pt": 0.064361572265625,
+                "origin_abs_p90_pt": 0.097808837890625,
+                "origin_signed_median_pt": -0.064361572265625
+              }
+            },
+            {
+              "expected_text": "正常排版的留白：括号（修复）及百分比５０％。",
+              "ocr_text": "正常排版的留白：括号（修复）及百分比50%。",
+              "matched_nonspace_chars": 19,
+              "expected_nonspace_chars": 22,
+              "substitutions": [
+                {
+                  "operation": "replace",
+                  "expected": "５０％",
+                  "actual": "50%"
+                }
+              ],
+              "geometry": {
+                "n": 19,
+                "origin_abs_median_pt": 0.19000244140625,
+                "origin_abs_p90_pt": 0.401519775390625,
+                "origin_signed_median_pt": 0.19000244140625
+              }
+            }
+          ]
+        },
+        {
+          "case": "CJK",
+          "product_sha256": "c2a6b5b2ae92f98c9f0af8cd7e603fdd887cd1bcf261a4c3a212e89cee16d388",
+          "mupdf_equals_ocr_spans": true,
+          "pdfium_equals_mupdf_literal_text": true,
+          "text_objects": 7,
+          "pixels_equal_at_200dpi": true,
+          "lines": 7,
+          "spans": 7,
+          "exact_matched_nonspace_chars": 140,
+          "reference_nonspace_chars": 149,
+          "matching_coverage": 0.9395973154362416,
+          "geometry": {
+            "all": {
+              "n": 140,
+              "origin_abs_median_pt": 0.0688323974609375,
+              "origin_abs_p90_pt": 0.15869140625,
+              "origin_signed_median_pt": -0.05548858642578125
+            },
+            "cjk": {
+              "n": 121,
+              "origin_abs_median_pt": 0.06854248046875,
+              "origin_abs_p90_pt": 0.1466522216796875,
+              "origin_signed_median_pt": -0.05792236328125
+            },
+            "ascii": {
+              "n": 0,
+              "origin_abs_median_pt": null,
+              "origin_abs_p90_pt": null,
+              "origin_signed_median_pt": null
+            },
+            "punctuation_or_fullwidth": {
+              "n": 19,
+              "origin_abs_median_pt": 0.074737548828125,
+              "origin_abs_p90_pt": 0.2957763671875,
+              "origin_signed_median_pt": -0.04443359375
+            }
+          },
+          "geometry_on_exact_nonspace_lines": {
+            "all": {
+              "n": 102,
+              "origin_abs_median_pt": 0.06715011596679688,
+              "origin_abs_p90_pt": 0.1286468505859375,
+              "origin_signed_median_pt": -0.06439208984375
+            },
+            "cjk": {
+              "n": 90,
+              "origin_abs_median_pt": 0.06787490844726562,
+              "origin_abs_p90_pt": 0.1313018798828125,
+              "origin_signed_median_pt": -0.06748199462890625
+            },
+            "ascii": {
+              "n": 0,
+              "origin_abs_median_pt": null,
+              "origin_abs_p90_pt": null,
+              "origin_signed_median_pt": null
+            },
+            "punctuation_or_fullwidth": {
+              "n": 12,
+              "origin_abs_median_pt": 0.056049346923828125,
+              "origin_abs_p90_pt": 0.1286468505859375,
+              "origin_signed_median_pt": -0.05091094970703125
+            }
+          },
+          "line_results": [
+            {
+              "expected_text": "酶，及下游的用于修复、凋亡、检验点激活的蛋白机制。",
+              "ocr_text": "酶，及下游的用于修复、凋亡、检验点激活的蛋白机制。",
+              "matched_nonspace_chars": 25,
+              "expected_nonspace_chars": 25,
+              "substitutions": [],
+              "geometry": {
+                "n": 25,
+                "origin_abs_median_pt": 0.057037353515625,
+                "origin_abs_p90_pt": 0.11980438232421875,
+                "origin_signed_median_pt": -0.0314178466796875
+              }
+            },
+            {
+              "expected_text": "损伤应答的一系列过程，由蛋白激酶参与调节。",
+              "ocr_text": "损伤应答的一系列过程，由蛋白激酶参与调节。",
+              "matched_nonspace_chars": 21,
+              "expected_nonspace_chars": 21,
+              "substitutions": [],
+              "geometry": {
+                "n": 21,
+                "origin_abs_median_pt": 0.052734375,
+                "origin_abs_p90_pt": 0.09643173217773438,
+                "origin_signed_median_pt": -0.052734375
+              }
+            },
+            {
+              "expected_text": "磷酸化的效应，涉及修复及细胞周期。",
+              "ocr_text": "磷酸化的效应，涉及修复及细胞周期。",
+              "matched_nonspace_chars": 17,
+              "expected_nonspace_chars": 17,
+              "substitutions": [],
+              "geometry": {
+                "n": 17,
+                "origin_abs_median_pt": 0.054290771484375,
+                "origin_abs_p90_pt": 0.1313018798828125,
+                "origin_signed_median_pt": -0.038482666015625
+              }
+            },
+            {
+              "expected_text": "中文标点和汉字的墨迹宽度，并不等于排版步长。",
+              "ocr_text": "中文标点和汉字的墨迹宽度，并不等于排版步长。",
+              "matched_nonspace_chars": 22,
+              "expected_nonspace_chars": 22,
+              "substitutions": [],
+              "geometry": {
+                "n": 22,
+                "origin_abs_median_pt": 0.1075592041015625,
+                "origin_abs_p90_pt": 0.15869140625,
+                "origin_signed_median_pt": -0.1075592041015625
+              }
+            },
+            {
+              "expected_text": "检测基因表达，比较不同细胞的变化。",
+              "ocr_text": "检测基因表达，比较不同细胞的变化。",
+              "matched_nonspace_chars": 17,
+              "expected_nonspace_chars": 17,
+              "substitutions": [],
+              "geometry": {
+                "n": 17,
+                "origin_abs_median_pt": 0.068206787109375,
+                "origin_abs_p90_pt": 0.09918212890625,
+                "origin_signed_median_pt": -0.068206787109375
+              }
+            },
+            {
+              "expected_text": "全角ＤＮＡ、ＡＴＭ及中文标点，保持原来的字符宽度。",
+              "ocr_text": "全角DNA、ATM及中文标点，保持原来的字符宽度。",
+              "matched_nonspace_chars": 19,
+              "expected_nonspace_chars": 25,
+              "substitutions": [
+                {
+                  "operation": "replace",
+                  "expected": "ＤＮＡ",
+                  "actual": "DNA"
+                },
+                {
+                  "operation": "replace",
+                  "expected": "ＡＴＭ",
+                  "actual": "ATM"
+                }
+              ],
+              "geometry": {
+                "n": 19,
+                "origin_abs_median_pt": 0.064361572265625,
+                "origin_abs_p90_pt": 0.097808837890625,
+                "origin_signed_median_pt": -0.064361572265625
+              }
+            },
+            {
+              "expected_text": "正常排版的留白：括号（修复）及百分比５０％。",
+              "ocr_text": "正常排版的留白：括号（修复）及百分比50%。",
+              "matched_nonspace_chars": 19,
+              "expected_nonspace_chars": 22,
+              "substitutions": [
+                {
+                  "operation": "replace",
+                  "expected": "５０％",
+                  "actual": "50%"
+                }
+              ],
+              "geometry": {
+                "n": 19,
+                "origin_abs_median_pt": 0.19000244140625,
+                "origin_abs_p90_pt": 0.401519775390625,
+                "origin_signed_median_pt": 0.19000244140625
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "case": "MIX_MONO",
+      "steps": [
+        {
+          "step": "baseline",
+          "fonts": [
+            {
+              "glyphs": 3,
+              "bytes": 640
+            }
+          ],
+          "objects": 7,
+          "lines_spans": [
+            7,
+            7
+          ],
+          "literal_text_equal": true,
+          "pixels_equal_at_200dpi": true
+        },
+        {
+          "step": "step1",
+          "fonts": [
+            {
+              "glyphs": 9,
+              "bytes": 880
+            }
+          ],
+          "objects": 7,
+          "lines_spans": [
+            7,
+            7
+          ],
+          "literal_text_equal": true,
+          "pixels_equal_at_200dpi": true
+        },
+        {
+          "step": "step2",
+          "fonts": [
+            {
+              "glyphs": 9,
+              "bytes": 880
+            }
+          ],
+          "objects": 7,
+          "lines_spans": [
+            7,
+            7
+          ],
+          "literal_text_equal": true,
+          "pixels_equal_at_200dpi": true
+        },
+        {
+          "step": "step3",
+          "fonts": [
+            {
+              "glyphs": 90,
+              "bytes": 4120
+            },
+            {
+              "glyphs": 72,
+              "bytes": 3400
+            }
+          ],
+          "objects": 7,
+          "lines_spans": [
+            7,
+            7
+          ],
+          "literal_text_equal": true,
+          "pixels_equal_at_200dpi": true
+        }
+      ],
+      "step3_origin_max_delta_pt": 0.0,
+      "step3_loose_box_max_delta_pt": 0.4899749755859375,
+      "step3_occurrence_advances_equal": true,
+      "ink_boundaries": {
+        "boundary_samples": 376,
+        "before_median_pt": 0.9122038269043031,
+        "after_median_pt": 0.015929412841799717,
+        "before_mean_pt": 1.4976990829630101,
+        "after_mean_pt": 0.3302007411388637,
+        "normalized_fullwidth_origin_samples": 6,
+        "normalized_fullwidth_origin_median_pt": 0.022686004638671875,
+        "normalized_fullwidth_origin_max_pt": 0.035186767578125
+      },
+      "origins": [
+        {
+          "case": "MIX_MONO",
+          "product_sha256": "5463c3bcc1471fe2cf5cf4a31271b4c1afe125899bee244e9640ea78082ffd92",
+          "mupdf_equals_ocr_spans": true,
+          "pdfium_equals_mupdf_literal_text": true,
+          "text_objects": 7,
+          "pixels_equal_at_200dpi": true,
+          "lines": 7,
+          "spans": 7,
+          "exact_matched_nonspace_chars": 182,
+          "reference_nonspace_chars": 191,
+          "matching_coverage": 0.9528795811518325,
+          "geometry": {
+            "all": {
+              "n": 182,
+              "origin_abs_median_pt": 4.162621796131134,
+              "origin_abs_p90_pt": 7.706697781880848,
+              "origin_signed_median_pt": -4.162621796131134
+            },
+            "cjk": {
+              "n": 112,
+              "origin_abs_median_pt": 3.8866511980692593,
+              "origin_abs_p90_pt": 13.67266845703125,
+              "origin_signed_median_pt": -3.8866511980692593
+            },
+            "ascii": {
+              "n": 48,
+              "origin_abs_median_pt": 3.4749087293942935,
+              "origin_abs_p90_pt": 6.319980144500732,
+              "origin_signed_median_pt": -3.4749087293942935
+            },
+            "punctuation_or_fullwidth": {
+              "n": 22,
+              "origin_abs_median_pt": 4.9733592669169155,
+              "origin_abs_p90_pt": 8.9381103515625,
+              "origin_signed_median_pt": -4.9733592669169155
+            }
+          },
+          "geometry_on_exact_nonspace_lines": {
+            "all": {
+              "n": 138,
+              "origin_abs_median_pt": 3.8168570796648567,
+              "origin_abs_p90_pt": 6.6800245841345145,
+              "origin_signed_median_pt": -3.8168570796648567
+            },
+            "cjk": {
+              "n": 80,
+              "origin_abs_median_pt": 3.587998827298506,
+              "origin_abs_p90_pt": 6.668579936027527,
+              "origin_signed_median_pt": -3.587998827298506
+            },
+            "ascii": {
+              "n": 42,
+              "origin_abs_median_pt": 3.4749087293942935,
+              "origin_abs_p90_pt": 6.319980144500732,
+              "origin_signed_median_pt": -3.4749087293942935
+            },
+            "punctuation_or_fullwidth": {
+              "n": 16,
+              "origin_abs_median_pt": 4.603036224842043,
+              "origin_abs_p90_pt": 7.706697781880848,
+              "origin_signed_median_pt": -4.603036224842043
+            }
+          },
+          "line_results": [
+            {
+              "expected_text": "酶，及下游的用于DNA修复、凋亡、检验点激活的蛋白机制。",
+              "ocr_text": "酶，及下游的用于DNA修复、凋亡、检验点激活的蛋白机制。",
+              "matched_nonspace_chars": 28,
+              "expected_nonspace_chars": 28,
+              "substitutions": [],
+              "geometry": {
+                "n": 28,
+                "origin_abs_median_pt": 3.593956828117342,
+                "origin_abs_p90_pt": 6.961396098136902,
+                "origin_signed_median_pt": -3.593956828117342
+              }
+            },
+            {
+              "expected_text": "DNA损伤应答的一系列过程，由ATM、ATR参与调节。",
+              "ocr_text": "DNA损伤应答的一系列过程，由ATM、ATR参与调节。",
+              "matched_nonspace_chars": 27,
+              "expected_nonspace_chars": 27,
+              "substitutions": [],
+              "geometry": {
+                "n": 27,
+                "origin_abs_median_pt": 3.9280251264572144,
+                "origin_abs_p90_pt": 6.104006409645137,
+                "origin_signed_median_pt": -3.9280251264572144
+              }
+            },
+            {
+              "expected_text": "4.4.2 磷酸化的效应，涉及DNA修复及细胞周期。",
+              "ocr_text": "4.4.2 磷酸化的效应，涉及DNA修复及细胞周期。",
+              "matched_nonspace_chars": 25,
+              "expected_nonspace_chars": 25,
+              "substitutions": [],
+              "geometry": {
+                "n": 25,
+                "origin_abs_median_pt": 3.2548539638519287,
+                "origin_abs_p90_pt": 6.259493470191956,
+                "origin_signed_median_pt": -3.2548539638519287
+              }
+            },
+            {
+              "expected_text": "中文夹英文iiiWWW，英文夹中文DNA，继续正常排版。",
+              "ocr_text": "中文夹英文iiiwww，英文夹中文DNA，继续正常排版。",
+              "matched_nonspace_chars": 25,
+              "expected_nonspace_chars": 28,
+              "substitutions": [
+                {
+                  "operation": "replace",
+                  "expected": "WWW",
+                  "actual": "www"
+                }
+              ],
+              "geometry": {
+                "n": 25,
+                "origin_abs_median_pt": 3.5599687099456787,
+                "origin_abs_p90_pt": 6.280001282691956,
+                "origin_signed_median_pt": -3.5599687099456787
+              }
+            },
+            {
+              "expected_text": "检测p53与BRCA1表达，比较RNA和DNA的变化。",
+              "ocr_text": "检测p53与BRCA1表达，比较RNA和DNA的变化。",
+              "matched_nonspace_chars": 27,
+              "expected_nonspace_chars": 27,
+              "substitutions": [],
+              "geometry": {
+                "n": 27,
+                "origin_abs_median_pt": 3.9679892857869845,
+                "origin_abs_p90_pt": 7.103977282841981,
+                "origin_signed_median_pt": -3.9679892857869845
+              }
+            },
+            {
+              "expected_text": "全角ＤＮＡ、ＡＴＭ及中文标点，保持原来的字符宽度。",
+              "ocr_text": "全角DNA、ATM及中文标点，保持原来的字符宽度。",
+              "matched_nonspace_chars": 19,
+              "expected_nonspace_chars": 25,
+              "substitutions": [
+                {
+                  "operation": "replace",
+                  "expected": "ＤＮＡ",
+                  "actual": "DNA"
+                },
+                {
+                  "operation": "replace",
+                  "expected": "ＡＴＭ",
+                  "actual": "ATM"
+                }
+              ],
+              "geometry": {
+                "n": 19,
+                "origin_abs_median_pt": 18.4072265625,
+                "origin_abs_p90_pt": 31.03271484375,
+                "origin_signed_median_pt": -18.4072265625
+              }
+            },
+            {
+              "expected_text": "短标签A与B，中英文混排的标点：括号（DNA）及百分比50%。",
+              "ocr_text": "短标签A与B，中英文混排的标点：括号（DNA）及百分比50%。",
+              "matched_nonspace_chars": 31,
+              "expected_nonspace_chars": 31,
+              "substitutions": [],
+              "geometry": {
+                "n": 31,
+                "origin_abs_median_pt": 4.186676581700652,
+                "origin_abs_p90_pt": 7.2666945060095145,
+                "origin_signed_median_pt": -4.186676581700652
+              }
+            }
+          ]
+        },
+        {
+          "case": "MIX_MONO",
+          "product_sha256": "43733261d64c53f526b1db7097979713cab108aebcc2a487d30e1f18bd55d229",
+          "mupdf_equals_ocr_spans": true,
+          "pdfium_equals_mupdf_literal_text": true,
+          "text_objects": 7,
+          "pixels_equal_at_200dpi": true,
+          "lines": 7,
+          "spans": 7,
+          "exact_matched_nonspace_chars": 182,
+          "reference_nonspace_chars": 191,
+          "matching_coverage": 0.9528795811518325,
+          "geometry": {
+            "all": {
+              "n": 182,
+              "origin_abs_median_pt": 0.14389717578890782,
+              "origin_abs_p90_pt": 1.1648115714390883,
+              "origin_signed_median_pt": -0.08020102977752686
+            },
+            "cjk": {
+              "n": 112,
+              "origin_abs_median_pt": 0.14025795459747314,
+              "origin_abs_p90_pt": 13.67266845703125,
+              "origin_signed_median_pt": -0.08083468675611982
+            },
+            "ascii": {
+              "n": 48,
+              "origin_abs_median_pt": 0.1609712441762241,
+              "origin_abs_p90_pt": 0.5093392133712769,
+              "origin_signed_median_pt": -0.10155528783798928
+            },
+            "punctuation_or_fullwidth": {
+              "n": 22,
+              "origin_abs_median_pt": 0.14461433887484532,
+              "origin_abs_p90_pt": 8.9381103515625,
+              "origin_signed_median_pt": -0.05659582217541015
+            }
+          },
+          "geometry_on_exact_nonspace_lines": {
+            "all": {
+              "n": 138,
+              "origin_abs_median_pt": 0.14533150196078282,
+              "origin_abs_p90_pt": 0.3874402840932163,
+              "origin_signed_median_pt": -0.0688787301381808
+            },
+            "cjk": {
+              "n": 80,
+              "origin_abs_median_pt": 0.13952553272247314,
+              "origin_abs_p90_pt": 0.3262650966644287,
+              "origin_signed_median_pt": -0.05659582217541015
+            },
+            "ascii": {
+              "n": 42,
+              "origin_abs_median_pt": 0.19291700919469434,
+              "origin_abs_p90_pt": 0.5093392133712769,
+              "origin_signed_median_pt": -0.11787470181783988
+            },
+            "punctuation_or_fullwidth": {
+              "n": 16,
+              "origin_abs_median_pt": 0.14461433887484532,
+              "origin_abs_p90_pt": 0.37976324558258057,
+              "origin_signed_median_pt": -0.025010963281118848
+            }
+          },
+          "line_results": [
+            {
+              "expected_text": "酶，及下游的用于DNA修复、凋亡、检验点激活的蛋白机制。",
+              "ocr_text": "酶，及下游的用于DNA修复、凋亡、检验点激活的蛋白机制。",
+              "matched_nonspace_chars": 28,
+              "expected_nonspace_chars": 28,
+              "substitutions": [],
+              "geometry": {
+                "n": 28,
+                "origin_abs_median_pt": 0.13879311084747314,
+                "origin_abs_p90_pt": 0.14712440967562657,
+                "origin_signed_median_pt": 0.13879311084747314
+              }
+            },
+            {
+              "expected_text": "DNA损伤应答的一系列过程，由ATM、ATR参与调节。",
+              "ocr_text": "DNA损伤应答的一系列过程，由ATM、ATR参与调节。",
+              "matched_nonspace_chars": 27,
+              "expected_nonspace_chars": 27,
+              "substitutions": [],
+              "geometry": {
+                "n": 27,
+                "origin_abs_median_pt": 0.2947057485579876,
+                "origin_abs_p90_pt": 0.5445567766825263,
+                "origin_signed_median_pt": 0.054015278816223145
+              }
+            },
+            {
+              "expected_text": "4.4.2 磷酸化的效应，涉及DNA修复及细胞周期。",
+              "ocr_text": "4.4.2 磷酸化的效应，涉及DNA修复及细胞周期。",
+              "matched_nonspace_chars": 25,
+              "expected_nonspace_chars": 25,
+              "substitutions": [],
+              "geometry": {
+                "n": 25,
+                "origin_abs_median_pt": 0.2268998622894287,
+                "origin_abs_p90_pt": 0.3874402840932163,
+                "origin_signed_median_pt": -0.2268998622894287
+              }
+            },
+            {
+              "expected_text": "中文夹英文iiiWWW，英文夹中文DNA，继续正常排版。",
+              "ocr_text": "中文夹英文iiiwww，英文夹中文DNA，继续正常排版。",
+              "matched_nonspace_chars": 25,
+              "expected_nonspace_chars": 28,
+              "substitutions": [
+                {
+                  "operation": "replace",
+                  "expected": "WWW",
+                  "actual": "www"
+                }
+              ],
+              "geometry": {
+                "n": 25,
+                "origin_abs_median_pt": 0.05220198631286621,
+                "origin_abs_p90_pt": 0.13680267333984375,
+                "origin_signed_median_pt": -0.04280257225036621
+              }
+            },
+            {
+              "expected_text": "检测p53与BRCA1表达，比较RNA和DNA的变化。",
+              "ocr_text": "检测p53与BRCA1表达，比较RNA和DNA的变化。",
+              "matched_nonspace_chars": 27,
+              "expected_nonspace_chars": 27,
+              "substitutions": [],
+              "geometry": {
+                "n": 27,
+                "origin_abs_median_pt": 0.227735201517703,
+                "origin_abs_p90_pt": 0.3872946898142686,
+                "origin_signed_median_pt": 0.09943985939023037
+              }
+            },
+            {
+              "expected_text": "全角ＤＮＡ、ＡＴＭ及中文标点，保持原来的字符宽度。",
+              "ocr_text": "全角DNA、ATM及中文标点，保持原来的字符宽度。",
+              "matched_nonspace_chars": 19,
+              "expected_nonspace_chars": 25,
+              "substitutions": [
+                {
+                  "operation": "replace",
+                  "expected": "ＤＮＡ",
+                  "actual": "DNA"
+                },
+                {
+                  "operation": "replace",
+                  "expected": "ＡＴＭ",
+                  "actual": "ATM"
+                }
+              ],
+              "geometry": {
+                "n": 19,
+                "origin_abs_median_pt": 18.4072265625,
+                "origin_abs_p90_pt": 31.03271484375,
+                "origin_signed_median_pt": -18.4072265625
+              }
+            },
+            {
+              "expected_text": "短标签A与B，中英文混排的标点：括号（DNA）及百分比50%。",
+              "ocr_text": "短标签A与B，中英文混排的标点：括号（DNA）及百分比50%。",
+              "matched_nonspace_chars": 31,
+              "expected_nonspace_chars": 31,
+              "substitutions": [],
+              "geometry": {
+                "n": 31,
+                "origin_abs_median_pt": 0.08645685513815238,
+                "origin_abs_p90_pt": 0.16382598876953125,
+                "origin_signed_median_pt": -0.08645685513815238
+              }
+            }
+          ]
+        },
+        {
+          "case": "MIX_MONO",
+          "product_sha256": "097026c0739f26088efacf76d18259fa3be0c49fe9e237c4dc7bb43aac70e1da",
+          "mupdf_equals_ocr_spans": true,
+          "pdfium_equals_mupdf_literal_text": true,
+          "text_objects": 7,
+          "pixels_equal_at_200dpi": true,
+          "lines": 7,
+          "spans": 7,
+          "exact_matched_nonspace_chars": 182,
+          "reference_nonspace_chars": 191,
+          "matching_coverage": 0.9528795811518325,
+          "geometry": {
+            "all": {
+              "n": 182,
+              "origin_abs_median_pt": 0.13089613119760202,
+              "origin_abs_p90_pt": 0.36850059032440186,
+              "origin_signed_median_pt": -0.060898661613464355
+            },
+            "cjk": {
+              "n": 112,
+              "origin_abs_median_pt": 0.12842969099681056,
+              "origin_abs_p90_pt": 0.2947057485579876,
+              "origin_signed_median_pt": -0.058815836906433105
+            },
+            "ascii": {
+              "n": 48,
+              "origin_abs_median_pt": 0.1609712441762241,
+              "origin_abs_p90_pt": 0.5093392133712769,
+              "origin_signed_median_pt": -0.10155528783798928
+            },
+            "punctuation_or_fullwidth": {
+              "n": 22,
+              "origin_abs_median_pt": 0.11437416076660156,
+              "origin_abs_p90_pt": 0.36850059032440186,
+              "origin_signed_median_pt": -0.035256127516476
+            }
+          },
+          "geometry_on_exact_nonspace_lines": {
+            "all": {
+              "n": 138,
+              "origin_abs_median_pt": 0.14533150196078282,
+              "origin_abs_p90_pt": 0.3874402840932163,
+              "origin_signed_median_pt": -0.0688787301381808
+            },
+            "cjk": {
+              "n": 80,
+              "origin_abs_median_pt": 0.13952553272247314,
+              "origin_abs_p90_pt": 0.3262650966644287,
+              "origin_signed_median_pt": -0.05659582217541015
+            },
+            "ascii": {
+              "n": 42,
+              "origin_abs_median_pt": 0.19291700919469434,
+              "origin_abs_p90_pt": 0.5093392133712769,
+              "origin_signed_median_pt": -0.11787470181783988
+            },
+            "punctuation_or_fullwidth": {
+              "n": 16,
+              "origin_abs_median_pt": 0.14461433887484532,
+              "origin_abs_p90_pt": 0.37976324558258057,
+              "origin_signed_median_pt": -0.025010963281118848
+            }
+          },
+          "line_results": [
+            {
+              "expected_text": "酶，及下游的用于DNA修复、凋亡、检验点激活的蛋白机制。",
+              "ocr_text": "酶，及下游的用于DNA修复、凋亡、检验点激活的蛋白机制。",
+              "matched_nonspace_chars": 28,
+              "expected_nonspace_chars": 28,
+              "substitutions": [],
+              "geometry": {
+                "n": 28,
+                "origin_abs_median_pt": 0.13879311084747314,
+                "origin_abs_p90_pt": 0.14712440967562657,
+                "origin_signed_median_pt": 0.13879311084747314
+              }
+            },
+            {
+              "expected_text": "DNA损伤应答的一系列过程，由ATM、ATR参与调节。",
+              "ocr_text": "DNA损伤应答的一系列过程，由ATM、ATR参与调节。",
+              "matched_nonspace_chars": 27,
+              "expected_nonspace_chars": 27,
+              "substitutions": [],
+              "geometry": {
+                "n": 27,
+                "origin_abs_median_pt": 0.2947057485579876,
+                "origin_abs_p90_pt": 0.5445567766825263,
+                "origin_signed_median_pt": 0.054015278816223145
+              }
+            },
+            {
+              "expected_text": "4.4.2 磷酸化的效应，涉及DNA修复及细胞周期。",
+              "ocr_text": "4.4.2 磷酸化的效应，涉及DNA修复及细胞周期。",
+              "matched_nonspace_chars": 25,
+              "expected_nonspace_chars": 25,
+              "substitutions": [],
+              "geometry": {
+                "n": 25,
+                "origin_abs_median_pt": 0.2268998622894287,
+                "origin_abs_p90_pt": 0.3874402840932163,
+                "origin_signed_median_pt": -0.2268998622894287
+              }
+            },
+            {
+              "expected_text": "中文夹英文iiiWWW，英文夹中文DNA，继续正常排版。",
+              "ocr_text": "中文夹英文iiiwww，英文夹中文DNA，继续正常排版。",
+              "matched_nonspace_chars": 25,
+              "expected_nonspace_chars": 28,
+              "substitutions": [
+                {
+                  "operation": "replace",
+                  "expected": "WWW",
+                  "actual": "www"
+                }
+              ],
+              "geometry": {
+                "n": 25,
+                "origin_abs_median_pt": 0.05220198631286621,
+                "origin_abs_p90_pt": 0.13680267333984375,
+                "origin_signed_median_pt": -0.04280257225036621
+              }
+            },
+            {
+              "expected_text": "检测p53与BRCA1表达，比较RNA和DNA的变化。",
+              "ocr_text": "检测p53与BRCA1表达，比较RNA和DNA的变化。",
+              "matched_nonspace_chars": 27,
+              "expected_nonspace_chars": 27,
+              "substitutions": [],
+              "geometry": {
+                "n": 27,
+                "origin_abs_median_pt": 0.227735201517703,
+                "origin_abs_p90_pt": 0.3872946898142686,
+                "origin_signed_median_pt": 0.09943985939023037
+              }
+            },
+            {
+              "expected_text": "全角ＤＮＡ、ＡＴＭ及中文标点，保持原来的字符宽度。",
+              "ocr_text": "全角DNA、ATM及中文标点，保持原来的字符宽度。",
+              "matched_nonspace_chars": 19,
+              "expected_nonspace_chars": 25,
+              "substitutions": [
+                {
+                  "operation": "replace",
+                  "expected": "ＤＮＡ",
+                  "actual": "DNA"
+                },
+                {
+                  "operation": "replace",
+                  "expected": "ＡＴＭ",
+                  "actual": "ATM"
+                }
+              ],
+              "geometry": {
+                "n": 19,
+                "origin_abs_median_pt": 0.064361572265625,
+                "origin_abs_p90_pt": 0.097808837890625,
+                "origin_signed_median_pt": -0.064361572265625
+              }
+            },
+            {
+              "expected_text": "短标签A与B，中英文混排的标点：括号（DNA）及百分比50%。",
+              "ocr_text": "短标签A与B，中英文混排的标点：括号（DNA）及百分比50%。",
+              "matched_nonspace_chars": 31,
+              "expected_nonspace_chars": 31,
+              "substitutions": [],
+              "geometry": {
+                "n": 31,
+                "origin_abs_median_pt": 0.08645685513815238,
+                "origin_abs_p90_pt": 0.16382598876953125,
+                "origin_signed_median_pt": -0.08645685513815238
+              }
+            }
+          ]
+        },
+        {
+          "case": "MIX_MONO",
+          "product_sha256": "7fe6a08d18e1725d26a61ac0ebed0be00c2044bf2cdcceb8d139782325b76230",
+          "mupdf_equals_ocr_spans": true,
+          "pdfium_equals_mupdf_literal_text": true,
+          "text_objects": 7,
+          "pixels_equal_at_200dpi": true,
+          "lines": 7,
+          "spans": 7,
+          "exact_matched_nonspace_chars": 182,
+          "reference_nonspace_chars": 191,
+          "matching_coverage": 0.9528795811518325,
+          "geometry": {
+            "all": {
+              "n": 182,
+              "origin_abs_median_pt": 0.13089613119760202,
+              "origin_abs_p90_pt": 0.36850059032440186,
+              "origin_signed_median_pt": -0.060898661613464355
+            },
+            "cjk": {
+              "n": 112,
+              "origin_abs_median_pt": 0.12842969099681056,
+              "origin_abs_p90_pt": 0.2947057485579876,
+              "origin_signed_median_pt": -0.058815836906433105
+            },
+            "ascii": {
+              "n": 48,
+              "origin_abs_median_pt": 0.1609712441762241,
+              "origin_abs_p90_pt": 0.5093392133712769,
+              "origin_signed_median_pt": -0.10155528783798928
+            },
+            "punctuation_or_fullwidth": {
+              "n": 22,
+              "origin_abs_median_pt": 0.11437416076660156,
+              "origin_abs_p90_pt": 0.36850059032440186,
+              "origin_signed_median_pt": -0.035256127516476
+            }
+          },
+          "geometry_on_exact_nonspace_lines": {
+            "all": {
+              "n": 138,
+              "origin_abs_median_pt": 0.14533150196078282,
+              "origin_abs_p90_pt": 0.3874402840932163,
+              "origin_signed_median_pt": -0.0688787301381808
+            },
+            "cjk": {
+              "n": 80,
+              "origin_abs_median_pt": 0.13952553272247314,
+              "origin_abs_p90_pt": 0.3262650966644287,
+              "origin_signed_median_pt": -0.05659582217541015
+            },
+            "ascii": {
+              "n": 42,
+              "origin_abs_median_pt": 0.19291700919469434,
+              "origin_abs_p90_pt": 0.5093392133712769,
+              "origin_signed_median_pt": -0.11787470181783988
+            },
+            "punctuation_or_fullwidth": {
+              "n": 16,
+              "origin_abs_median_pt": 0.14461433887484532,
+              "origin_abs_p90_pt": 0.37976324558258057,
+              "origin_signed_median_pt": -0.025010963281118848
+            }
+          },
+          "line_results": [
+            {
+              "expected_text": "酶，及下游的用于DNA修复、凋亡、检验点激活的蛋白机制。",
+              "ocr_text": "酶，及下游的用于DNA修复、凋亡、检验点激活的蛋白机制。",
+              "matched_nonspace_chars": 28,
+              "expected_nonspace_chars": 28,
+              "substitutions": [],
+              "geometry": {
+                "n": 28,
+                "origin_abs_median_pt": 0.13879311084747314,
+                "origin_abs_p90_pt": 0.14712440967562657,
+                "origin_signed_median_pt": 0.13879311084747314
+              }
+            },
+            {
+              "expected_text": "DNA损伤应答的一系列过程，由ATM、ATR参与调节。",
+              "ocr_text": "DNA损伤应答的一系列过程，由ATM、ATR参与调节。",
+              "matched_nonspace_chars": 27,
+              "expected_nonspace_chars": 27,
+              "substitutions": [],
+              "geometry": {
+                "n": 27,
+                "origin_abs_median_pt": 0.2947057485579876,
+                "origin_abs_p90_pt": 0.5445567766825263,
+                "origin_signed_median_pt": 0.054015278816223145
+              }
+            },
+            {
+              "expected_text": "4.4.2 磷酸化的效应，涉及DNA修复及细胞周期。",
+              "ocr_text": "4.4.2 磷酸化的效应，涉及DNA修复及细胞周期。",
+              "matched_nonspace_chars": 25,
+              "expected_nonspace_chars": 25,
+              "substitutions": [],
+              "geometry": {
+                "n": 25,
+                "origin_abs_median_pt": 0.2268998622894287,
+                "origin_abs_p90_pt": 0.3874402840932163,
+                "origin_signed_median_pt": -0.2268998622894287
+              }
+            },
+            {
+              "expected_text": "中文夹英文iiiWWW，英文夹中文DNA，继续正常排版。",
+              "ocr_text": "中文夹英文iiiwww，英文夹中文DNA，继续正常排版。",
+              "matched_nonspace_chars": 25,
+              "expected_nonspace_chars": 28,
+              "substitutions": [
+                {
+                  "operation": "replace",
+                  "expected": "WWW",
+                  "actual": "www"
+                }
+              ],
+              "geometry": {
+                "n": 25,
+                "origin_abs_median_pt": 0.05220198631286621,
+                "origin_abs_p90_pt": 0.13680267333984375,
+                "origin_signed_median_pt": -0.04280257225036621
+              }
+            },
+            {
+              "expected_text": "检测p53与BRCA1表达，比较RNA和DNA的变化。",
+              "ocr_text": "检测p53与BRCA1表达，比较RNA和DNA的变化。",
+              "matched_nonspace_chars": 27,
+              "expected_nonspace_chars": 27,
+              "substitutions": [],
+              "geometry": {
+                "n": 27,
+                "origin_abs_median_pt": 0.227735201517703,
+                "origin_abs_p90_pt": 0.3872946898142686,
+                "origin_signed_median_pt": 0.09943985939023037
+              }
+            },
+            {
+              "expected_text": "全角ＤＮＡ、ＡＴＭ及中文标点，保持原来的字符宽度。",
+              "ocr_text": "全角DNA、ATM及中文标点，保持原来的字符宽度。",
+              "matched_nonspace_chars": 19,
+              "expected_nonspace_chars": 25,
+              "substitutions": [
+                {
+                  "operation": "replace",
+                  "expected": "ＤＮＡ",
+                  "actual": "DNA"
+                },
+                {
+                  "operation": "replace",
+                  "expected": "ＡＴＭ",
+                  "actual": "ATM"
+                }
+              ],
+              "geometry": {
+                "n": 19,
+                "origin_abs_median_pt": 0.064361572265625,
+                "origin_abs_p90_pt": 0.097808837890625,
+                "origin_signed_median_pt": -0.064361572265625
+              }
+            },
+            {
+              "expected_text": "短标签A与B，中英文混排的标点：括号（DNA）及百分比50%。",
+              "ocr_text": "短标签A与B，中英文混排的标点：括号（DNA）及百分比50%。",
+              "matched_nonspace_chars": 31,
+              "expected_nonspace_chars": 31,
+              "substitutions": [],
+              "geometry": {
+                "n": 31,
+                "origin_abs_median_pt": 0.08645685513815238,
+                "origin_abs_p90_pt": 0.16382598876953125,
+                "origin_signed_median_pt": -0.08645685513815238
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "case": "MIX_PROP",
+      "steps": [
+        {
+          "step": "baseline",
+          "fonts": [
+            {
+              "glyphs": 3,
+              "bytes": 640
+            }
+          ],
+          "objects": 7,
+          "lines_spans": [
+            7,
+            7
+          ],
+          "literal_text_equal": true,
+          "pixels_equal_at_200dpi": true
+        },
+        {
+          "step": "step1",
+          "fonts": [
+            {
+              "glyphs": 22,
+              "bytes": 1400
+            }
+          ],
+          "objects": 7,
+          "lines_spans": [
+            7,
+            7
+          ],
+          "literal_text_equal": true,
+          "pixels_equal_at_200dpi": true
+        },
+        {
+          "step": "step2",
+          "fonts": [
+            {
+              "glyphs": 21,
+              "bytes": 1360
+            }
+          ],
+          "objects": 7,
+          "lines_spans": [
+            7,
+            7
+          ],
+          "literal_text_equal": true,
+          "pixels_equal_at_200dpi": true
+        },
+        {
+          "step": "step3",
+          "fonts": [
+            {
+              "glyphs": 92,
+              "bytes": 4200
+            },
+            {
+              "glyphs": 73,
+              "bytes": 3440
+            }
+          ],
+          "objects": 7,
+          "lines_spans": [
+            7,
+            7
+          ],
+          "literal_text_equal": true,
+          "pixels_equal_at_200dpi": true
+        }
+      ],
+      "step3_origin_max_delta_pt": 0.0,
+      "step3_loose_box_max_delta_pt": 0.378448486328125,
+      "step3_occurrence_advances_equal": true,
+      "ink_boundaries": {
+        "boundary_samples": 382,
+        "before_median_pt": 0.964893798828129,
+        "after_median_pt": 0.01649841308594091,
+        "before_mean_pt": 1.5947461900161828,
+        "after_mean_pt": 0.43811179355801166,
+        "normalized_fullwidth_origin_samples": 6,
+        "normalized_fullwidth_origin_median_pt": 0.022686004638671875,
+        "normalized_fullwidth_origin_max_pt": 0.035186767578125
+      },
+      "origins": [
+        {
+          "case": "MIX_PROP",
+          "product_sha256": "69239299caf2884bfb2d5baab0cd200b297fd881c19ca4a4e6a2ef2959679b61",
+          "mupdf_equals_ocr_spans": true,
+          "pdfium_equals_mupdf_literal_text": true,
+          "text_objects": 7,
+          "pixels_equal_at_200dpi": true,
+          "lines": 7,
+          "spans": 7,
+          "exact_matched_nonspace_chars": 185,
+          "reference_nonspace_chars": 191,
+          "matching_coverage": 0.9685863874345549,
+          "geometry": {
+            "all": {
+              "n": 185,
+              "origin_abs_median_pt": 3.630671262741089,
+              "origin_abs_p90_pt": 10.667967081069946,
+              "origin_signed_median_pt": -2.7745516300201416
+            },
+            "cjk": {
+              "n": 112,
+              "origin_abs_median_pt": 3.7796894907951355,
+              "origin_abs_p90_pt": 13.67266845703125,
+              "origin_signed_median_pt": -3.7796894907951355
+            },
+            "ascii": {
+              "n": 51,
+              "origin_abs_median_pt": 2.309520959854126,
+              "origin_abs_p90_pt": 7.93597412109375,
+              "origin_signed_median_pt": -0.8525729179382324
+            },
+            "punctuation_or_fullwidth": {
+              "n": 22,
+              "origin_abs_median_pt": 7.469022452831268,
+              "origin_abs_p90_pt": 9.873229384422302,
+              "origin_signed_median_pt": -7.469022452831268
+            }
+          },
+          "geometry_on_exact_nonspace_lines": {
+            "all": {
+              "n": 166,
+              "origin_abs_median_pt": 2.7824089527130127,
+              "origin_abs_p90_pt": 8.364851832389832,
+              "origin_signed_median_pt": -2.293609917163849
+            },
+            "cjk": {
+              "n": 96,
+              "origin_abs_median_pt": 2.738909065723419,
+              "origin_abs_p90_pt": 8.579650282859802,
+              "origin_signed_median_pt": -2.6686341762542725
+            },
+            "ascii": {
+              "n": 51,
+              "origin_abs_median_pt": 2.309520959854126,
+              "origin_abs_p90_pt": 7.93597412109375,
+              "origin_signed_median_pt": -0.8525729179382324
+            },
+            "punctuation_or_fullwidth": {
+              "n": 19,
+              "origin_abs_median_pt": 5.548002481460571,
+              "origin_abs_p90_pt": 8.60401725769043,
+              "origin_signed_median_pt": -5.548002481460571
+            }
+          },
+          "line_results": [
+            {
+              "expected_text": "酶，及下游的用于DNA修复、凋亡、检验点激活的蛋白机制。",
+              "ocr_text": "酶，及下游的用于DNA修复、凋亡、检验点激活的蛋白机制。",
+              "matched_nonspace_chars": 28,
+              "expected_nonspace_chars": 28,
+              "substitutions": [],
+              "geometry": {
+                "n": 28,
+                "origin_abs_median_pt": 7.557799458503723,
+                "origin_abs_p90_pt": 8.095885396003723,
+                "origin_signed_median_pt": -7.557799458503723
+              }
+            },
+            {
+              "expected_text": "DNA损伤应答的一系列过程，由ATM、ATR参与调节。",
+              "ocr_text": "DNA损伤应答的一系列过程，由ATM、ATR参与调节。",
+              "matched_nonspace_chars": 27,
+              "expected_nonspace_chars": 27,
+              "substitutions": [],
+              "geometry": {
+                "n": 27,
+                "origin_abs_median_pt": 4.795988321304321,
+                "origin_abs_p90_pt": 9.163938760757446,
+                "origin_signed_median_pt": -4.795988321304321
+              }
+            },
+            {
+              "expected_text": "4.4.2 磷酸化的效应，涉及DNA修复及细胞周期。",
+              "ocr_text": "4.4.2磷酸化的效应，涉及DNA修复及细胞周期。",
+              "matched_nonspace_chars": 25,
+              "expected_nonspace_chars": 25,
+              "substitutions": [],
+              "geometry": {
+                "n": 25,
+                "origin_abs_median_pt": 1.4942848682403564,
+                "origin_abs_p90_pt": 8.319136500358582,
+                "origin_signed_median_pt": -0.0508573055267334
+              }
+            },
+            {
+              "expected_text": "中文夹英文iiiWWW，英文夹中文DNA，继续正常排版。",
+              "ocr_text": "中文夹英文iiiWWW，英文夹中文DNA，继续正常排版。",
+              "matched_nonspace_chars": 28,
+              "expected_nonspace_chars": 28,
+              "substitutions": [],
+              "geometry": {
+                "n": 28,
+                "origin_abs_median_pt": 4.247702956199646,
+                "origin_abs_p90_pt": 9.873229384422302,
+                "origin_signed_median_pt": -2.612846612930298
+              }
+            },
+            {
+              "expected_text": "检测p53与BRCA1表达，比较RNA和DNA的变化。",
+              "ocr_text": "检测p53与BRCA1表达，比较RNA和DNA的变化。",
+              "matched_nonspace_chars": 27,
+              "expected_nonspace_chars": 27,
+              "substitutions": [],
+              "geometry": {
+                "n": 27,
+                "origin_abs_median_pt": 3.7760159969329834,
+                "origin_abs_p90_pt": 10.564021468162537,
+                "origin_signed_median_pt": -3.7760159969329834
+              }
+            },
+            {
+              "expected_text": "全角ＤＮＡ、ＡＴＭ及中文标点，保持原来的字符宽度。",
+              "ocr_text": "全角DNA、ATM及中文标点，保持原来的字符宽度。",
+              "matched_nonspace_chars": 19,
+              "expected_nonspace_chars": 25,
+              "substitutions": [
+                {
+                  "operation": "replace",
+                  "expected": "ＤＮＡ",
+                  "actual": "DNA"
+                },
+                {
+                  "operation": "replace",
+                  "expected": "ＡＴＭ",
+                  "actual": "ATM"
+                }
+              ],
+              "geometry": {
+                "n": 19,
+                "origin_abs_median_pt": 18.4072265625,
+                "origin_abs_p90_pt": 31.03271484375,
+                "origin_signed_median_pt": -18.4072265625
+              }
+            },
+            {
+              "expected_text": "短标签A与B，中英文混排的标点：括号（DNA）及百分比50%。",
+              "ocr_text": "短标签A与B，中英文混排的标点：括号（DNA）及百分比50%。",
+              "matched_nonspace_chars": 31,
+              "expected_nonspace_chars": 31,
+              "substitutions": [],
+              "geometry": {
+                "n": 31,
+                "origin_abs_median_pt": 1.6573131084442139,
+                "origin_abs_p90_pt": 3.630671262741089,
+                "origin_signed_median_pt": -0.31601452827453613
+              }
+            }
+          ]
+        },
+        {
+          "case": "MIX_PROP",
+          "product_sha256": "a96dce3b1ffe5c5b57926a0762215d4fcc9e4b5a1fd60dc5d0f1feff14d658d6",
+          "mupdf_equals_ocr_spans": true,
+          "pdfium_equals_mupdf_literal_text": true,
+          "text_objects": 7,
+          "pixels_equal_at_200dpi": true,
+          "lines": 7,
+          "spans": 7,
+          "exact_matched_nonspace_chars": 185,
+          "reference_nonspace_chars": 191,
+          "matching_coverage": 0.9685863874345549,
+          "geometry": {
+            "all": {
+              "n": 185,
+              "origin_abs_median_pt": 0.16582751274108887,
+              "origin_abs_p90_pt": 4.133876085281372,
+              "origin_signed_median_pt": -0.01965188980102539
+            },
+            "cjk": {
+              "n": 112,
+              "origin_abs_median_pt": 0.16671836376190186,
+              "origin_abs_p90_pt": 13.67266845703125,
+              "origin_signed_median_pt": -0.010328471660614014
+            },
+            "ascii": {
+              "n": 51,
+              "origin_abs_median_pt": 0.18680977821350098,
+              "origin_abs_p90_pt": 1.8342851400375366,
+              "origin_signed_median_pt": -0.0595703125
+            },
+            "punctuation_or_fullwidth": {
+              "n": 22,
+              "origin_abs_median_pt": 0.15017491579055786,
+              "origin_abs_p90_pt": 8.9381103515625,
+              "origin_signed_median_pt": 0.020050644874572754
+            }
+          },
+          "geometry_on_exact_nonspace_lines": {
+            "all": {
+              "n": 166,
+              "origin_abs_median_pt": 0.1480920910835266,
+              "origin_abs_p90_pt": 0.4592573642730713,
+              "origin_signed_median_pt": 0.011932969093322754
+            },
+            "cjk": {
+              "n": 96,
+              "origin_abs_median_pt": 0.14111000299453735,
+              "origin_abs_p90_pt": 0.33508217334747314,
+              "origin_signed_median_pt": 0.02871483564376831
+            },
+            "ascii": {
+              "n": 51,
+              "origin_abs_median_pt": 0.18680977821350098,
+              "origin_abs_p90_pt": 1.8342851400375366,
+              "origin_signed_median_pt": -0.0595703125
+            },
+            "punctuation_or_fullwidth": {
+              "n": 19,
+              "origin_abs_median_pt": 0.13960349559783936,
+              "origin_abs_p90_pt": 0.5519087314605713,
+              "origin_signed_median_pt": 0.04877817630767822
+            }
+          },
+          "line_results": [
+            {
+              "expected_text": "酶，及下游的用于DNA修复、凋亡、检验点激活的蛋白机制。",
+              "ocr_text": "酶，及下游的用于DNA修复、凋亡、检验点激活的蛋白机制。",
+              "matched_nonspace_chars": 28,
+              "expected_nonspace_chars": 28,
+              "substitutions": [],
+              "geometry": {
+                "n": 28,
+                "origin_abs_median_pt": 0.1500176191329956,
+                "origin_abs_p90_pt": 0.19807517528533936,
+                "origin_signed_median_pt": 0.1416863203048706
+              }
+            },
+            {
+              "expected_text": "DNA损伤应答的一系列过程，由ATM、ATR参与调节。",
+              "ocr_text": "DNA损伤应答的一系列过程，由ATM、ATR参与调节。",
+              "matched_nonspace_chars": 27,
+              "expected_nonspace_chars": 27,
+              "substitutions": [],
+              "geometry": {
+                "n": 27,
+                "origin_abs_median_pt": 0.3166215419769287,
+                "origin_abs_p90_pt": 0.5519087314605713,
+                "origin_signed_median_pt": -0.24240028858184814
+              }
+            },
+            {
+              "expected_text": "4.4.2 磷酸化的效应，涉及DNA修复及细胞周期。",
+              "ocr_text": "4.4.2磷酸化的效应，涉及DNA修复及细胞周期。",
+              "matched_nonspace_chars": 25,
+              "expected_nonspace_chars": 25,
+              "substitutions": [],
+              "geometry": {
+                "n": 25,
+                "origin_abs_median_pt": 0.2186739444732666,
+                "origin_abs_p90_pt": 4.067187070846558,
+                "origin_signed_median_pt": 0.2186739444732666
+              }
+            },
+            {
+              "expected_text": "中文夹英文iiiWWW，英文夹中文DNA，继续正常排版。",
+              "ocr_text": "中文夹英文iiiWWW，英文夹中文DNA，继续正常排版。",
+              "matched_nonspace_chars": 28,
+              "expected_nonspace_chars": 28,
+              "substitutions": [],
+              "geometry": {
+                "n": 28,
+                "origin_abs_median_pt": 0.0539247989654541,
+                "origin_abs_p90_pt": 0.1269989013671875,
+                "origin_signed_median_pt": -0.0539247989654541
+              }
+            },
+            {
+              "expected_text": "检测p53与BRCA1表达，比较RNA和DNA的变化。",
+              "ocr_text": "检测p53与BRCA1表达，比较RNA和DNA的变化。",
+              "matched_nonspace_chars": 27,
+              "expected_nonspace_chars": 27,
+              "substitutions": [],
+              "geometry": {
+                "n": 27,
+                "origin_abs_median_pt": 0.19012069702148438,
+                "origin_abs_p90_pt": 0.3275318145751953,
+                "origin_signed_median_pt": -0.012908697128295898
+              }
+            },
+            {
+              "expected_text": "全角ＤＮＡ、ＡＴＭ及中文标点，保持原来的字符宽度。",
+              "ocr_text": "全角DNA、ATM及中文标点，保持原来的字符宽度。",
+              "matched_nonspace_chars": 19,
+              "expected_nonspace_chars": 25,
+              "substitutions": [
+                {
+                  "operation": "replace",
+                  "expected": "ＤＮＡ",
+                  "actual": "DNA"
+                },
+                {
+                  "operation": "replace",
+                  "expected": "ＡＴＭ",
+                  "actual": "ATM"
+                }
+              ],
+              "geometry": {
+                "n": 19,
+                "origin_abs_median_pt": 18.4072265625,
+                "origin_abs_p90_pt": 31.03271484375,
+                "origin_signed_median_pt": -18.4072265625
+              }
+            },
+            {
+              "expected_text": "短标签A与B，中英文混排的标点：括号（DNA）及百分比50%。",
+              "ocr_text": "短标签A与B，中英文混排的标点：括号（DNA）及百分比50%。",
+              "matched_nonspace_chars": 31,
+              "expected_nonspace_chars": 31,
+              "substitutions": [],
+              "geometry": {
+                "n": 31,
+                "origin_abs_median_pt": 0.11909067630767822,
+                "origin_abs_p90_pt": 0.4255387783050537,
+                "origin_signed_median_pt": 0.04278063774108887
+              }
+            }
+          ]
+        },
+        {
+          "case": "MIX_PROP",
+          "product_sha256": "1db28acfae920be1bac4d5d3e4f00eb77b063a25cfc8435f994e9f4dbd6e92f2",
+          "mupdf_equals_ocr_spans": true,
+          "pdfium_equals_mupdf_literal_text": true,
+          "text_objects": 7,
+          "pixels_equal_at_200dpi": true,
+          "lines": 7,
+          "spans": 7,
+          "exact_matched_nonspace_chars": 185,
+          "reference_nonspace_chars": 191,
+          "matching_coverage": 0.9685863874345549,
+          "geometry": {
+            "all": {
+              "n": 185,
+              "origin_abs_median_pt": 0.13512039184570312,
+              "origin_abs_p90_pt": 0.4286670684814453,
+              "origin_signed_median_pt": -0.01377558708190918
+            },
+            "cjk": {
+              "n": 112,
+              "origin_abs_median_pt": 0.11898213624954224,
+              "origin_abs_p90_pt": 0.3211631774902344,
+              "origin_signed_median_pt": -0.007979035377502441
+            },
+            "ascii": {
+              "n": 51,
+              "origin_abs_median_pt": 0.18680977821350098,
+              "origin_abs_p90_pt": 1.8342851400375366,
+              "origin_signed_median_pt": -0.0595703125
+            },
+            "punctuation_or_fullwidth": {
+              "n": 22,
+              "origin_abs_median_pt": 0.09875237941741943,
+              "origin_abs_p90_pt": 0.5298023223876953,
+              "origin_signed_median_pt": 0.020050644874572754
+            }
+          },
+          "geometry_on_exact_nonspace_lines": {
+            "all": {
+              "n": 166,
+              "origin_abs_median_pt": 0.1480920910835266,
+              "origin_abs_p90_pt": 0.4592573642730713,
+              "origin_signed_median_pt": 0.011932969093322754
+            },
+            "cjk": {
+              "n": 96,
+              "origin_abs_median_pt": 0.14111000299453735,
+              "origin_abs_p90_pt": 0.33508217334747314,
+              "origin_signed_median_pt": 0.02871483564376831
+            },
+            "ascii": {
+              "n": 51,
+              "origin_abs_median_pt": 0.18680977821350098,
+              "origin_abs_p90_pt": 1.8342851400375366,
+              "origin_signed_median_pt": -0.0595703125
+            },
+            "punctuation_or_fullwidth": {
+              "n": 19,
+              "origin_abs_median_pt": 0.13960349559783936,
+              "origin_abs_p90_pt": 0.5519087314605713,
+              "origin_signed_median_pt": 0.04877817630767822
+            }
+          },
+          "line_results": [
+            {
+              "expected_text": "酶，及下游的用于DNA修复、凋亡、检验点激活的蛋白机制。",
+              "ocr_text": "酶，及下游的用于DNA修复、凋亡、检验点激活的蛋白机制。",
+              "matched_nonspace_chars": 28,
+              "expected_nonspace_chars": 28,
+              "substitutions": [],
+              "geometry": {
+                "n": 28,
+                "origin_abs_median_pt": 0.1500176191329956,
+                "origin_abs_p90_pt": 0.19807517528533936,
+                "origin_signed_median_pt": 0.1416863203048706
+              }
+            },
+            {
+              "expected_text": "DNA损伤应答的一系列过程，由ATM、ATR参与调节。",
+              "ocr_text": "DNA损伤应答的一系列过程，由ATM、ATR参与调节。",
+              "matched_nonspace_chars": 27,
+              "expected_nonspace_chars": 27,
+              "substitutions": [],
+              "geometry": {
+                "n": 27,
+                "origin_abs_median_pt": 0.3166215419769287,
+                "origin_abs_p90_pt": 0.5519087314605713,
+                "origin_signed_median_pt": -0.24240028858184814
+              }
+            },
+            {
+              "expected_text": "4.4.2 磷酸化的效应，涉及DNA修复及细胞周期。",
+              "ocr_text": "4.4.2磷酸化的效应，涉及DNA修复及细胞周期。",
+              "matched_nonspace_chars": 25,
+              "expected_nonspace_chars": 25,
+              "substitutions": [],
+              "geometry": {
+                "n": 25,
+                "origin_abs_median_pt": 0.2186739444732666,
+                "origin_abs_p90_pt": 4.067187070846558,
+                "origin_signed_median_pt": 0.2186739444732666
+              }
+            },
+            {
+              "expected_text": "中文夹英文iiiWWW，英文夹中文DNA，继续正常排版。",
+              "ocr_text": "中文夹英文iiiWWW，英文夹中文DNA，继续正常排版。",
+              "matched_nonspace_chars": 28,
+              "expected_nonspace_chars": 28,
+              "substitutions": [],
+              "geometry": {
+                "n": 28,
+                "origin_abs_median_pt": 0.0539247989654541,
+                "origin_abs_p90_pt": 0.1269989013671875,
+                "origin_signed_median_pt": -0.0539247989654541
+              }
+            },
+            {
+              "expected_text": "检测p53与BRCA1表达，比较RNA和DNA的变化。",
+              "ocr_text": "检测p53与BRCA1表达，比较RNA和DNA的变化。",
+              "matched_nonspace_chars": 27,
+              "expected_nonspace_chars": 27,
+              "substitutions": [],
+              "geometry": {
+                "n": 27,
+                "origin_abs_median_pt": 0.19012069702148438,
+                "origin_abs_p90_pt": 0.3275318145751953,
+                "origin_signed_median_pt": -0.012908697128295898
+              }
+            },
+            {
+              "expected_text": "全角ＤＮＡ、ＡＴＭ及中文标点，保持原来的字符宽度。",
+              "ocr_text": "全角DNA、ATM及中文标点，保持原来的字符宽度。",
+              "matched_nonspace_chars": 19,
+              "expected_nonspace_chars": 25,
+              "substitutions": [
+                {
+                  "operation": "replace",
+                  "expected": "ＤＮＡ",
+                  "actual": "DNA"
+                },
+                {
+                  "operation": "replace",
+                  "expected": "ＡＴＭ",
+                  "actual": "ATM"
+                }
+              ],
+              "geometry": {
+                "n": 19,
+                "origin_abs_median_pt": 0.064361572265625,
+                "origin_abs_p90_pt": 0.097808837890625,
+                "origin_signed_median_pt": -0.064361572265625
+              }
+            },
+            {
+              "expected_text": "短标签A与B，中英文混排的标点：括号（DNA）及百分比50%。",
+              "ocr_text": "短标签A与B，中英文混排的标点：括号（DNA）及百分比50%。",
+              "matched_nonspace_chars": 31,
+              "expected_nonspace_chars": 31,
+              "substitutions": [],
+              "geometry": {
+                "n": 31,
+                "origin_abs_median_pt": 0.11909067630767822,
+                "origin_abs_p90_pt": 0.4255387783050537,
+                "origin_signed_median_pt": 0.04278063774108887
+              }
+            }
+          ]
+        },
+        {
+          "case": "MIX_PROP",
+          "product_sha256": "a58d34a8e15b4c85e47b5ca95952c3d7b0966c2a44bcfb5db722fc628a421463",
+          "mupdf_equals_ocr_spans": true,
+          "pdfium_equals_mupdf_literal_text": true,
+          "text_objects": 7,
+          "pixels_equal_at_200dpi": true,
+          "lines": 7,
+          "spans": 7,
+          "exact_matched_nonspace_chars": 185,
+          "reference_nonspace_chars": 191,
+          "matching_coverage": 0.9685863874345549,
+          "geometry": {
+            "all": {
+              "n": 185,
+              "origin_abs_median_pt": 0.13512039184570312,
+              "origin_abs_p90_pt": 0.4286670684814453,
+              "origin_signed_median_pt": -0.01377558708190918
+            },
+            "cjk": {
+              "n": 112,
+              "origin_abs_median_pt": 0.11898213624954224,
+              "origin_abs_p90_pt": 0.3211631774902344,
+              "origin_signed_median_pt": -0.007979035377502441
+            },
+            "ascii": {
+              "n": 51,
+              "origin_abs_median_pt": 0.18680977821350098,
+              "origin_abs_p90_pt": 1.8342851400375366,
+              "origin_signed_median_pt": -0.0595703125
+            },
+            "punctuation_or_fullwidth": {
+              "n": 22,
+              "origin_abs_median_pt": 0.09875237941741943,
+              "origin_abs_p90_pt": 0.5298023223876953,
+              "origin_signed_median_pt": 0.020050644874572754
+            }
+          },
+          "geometry_on_exact_nonspace_lines": {
+            "all": {
+              "n": 166,
+              "origin_abs_median_pt": 0.1480920910835266,
+              "origin_abs_p90_pt": 0.4592573642730713,
+              "origin_signed_median_pt": 0.011932969093322754
+            },
+            "cjk": {
+              "n": 96,
+              "origin_abs_median_pt": 0.14111000299453735,
+              "origin_abs_p90_pt": 0.33508217334747314,
+              "origin_signed_median_pt": 0.02871483564376831
+            },
+            "ascii": {
+              "n": 51,
+              "origin_abs_median_pt": 0.18680977821350098,
+              "origin_abs_p90_pt": 1.8342851400375366,
+              "origin_signed_median_pt": -0.0595703125
+            },
+            "punctuation_or_fullwidth": {
+              "n": 19,
+              "origin_abs_median_pt": 0.13960349559783936,
+              "origin_abs_p90_pt": 0.5519087314605713,
+              "origin_signed_median_pt": 0.04877817630767822
+            }
+          },
+          "line_results": [
+            {
+              "expected_text": "酶，及下游的用于DNA修复、凋亡、检验点激活的蛋白机制。",
+              "ocr_text": "酶，及下游的用于DNA修复、凋亡、检验点激活的蛋白机制。",
+              "matched_nonspace_chars": 28,
+              "expected_nonspace_chars": 28,
+              "substitutions": [],
+              "geometry": {
+                "n": 28,
+                "origin_abs_median_pt": 0.1500176191329956,
+                "origin_abs_p90_pt": 0.19807517528533936,
+                "origin_signed_median_pt": 0.1416863203048706
+              }
+            },
+            {
+              "expected_text": "DNA损伤应答的一系列过程，由ATM、ATR参与调节。",
+              "ocr_text": "DNA损伤应答的一系列过程，由ATM、ATR参与调节。",
+              "matched_nonspace_chars": 27,
+              "expected_nonspace_chars": 27,
+              "substitutions": [],
+              "geometry": {
+                "n": 27,
+                "origin_abs_median_pt": 0.3166215419769287,
+                "origin_abs_p90_pt": 0.5519087314605713,
+                "origin_signed_median_pt": -0.24240028858184814
+              }
+            },
+            {
+              "expected_text": "4.4.2 磷酸化的效应，涉及DNA修复及细胞周期。",
+              "ocr_text": "4.4.2磷酸化的效应，涉及DNA修复及细胞周期。",
+              "matched_nonspace_chars": 25,
+              "expected_nonspace_chars": 25,
+              "substitutions": [],
+              "geometry": {
+                "n": 25,
+                "origin_abs_median_pt": 0.2186739444732666,
+                "origin_abs_p90_pt": 4.067187070846558,
+                "origin_signed_median_pt": 0.2186739444732666
+              }
+            },
+            {
+              "expected_text": "中文夹英文iiiWWW，英文夹中文DNA，继续正常排版。",
+              "ocr_text": "中文夹英文iiiWWW，英文夹中文DNA，继续正常排版。",
+              "matched_nonspace_chars": 28,
+              "expected_nonspace_chars": 28,
+              "substitutions": [],
+              "geometry": {
+                "n": 28,
+                "origin_abs_median_pt": 0.0539247989654541,
+                "origin_abs_p90_pt": 0.1269989013671875,
+                "origin_signed_median_pt": -0.0539247989654541
+              }
+            },
+            {
+              "expected_text": "检测p53与BRCA1表达，比较RNA和DNA的变化。",
+              "ocr_text": "检测p53与BRCA1表达，比较RNA和DNA的变化。",
+              "matched_nonspace_chars": 27,
+              "expected_nonspace_chars": 27,
+              "substitutions": [],
+              "geometry": {
+                "n": 27,
+                "origin_abs_median_pt": 0.19012069702148438,
+                "origin_abs_p90_pt": 0.3275318145751953,
+                "origin_signed_median_pt": -0.012908697128295898
+              }
+            },
+            {
+              "expected_text": "全角ＤＮＡ、ＡＴＭ及中文标点，保持原来的字符宽度。",
+              "ocr_text": "全角DNA、ATM及中文标点，保持原来的字符宽度。",
+              "matched_nonspace_chars": 19,
+              "expected_nonspace_chars": 25,
+              "substitutions": [
+                {
+                  "operation": "replace",
+                  "expected": "ＤＮＡ",
+                  "actual": "DNA"
+                },
+                {
+                  "operation": "replace",
+                  "expected": "ＡＴＭ",
+                  "actual": "ATM"
+                }
+              ],
+              "geometry": {
+                "n": 19,
+                "origin_abs_median_pt": 0.064361572265625,
+                "origin_abs_p90_pt": 0.097808837890625,
+                "origin_signed_median_pt": -0.064361572265625
+              }
+            },
+            {
+              "expected_text": "短标签A与B，中英文混排的标点：括号（DNA）及百分比50%。",
+              "ocr_text": "短标签A与B，中英文混排的标点：括号（DNA）及百分比50%。",
+              "matched_nonspace_chars": 31,
+              "expected_nonspace_chars": 31,
+              "substitutions": [],
+              "geometry": {
+                "n": 31,
+                "origin_abs_median_pt": 0.11909067630767822,
+                "origin_abs_p90_pt": 0.4255387783050537,
+                "origin_signed_median_pt": 0.04278063774108887
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "case": "MIX_SMALL",
+      "steps": [
+        {
+          "step": "baseline",
+          "fonts": [
+            {
+              "glyphs": 3,
+              "bytes": 640
+            }
+          ],
+          "objects": 7,
+          "lines_spans": [
+            7,
+            7
+          ],
+          "literal_text_equal": true,
+          "pixels_equal_at_200dpi": true
+        },
+        {
+          "step": "step1",
+          "fonts": [
+            {
+              "glyphs": 19,
+              "bytes": 1280
+            }
+          ],
+          "objects": 7,
+          "lines_spans": [
+            7,
+            7
+          ],
+          "literal_text_equal": true,
+          "pixels_equal_at_200dpi": true
+        },
+        {
+          "step": "step2",
+          "fonts": [
+            {
+              "glyphs": 19,
+              "bytes": 1280
+            }
+          ],
+          "objects": 7,
+          "lines_spans": [
+            7,
+            7
+          ],
+          "literal_text_equal": true,
+          "pixels_equal_at_200dpi": true
+        },
+        {
+          "step": "step3",
+          "fonts": [
+            {
+              "glyphs": 93,
+              "bytes": 4240
+            },
+            {
+              "glyphs": 68,
+              "bytes": 3240
+            }
+          ],
+          "objects": 7,
+          "lines_spans": [
+            7,
+            7
+          ],
+          "literal_text_equal": true,
+          "pixels_equal_at_200dpi": true
+        }
+      ],
+      "step3_origin_max_delta_pt": 0.0,
+      "step3_loose_box_max_delta_pt": 2.5689926147460938,
+      "step3_occurrence_advances_equal": true,
+      "ink_boundaries": {
+        "boundary_samples": 382,
+        "before_median_pt": 0.9083610534667912,
+        "after_median_pt": 0.016007385253914208,
+        "before_mean_pt": 1.5161503089784947,
+        "after_mean_pt": 0.4239856152759164,
+        "normalized_fullwidth_origin_samples": 6,
+        "normalized_fullwidth_origin_median_pt": 0.022686004638671875,
+        "normalized_fullwidth_origin_max_pt": 0.035186767578125
+      },
+      "origins": [
+        {
+          "case": "MIX_SMALL",
+          "product_sha256": "51554659fcc7176ec03a052f220b8ece1bcc88c4cdd2c46f6592433cbaba6be5",
+          "mupdf_equals_ocr_spans": true,
+          "pdfium_equals_mupdf_literal_text": true,
+          "text_objects": 7,
+          "pixels_equal_at_200dpi": true,
+          "lines": 7,
+          "spans": 7,
+          "exact_matched_nonspace_chars": 185,
+          "reference_nonspace_chars": 191,
+          "matching_coverage": 0.9685863874345549,
+          "geometry": {
+            "all": {
+              "n": 185,
+              "origin_abs_median_pt": 3.487041413784027,
+              "origin_abs_p90_pt": 8.9381103515625,
+              "origin_signed_median_pt": -2.624554306268692
+            },
+            "cjk": {
+              "n": 112,
+              "origin_abs_median_pt": 3.6769634634256363,
+              "origin_abs_p90_pt": 13.67266845703125,
+              "origin_signed_median_pt": -2.693698823451996
+            },
+            "ascii": {
+              "n": 51,
+              "origin_abs_median_pt": 2.8036410212516785,
+              "origin_abs_p90_pt": 6.230710446834564,
+              "origin_signed_median_pt": -1.2959976196289062
+            },
+            "punctuation_or_fullwidth": {
+              "n": 22,
+              "origin_abs_median_pt": 4.6758241802453995,
+              "origin_abs_p90_pt": 8.9381103515625,
+              "origin_signed_median_pt": -4.6758241802453995
+            }
+          },
+          "geometry_on_exact_nonspace_lines": {
+            "all": {
+              "n": 166,
+              "origin_abs_median_pt": 3.0359599590301514,
+              "origin_abs_p90_pt": 6.6651032865047455,
+              "origin_signed_median_pt": -2.162337690591812
+            },
+            "cjk": {
+              "n": 96,
+              "origin_abs_median_pt": 2.693698823451996,
+              "origin_abs_p90_pt": 6.416106730699539,
+              "origin_signed_median_pt": -2.1862789541482925
+            },
+            "ascii": {
+              "n": 51,
+              "origin_abs_median_pt": 2.8036410212516785,
+              "origin_abs_p90_pt": 6.230710446834564,
+              "origin_signed_median_pt": -1.2959976196289062
+            },
+            "punctuation_or_fullwidth": {
+              "n": 19,
+              "origin_abs_median_pt": 4.144366592168808,
+              "origin_abs_p90_pt": 7.423990726470947,
+              "origin_signed_median_pt": -4.144366592168808
+            }
+          },
+          "line_results": [
+            {
+              "expected_text": "酶，及下游的用于DNA修复、凋亡、检验点激活的蛋白机制。",
+              "ocr_text": "酶，及下游的用于DNA修复、凋亡、检验点激活的蛋白机制。",
+              "matched_nonspace_chars": 28,
+              "expected_nonspace_chars": 28,
+              "substitutions": [],
+              "geometry": {
+                "n": 28,
+                "origin_abs_median_pt": 4.270404189825058,
+                "origin_abs_p90_pt": 7.1692536771297455,
+                "origin_signed_median_pt": -4.270404189825058
+              }
+            },
+            {
+              "expected_text": "DNA损伤应答的一系列过程，由ATM、ATR参与调节。",
+              "ocr_text": "DNA损伤应答的一系列过程，由ATM、ATR参与调节。",
+              "matched_nonspace_chars": 27,
+              "expected_nonspace_chars": 27,
+              "substitutions": [],
+              "geometry": {
+                "n": 27,
+                "origin_abs_median_pt": 2.624554306268692,
+                "origin_abs_p90_pt": 5.171026885509491,
+                "origin_signed_median_pt": -2.624554306268692
+              }
+            },
+            {
+              "expected_text": "4.4.2 磷酸化的效应，涉及DNA修复及细胞周期。",
+              "ocr_text": "4.4.2磷酸化的效应，涉及DNA修复及细胞周期。",
+              "matched_nonspace_chars": 25,
+              "expected_nonspace_chars": 25,
+              "substitutions": [],
+              "geometry": {
+                "n": 25,
+                "origin_abs_median_pt": 3.9622108042240143,
+                "origin_abs_p90_pt": 7.093665271997452,
+                "origin_signed_median_pt": 1.5089990496635437
+              }
+            },
+            {
+              "expected_text": "中文夹英文iiiWWW，英文夹中文DNA，继续正常排版。",
+              "ocr_text": "中文夹英文iiiWWW，英文夹中文DNA，继续正常排版。",
+              "matched_nonspace_chars": 28,
+              "expected_nonspace_chars": 28,
+              "substitutions": [],
+              "geometry": {
+                "n": 28,
+                "origin_abs_median_pt": 2.3256627023220062,
+                "origin_abs_p90_pt": 6.935241252183914,
+                "origin_signed_median_pt": -0.8776913583278656
+              }
+            },
+            {
+              "expected_text": "检测p53与BRCA1表达，比较RNA和DNA的变化。",
+              "ocr_text": "检测p53与BRCA1表达，比较RNA和DNA的变化。",
+              "matched_nonspace_chars": 27,
+              "expected_nonspace_chars": 27,
+              "substitutions": [],
+              "geometry": {
+                "n": 27,
+                "origin_abs_median_pt": 1.2959976196289062,
+                "origin_abs_p90_pt": 6.567972660064697,
+                "origin_signed_median_pt": -1.2409551739692688
+              }
+            },
+            {
+              "expected_text": "全角ＤＮＡ、ＡＴＭ及中文标点，保持原来的字符宽度。",
+              "ocr_text": "全角DNA、ATM及中文标点，保持原来的字符宽度。",
+              "matched_nonspace_chars": 19,
+              "expected_nonspace_chars": 25,
+              "substitutions": [
+                {
+                  "operation": "replace",
+                  "expected": "ＤＮＡ",
+                  "actual": "DNA"
+                },
+                {
+                  "operation": "replace",
+                  "expected": "ＡＴＭ",
+                  "actual": "ATM"
+                }
+              ],
+              "geometry": {
+                "n": 19,
+                "origin_abs_median_pt": 18.4072265625,
+                "origin_abs_p90_pt": 31.03271484375,
+                "origin_signed_median_pt": -18.4072265625
+              }
+            },
+            {
+              "expected_text": "短标签A与B，中英文混排的标点：括号（DNA）及百分比50%。",
+              "ocr_text": "短标签A与B，中英文混排的标点：括号（DNA）及百分比50%。",
+              "matched_nonspace_chars": 31,
+              "expected_nonspace_chars": 31,
+              "substitutions": [],
+              "geometry": {
+                "n": 31,
+                "origin_abs_median_pt": 3.2603721022605896,
+                "origin_abs_p90_pt": 6.352523118257523,
+                "origin_signed_median_pt": -3.2603721022605896
+              }
+            }
+          ]
+        },
+        {
+          "case": "MIX_SMALL",
+          "product_sha256": "9a55e90f6d209734dc3b34de01f61e5aa09c08141d8850218ace4606db0e23ad",
+          "mupdf_equals_ocr_spans": true,
+          "pdfium_equals_mupdf_literal_text": true,
+          "text_objects": 7,
+          "pixels_equal_at_200dpi": true,
+          "lines": 7,
+          "spans": 7,
+          "exact_matched_nonspace_chars": 185,
+          "reference_nonspace_chars": 191,
+          "matching_coverage": 0.9685863874345549,
+          "geometry": {
+            "all": {
+              "n": 185,
+              "origin_abs_median_pt": 0.18204247951507568,
+              "origin_abs_p90_pt": 2.7970937490463257,
+              "origin_signed_median_pt": -0.13813894987106323
+            },
+            "cjk": {
+              "n": 112,
+              "origin_abs_median_pt": 0.17087657749652863,
+              "origin_abs_p90_pt": 13.67266845703125,
+              "origin_signed_median_pt": -0.1368633657693863
+            },
+            "ascii": {
+              "n": 51,
+              "origin_abs_median_pt": 0.18760612607002258,
+              "origin_abs_p90_pt": 1.7710156738758087,
+              "origin_signed_median_pt": -0.1352933645248413
+            },
+            "punctuation_or_fullwidth": {
+              "n": 22,
+              "origin_abs_median_pt": 0.2003517746925354,
+              "origin_abs_p90_pt": 8.9381103515625,
+              "origin_signed_median_pt": -0.18293136358261108
+            }
+          },
+          "geometry_on_exact_nonspace_lines": {
+            "all": {
+              "n": 166,
+              "origin_abs_median_pt": 0.16861850023269653,
+              "origin_abs_p90_pt": 0.3943208158016205,
+              "origin_signed_median_pt": -0.10802459716796875
+            },
+            "cjk": {
+              "n": 96,
+              "origin_abs_median_pt": 0.15789476037025452,
+              "origin_abs_p90_pt": 0.2837257385253906,
+              "origin_signed_median_pt": -0.10353788733482361
+            },
+            "ascii": {
+              "n": 51,
+              "origin_abs_median_pt": 0.18760612607002258,
+              "origin_abs_p90_pt": 1.7710156738758087,
+              "origin_signed_median_pt": -0.1352933645248413
+            },
+            "punctuation_or_fullwidth": {
+              "n": 19,
+              "origin_abs_median_pt": 0.17998948693275452,
+              "origin_abs_p90_pt": 0.800665557384491,
+              "origin_signed_median_pt": -0.0835607647895813
+            }
+          },
+          "line_results": [
+            {
+              "expected_text": "酶，及下游的用于DNA修复、凋亡、检验点激活的蛋白机制。",
+              "ocr_text": "酶，及下游的用于DNA修复、凋亡、检验点激活的蛋白机制。",
+              "matched_nonspace_chars": 28,
+              "expected_nonspace_chars": 28,
+              "substitutions": [],
+              "geometry": {
+                "n": 28,
+                "origin_abs_median_pt": 0.13372483849525452,
+                "origin_abs_p90_pt": 0.17998948693275452,
+                "origin_signed_median_pt": 0.13372483849525452
+              }
+            },
+            {
+              "expected_text": "DNA损伤应答的一系列过程，由ATM、ATR参与调节。",
+              "ocr_text": "DNA损伤应答的一系列过程，由ATM、ATR参与调节。",
+              "matched_nonspace_chars": 27,
+              "expected_nonspace_chars": 27,
+              "substitutions": [],
+              "geometry": {
+                "n": 27,
+                "origin_abs_median_pt": 0.20361647009849548,
+                "origin_abs_p90_pt": 0.6292146146297455,
+                "origin_signed_median_pt": -0.1352933645248413
+              }
+            },
+            {
+              "expected_text": "4.4.2 磷酸化的效应，涉及DNA修复及细胞周期。",
+              "ocr_text": "4.4.2磷酸化的效应，涉及DNA修复及细胞周期。",
+              "matched_nonspace_chars": 25,
+              "expected_nonspace_chars": 25,
+              "substitutions": [],
+              "geometry": {
+                "n": 25,
+                "origin_abs_median_pt": 0.13813894987106323,
+                "origin_abs_p90_pt": 2.7699623703956604,
+                "origin_signed_median_pt": -0.05393138527870178
+              }
+            },
+            {
+              "expected_text": "中文夹英文iiiWWW，英文夹中文DNA，继续正常排版。",
+              "ocr_text": "中文夹英文iiiWWW，英文夹中文DNA，继续正常排版。",
+              "matched_nonspace_chars": 28,
+              "expected_nonspace_chars": 28,
+              "substitutions": [],
+              "geometry": {
+                "n": 28,
+                "origin_abs_median_pt": 0.2214166522026062,
+                "origin_abs_p90_pt": 0.3085017502307892,
+                "origin_signed_median_pt": -0.2214166522026062
+              }
+            },
+            {
+              "expected_text": "检测p53与BRCA1表达，比较RNA和DNA的变化。",
+              "ocr_text": "检测p53与BRCA1表达，比较RNA和DNA的变化。",
+              "matched_nonspace_chars": 27,
+              "expected_nonspace_chars": 27,
+              "substitutions": [],
+              "geometry": {
+                "n": 27,
+                "origin_abs_median_pt": 0.14941611886024475,
+                "origin_abs_p90_pt": 0.2584381103515625,
+                "origin_signed_median_pt": -0.0216405987739563
+              }
+            },
+            {
+              "expected_text": "全角ＤＮＡ、ＡＴＭ及中文标点，保持原来的字符宽度。",
+              "ocr_text": "全角DNA、ATM及中文标点，保持原来的字符宽度。",
+              "matched_nonspace_chars": 19,
+              "expected_nonspace_chars": 25,
+              "substitutions": [
+                {
+                  "operation": "replace",
+                  "expected": "ＤＮＡ",
+                  "actual": "DNA"
+                },
+                {
+                  "operation": "replace",
+                  "expected": "ＡＴＭ",
+                  "actual": "ATM"
+                }
+              ],
+              "geometry": {
+                "n": 19,
+                "origin_abs_median_pt": 18.4072265625,
+                "origin_abs_p90_pt": 31.03271484375,
+                "origin_signed_median_pt": -18.4072265625
+              }
+            },
+            {
+              "expected_text": "短标签A与B，中英文混排的标点：括号（DNA）及百分比50%。",
+              "ocr_text": "短标签A与B，中英文混排的标点：括号（DNA）及百分比50%。",
+              "matched_nonspace_chars": 31,
+              "expected_nonspace_chars": 31,
+              "substitutions": [],
+              "geometry": {
+                "n": 31,
+                "origin_abs_median_pt": 0.18760612607002258,
+                "origin_abs_p90_pt": 0.560448944568634,
+                "origin_signed_median_pt": -0.18760612607002258
+              }
+            }
+          ]
+        },
+        {
+          "case": "MIX_SMALL",
+          "product_sha256": "18e09e4101f9c00b44dcd41cee360350e480dcff45004b9a210568cde1eec42f",
+          "mupdf_equals_ocr_spans": true,
+          "pdfium_equals_mupdf_literal_text": true,
+          "text_objects": 7,
+          "pixels_equal_at_200dpi": true,
+          "lines": 7,
+          "spans": 7,
+          "exact_matched_nonspace_chars": 185,
+          "reference_nonspace_chars": 191,
+          "matching_coverage": 0.9685863874345549,
+          "geometry": {
+            "all": {
+              "n": 185,
+              "origin_abs_median_pt": 0.15588060021400452,
+              "origin_abs_p90_pt": 0.350006103515625,
+              "origin_signed_median_pt": -0.0936279296875
+            },
+            "cjk": {
+              "n": 112,
+              "origin_abs_median_pt": 0.1399078369140625,
+              "origin_abs_p90_pt": 0.2745702862739563,
+              "origin_signed_median_pt": -0.08970260620117188
+            },
+            "ascii": {
+              "n": 51,
+              "origin_abs_median_pt": 0.18760612607002258,
+              "origin_abs_p90_pt": 1.7710156738758087,
+              "origin_signed_median_pt": -0.1352933645248413
+            },
+            "punctuation_or_fullwidth": {
+              "n": 22,
+              "origin_abs_median_pt": 0.1682984083890915,
+              "origin_abs_p90_pt": 0.4578889310359955,
+              "origin_signed_median_pt": -0.0827426016330719
+            }
+          },
+          "geometry_on_exact_nonspace_lines": {
+            "all": {
+              "n": 166,
+              "origin_abs_median_pt": 0.16861850023269653,
+              "origin_abs_p90_pt": 0.3943208158016205,
+              "origin_signed_median_pt": -0.10802459716796875
+            },
+            "cjk": {
+              "n": 96,
+              "origin_abs_median_pt": 0.15789476037025452,
+              "origin_abs_p90_pt": 0.2837257385253906,
+              "origin_signed_median_pt": -0.10353788733482361
+            },
+            "ascii": {
+              "n": 51,
+              "origin_abs_median_pt": 0.18760612607002258,
+              "origin_abs_p90_pt": 1.7710156738758087,
+              "origin_signed_median_pt": -0.1352933645248413
+            },
+            "punctuation_or_fullwidth": {
+              "n": 19,
+              "origin_abs_median_pt": 0.17998948693275452,
+              "origin_abs_p90_pt": 0.800665557384491,
+              "origin_signed_median_pt": -0.0835607647895813
+            }
+          },
+          "line_results": [
+            {
+              "expected_text": "酶，及下游的用于DNA修复、凋亡、检验点激活的蛋白机制。",
+              "ocr_text": "酶，及下游的用于DNA修复、凋亡、检验点激活的蛋白机制。",
+              "matched_nonspace_chars": 28,
+              "expected_nonspace_chars": 28,
+              "substitutions": [],
+              "geometry": {
+                "n": 28,
+                "origin_abs_median_pt": 0.13372483849525452,
+                "origin_abs_p90_pt": 0.17998948693275452,
+                "origin_signed_median_pt": 0.13372483849525452
+              }
+            },
+            {
+              "expected_text": "DNA损伤应答的一系列过程，由ATM、ATR参与调节。",
+              "ocr_text": "DNA损伤应答的一系列过程，由ATM、ATR参与调节。",
+              "matched_nonspace_chars": 27,
+              "expected_nonspace_chars": 27,
+              "substitutions": [],
+              "geometry": {
+                "n": 27,
+                "origin_abs_median_pt": 0.20361647009849548,
+                "origin_abs_p90_pt": 0.6292146146297455,
+                "origin_signed_median_pt": -0.1352933645248413
+              }
+            },
+            {
+              "expected_text": "4.4.2 磷酸化的效应，涉及DNA修复及细胞周期。",
+              "ocr_text": "4.4.2磷酸化的效应，涉及DNA修复及细胞周期。",
+              "matched_nonspace_chars": 25,
+              "expected_nonspace_chars": 25,
+              "substitutions": [],
+              "geometry": {
+                "n": 25,
+                "origin_abs_median_pt": 0.13813894987106323,
+                "origin_abs_p90_pt": 2.7699623703956604,
+                "origin_signed_median_pt": -0.05393138527870178
+              }
+            },
+            {
+              "expected_text": "中文夹英文iiiWWW，英文夹中文DNA，继续正常排版。",
+              "ocr_text": "中文夹英文iiiWWW，英文夹中文DNA，继续正常排版。",
+              "matched_nonspace_chars": 28,
+              "expected_nonspace_chars": 28,
+              "substitutions": [],
+              "geometry": {
+                "n": 28,
+                "origin_abs_median_pt": 0.2214166522026062,
+                "origin_abs_p90_pt": 0.3085017502307892,
+                "origin_signed_median_pt": -0.2214166522026062
+              }
+            },
+            {
+              "expected_text": "检测p53与BRCA1表达，比较RNA和DNA的变化。",
+              "ocr_text": "检测p53与BRCA1表达，比较RNA和DNA的变化。",
+              "matched_nonspace_chars": 27,
+              "expected_nonspace_chars": 27,
+              "substitutions": [],
+              "geometry": {
+                "n": 27,
+                "origin_abs_median_pt": 0.14941611886024475,
+                "origin_abs_p90_pt": 0.2584381103515625,
+                "origin_signed_median_pt": -0.0216405987739563
+              }
+            },
+            {
+              "expected_text": "全角ＤＮＡ、ＡＴＭ及中文标点，保持原来的字符宽度。",
+              "ocr_text": "全角DNA、ATM及中文标点，保持原来的字符宽度。",
+              "matched_nonspace_chars": 19,
+              "expected_nonspace_chars": 25,
+              "substitutions": [
+                {
+                  "operation": "replace",
+                  "expected": "ＤＮＡ",
+                  "actual": "DNA"
+                },
+                {
+                  "operation": "replace",
+                  "expected": "ＡＴＭ",
+                  "actual": "ATM"
+                }
+              ],
+              "geometry": {
+                "n": 19,
+                "origin_abs_median_pt": 0.064361572265625,
+                "origin_abs_p90_pt": 0.097808837890625,
+                "origin_signed_median_pt": -0.064361572265625
+              }
+            },
+            {
+              "expected_text": "短标签A与B，中英文混排的标点：括号（DNA）及百分比50%。",
+              "ocr_text": "短标签A与B，中英文混排的标点：括号（DNA）及百分比50%。",
+              "matched_nonspace_chars": 31,
+              "expected_nonspace_chars": 31,
+              "substitutions": [],
+              "geometry": {
+                "n": 31,
+                "origin_abs_median_pt": 0.18760612607002258,
+                "origin_abs_p90_pt": 0.560448944568634,
+                "origin_signed_median_pt": -0.18760612607002258
+              }
+            }
+          ]
+        },
+        {
+          "case": "MIX_SMALL",
+          "product_sha256": "f7dbe80ac3556f03f3e8655d931e33b78a363502e4ef0f2f00f140ccebf39990",
+          "mupdf_equals_ocr_spans": true,
+          "pdfium_equals_mupdf_literal_text": true,
+          "text_objects": 7,
+          "pixels_equal_at_200dpi": true,
+          "lines": 7,
+          "spans": 7,
+          "exact_matched_nonspace_chars": 185,
+          "reference_nonspace_chars": 191,
+          "matching_coverage": 0.9685863874345549,
+          "geometry": {
+            "all": {
+              "n": 185,
+              "origin_abs_median_pt": 0.15588060021400452,
+              "origin_abs_p90_pt": 0.350006103515625,
+              "origin_signed_median_pt": -0.0936279296875
+            },
+            "cjk": {
+              "n": 112,
+              "origin_abs_median_pt": 0.1399078369140625,
+              "origin_abs_p90_pt": 0.2745702862739563,
+              "origin_signed_median_pt": -0.08970260620117188
+            },
+            "ascii": {
+              "n": 51,
+              "origin_abs_median_pt": 0.18760612607002258,
+              "origin_abs_p90_pt": 1.7710156738758087,
+              "origin_signed_median_pt": -0.1352933645248413
+            },
+            "punctuation_or_fullwidth": {
+              "n": 22,
+              "origin_abs_median_pt": 0.1682984083890915,
+              "origin_abs_p90_pt": 0.4578889310359955,
+              "origin_signed_median_pt": -0.0827426016330719
+            }
+          },
+          "geometry_on_exact_nonspace_lines": {
+            "all": {
+              "n": 166,
+              "origin_abs_median_pt": 0.16861850023269653,
+              "origin_abs_p90_pt": 0.3943208158016205,
+              "origin_signed_median_pt": -0.10802459716796875
+            },
+            "cjk": {
+              "n": 96,
+              "origin_abs_median_pt": 0.15789476037025452,
+              "origin_abs_p90_pt": 0.2837257385253906,
+              "origin_signed_median_pt": -0.10353788733482361
+            },
+            "ascii": {
+              "n": 51,
+              "origin_abs_median_pt": 0.18760612607002258,
+              "origin_abs_p90_pt": 1.7710156738758087,
+              "origin_signed_median_pt": -0.1352933645248413
+            },
+            "punctuation_or_fullwidth": {
+              "n": 19,
+              "origin_abs_median_pt": 0.17998948693275452,
+              "origin_abs_p90_pt": 0.800665557384491,
+              "origin_signed_median_pt": -0.0835607647895813
+            }
+          },
+          "line_results": [
+            {
+              "expected_text": "酶，及下游的用于DNA修复、凋亡、检验点激活的蛋白机制。",
+              "ocr_text": "酶，及下游的用于DNA修复、凋亡、检验点激活的蛋白机制。",
+              "matched_nonspace_chars": 28,
+              "expected_nonspace_chars": 28,
+              "substitutions": [],
+              "geometry": {
+                "n": 28,
+                "origin_abs_median_pt": 0.13372483849525452,
+                "origin_abs_p90_pt": 0.17998948693275452,
+                "origin_signed_median_pt": 0.13372483849525452
+              }
+            },
+            {
+              "expected_text": "DNA损伤应答的一系列过程，由ATM、ATR参与调节。",
+              "ocr_text": "DNA损伤应答的一系列过程，由ATM、ATR参与调节。",
+              "matched_nonspace_chars": 27,
+              "expected_nonspace_chars": 27,
+              "substitutions": [],
+              "geometry": {
+                "n": 27,
+                "origin_abs_median_pt": 0.20361647009849548,
+                "origin_abs_p90_pt": 0.6292146146297455,
+                "origin_signed_median_pt": -0.1352933645248413
+              }
+            },
+            {
+              "expected_text": "4.4.2 磷酸化的效应，涉及DNA修复及细胞周期。",
+              "ocr_text": "4.4.2磷酸化的效应，涉及DNA修复及细胞周期。",
+              "matched_nonspace_chars": 25,
+              "expected_nonspace_chars": 25,
+              "substitutions": [],
+              "geometry": {
+                "n": 25,
+                "origin_abs_median_pt": 0.13813894987106323,
+                "origin_abs_p90_pt": 2.7699623703956604,
+                "origin_signed_median_pt": -0.05393138527870178
+              }
+            },
+            {
+              "expected_text": "中文夹英文iiiWWW，英文夹中文DNA，继续正常排版。",
+              "ocr_text": "中文夹英文iiiWWW，英文夹中文DNA，继续正常排版。",
+              "matched_nonspace_chars": 28,
+              "expected_nonspace_chars": 28,
+              "substitutions": [],
+              "geometry": {
+                "n": 28,
+                "origin_abs_median_pt": 0.2214166522026062,
+                "origin_abs_p90_pt": 0.3085017502307892,
+                "origin_signed_median_pt": -0.2214166522026062
+              }
+            },
+            {
+              "expected_text": "检测p53与BRCA1表达，比较RNA和DNA的变化。",
+              "ocr_text": "检测p53与BRCA1表达，比较RNA和DNA的变化。",
+              "matched_nonspace_chars": 27,
+              "expected_nonspace_chars": 27,
+              "substitutions": [],
+              "geometry": {
+                "n": 27,
+                "origin_abs_median_pt": 0.14941611886024475,
+                "origin_abs_p90_pt": 0.2584381103515625,
+                "origin_signed_median_pt": -0.0216405987739563
+              }
+            },
+            {
+              "expected_text": "全角ＤＮＡ、ＡＴＭ及中文标点，保持原来的字符宽度。",
+              "ocr_text": "全角DNA、ATM及中文标点，保持原来的字符宽度。",
+              "matched_nonspace_chars": 19,
+              "expected_nonspace_chars": 25,
+              "substitutions": [
+                {
+                  "operation": "replace",
+                  "expected": "ＤＮＡ",
+                  "actual": "DNA"
+                },
+                {
+                  "operation": "replace",
+                  "expected": "ＡＴＭ",
+                  "actual": "ATM"
+                }
+              ],
+              "geometry": {
+                "n": 19,
+                "origin_abs_median_pt": 0.064361572265625,
+                "origin_abs_p90_pt": 0.097808837890625,
+                "origin_signed_median_pt": -0.064361572265625
+              }
+            },
+            {
+              "expected_text": "短标签A与B，中英文混排的标点：括号（DNA）及百分比50%。",
+              "ocr_text": "短标签A与B，中英文混排的标点：括号（DNA）及百分比50%。",
+              "matched_nonspace_chars": 31,
+              "expected_nonspace_chars": 31,
+              "substitutions": [],
+              "geometry": {
+                "n": 31,
+                "origin_abs_median_pt": 0.18760612607002258,
+                "origin_abs_p90_pt": 0.560448944568634,
+                "origin_signed_median_pt": -0.18760612607002258
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "case": "OCCURRENCES",
+      "steps": [
+        {
+          "step": "baseline",
+          "fonts": [
+            {
+              "glyphs": 3,
+              "bytes": 640
+            }
+          ],
+          "objects": 4,
+          "lines_spans": [
+            4,
+            4
+          ],
+          "literal_text_equal": true,
+          "pixels_equal_at_200dpi": true
+        },
+        {
+          "step": "step1",
+          "fonts": [
+            {
+              "glyphs": 14,
+              "bytes": 1080
+            }
+          ],
+          "objects": 4,
+          "lines_spans": [
+            4,
+            4
+          ],
+          "literal_text_equal": true,
+          "pixels_equal_at_200dpi": true
+        },
+        {
+          "step": "step2",
+          "fonts": [
+            {
+              "glyphs": 15,
+              "bytes": 1120
+            }
+          ],
+          "objects": 4,
+          "lines_spans": [
+            4,
+            4
+          ],
+          "literal_text_equal": true,
+          "pixels_equal_at_200dpi": true
+        },
+        {
+          "step": "step3",
+          "fonts": [
+            {
+              "glyphs": 82,
+              "bytes": 3800
+            }
+          ],
+          "objects": 4,
+          "lines_spans": [
+            4,
+            4
+          ],
+          "literal_text_equal": true,
+          "pixels_equal_at_200dpi": true
+        }
+      ],
+      "step3_origin_max_delta_pt": 0.0,
+      "step3_loose_box_max_delta_pt": 3.0517578125e-05,
+      "step3_occurrence_advances_equal": true,
+      "ink_boundaries": {
+        "boundary_samples": 234,
+        "before_median_pt": 1.1240197753906287,
+        "after_median_pt": 0.019322814941418187,
+        "before_mean_pt": 2.7092015251746537,
+        "after_mean_pt": 1.6659924655490446,
+        "normalized_fullwidth_origin_samples": 10,
+        "normalized_fullwidth_origin_median_pt": 0.37718284130096436,
+        "normalized_fullwidth_origin_max_pt": 0.716607928276062
+      },
+      "occurrence_widths_verified": true
+    }
+  ],
+  "english50": {
+    "verified": true,
+    "errors": [],
+    "pages": [
+      {
+        "page": 0,
+        "mupdf_literal_text_equal": true,
+        "lines_spans_before": [
+          88,
+          89
+        ],
+        "lines_spans_after": [
+          88,
+          89
+        ],
+        "line_edge_max_delta_pt": 0,
+        "baseline_max_delta_pt": 0,
+        "pdfium_literal_text_equal": true,
+        "pdfium_chars_before": 3997,
+        "pdfium_chars_after": 3997,
+        "text_objects_before_after": [
+          89,
+          89
+        ],
+        "pdfium_baseline_max_delta_pt": 0,
+        "Tf_max_delta_pt": 0
+      },
+      {
+        "page": 1,
+        "mupdf_literal_text_equal": true,
+        "lines_spans_before": [
+          27,
+          35
+        ],
+        "lines_spans_after": [
+          27,
+          35
+        ],
+        "line_edge_max_delta_pt": 0,
+        "baseline_max_delta_pt": 0,
+        "pdfium_literal_text_equal": true,
+        "pdfium_chars_before": 1486,
+        "pdfium_chars_after": 1486,
+        "text_objects_before_after": [
+          34,
+          34
+        ],
+        "pdfium_baseline_max_delta_pt": 0,
+        "Tf_max_delta_pt": 0
+      },
+      {
+        "page": 2,
+        "mupdf_literal_text_equal": true,
+        "lines_spans_before": [
+          19,
+          19
+        ],
+        "lines_spans_after": [
+          19,
+          19
+        ],
+        "line_edge_max_delta_pt": 0,
+        "baseline_max_delta_pt": 0,
+        "pdfium_literal_text_equal": true,
+        "pdfium_chars_before": 947,
+        "pdfium_chars_after": 947,
+        "text_objects_before_after": [
+          19,
+          19
+        ],
+        "pdfium_baseline_max_delta_pt": 0,
+        "Tf_max_delta_pt": 0
+      },
+      {
+        "page": 3,
+        "mupdf_literal_text_equal": true,
+        "lines_spans_before": [
+          1,
+          1
+        ],
+        "lines_spans_after": [
+          1,
+          1
+        ],
+        "line_edge_max_delta_pt": 0,
+        "baseline_max_delta_pt": 0,
+        "pdfium_literal_text_equal": true,
+        "pdfium_chars_before": 34,
+        "pdfium_chars_after": 34,
+        "text_objects_before_after": [
+          1,
+          1
+        ],
+        "pdfium_baseline_max_delta_pt": 0,
+        "Tf_max_delta_pt": 0
+      },
+      {
+        "page": 4,
+        "mupdf_literal_text_equal": true,
+        "lines_spans_before": [
+          54,
+          54
+        ],
+        "lines_spans_after": [
+          54,
+          54
+        ],
+        "line_edge_max_delta_pt": 0,
+        "baseline_max_delta_pt": 0,
+        "pdfium_literal_text_equal": true,
+        "pdfium_chars_before": 2236,
+        "pdfium_chars_after": 2236,
+        "text_objects_before_after": [
+          54,
+          54
+        ],
+        "pdfium_baseline_max_delta_pt": 0,
+        "Tf_max_delta_pt": 0
+      },
+      {
+        "page": 5,
+        "mupdf_literal_text_equal": true,
+        "lines_spans_before": [
+          1,
+          1
+        ],
+        "lines_spans_after": [
+          1,
+          1
+        ],
+        "line_edge_max_delta_pt": 0,
+        "baseline_max_delta_pt": 0,
+        "pdfium_literal_text_equal": true,
+        "pdfium_chars_before": 34,
+        "pdfium_chars_after": 34,
+        "text_objects_before_after": [
+          1,
+          1
+        ],
+        "pdfium_baseline_max_delta_pt": 0,
+        "Tf_max_delta_pt": 0
+      },
+      {
+        "page": 6,
+        "mupdf_literal_text_equal": true,
+        "lines_spans_before": [
+          5,
+          5
+        ],
+        "lines_spans_after": [
+          5,
+          5
+        ],
+        "line_edge_max_delta_pt": 0,
+        "baseline_max_delta_pt": 0,
+        "pdfium_literal_text_equal": true,
+        "pdfium_chars_before": 161,
+        "pdfium_chars_after": 161,
+        "text_objects_before_after": [
+          5,
+          5
+        ],
+        "pdfium_baseline_max_delta_pt": 0,
+        "Tf_max_delta_pt": 0
+      },
+      {
+        "page": 7,
+        "mupdf_literal_text_equal": true,
+        "lines_spans_before": [
+          61,
+          63
+        ],
+        "lines_spans_after": [
+          61,
+          63
+        ],
+        "line_edge_max_delta_pt": 0,
+        "baseline_max_delta_pt": 0,
+        "pdfium_literal_text_equal": true,
+        "pdfium_chars_before": 2973,
+        "pdfium_chars_after": 2973,
+        "text_objects_before_after": [
+          63,
+          63
+        ],
+        "pdfium_baseline_max_delta_pt": 0,
+        "Tf_max_delta_pt": 0
+      },
+      {
+        "page": 8,
+        "mupdf_literal_text_equal": true,
+        "lines_spans_before": [
+          55,
+          55
+        ],
+        "lines_spans_after": [
+          55,
+          55
+        ],
+        "line_edge_max_delta_pt": 0,
+        "baseline_max_delta_pt": 0,
+        "pdfium_literal_text_equal": true,
+        "pdfium_chars_before": 3189,
+        "pdfium_chars_after": 3189,
+        "text_objects_before_after": [
+          55,
+          55
+        ],
+        "pdfium_baseline_max_delta_pt": 0,
+        "Tf_max_delta_pt": 0
+      },
+      {
+        "page": 9,
+        "mupdf_literal_text_equal": true,
+        "lines_spans_before": [
+          70,
+          70
+        ],
+        "lines_spans_after": [
+          70,
+          70
+        ],
+        "line_edge_max_delta_pt": 0,
+        "baseline_max_delta_pt": 0,
+        "pdfium_literal_text_equal": true,
+        "pdfium_chars_before": 3493,
+        "pdfium_chars_after": 3493,
+        "text_objects_before_after": [
+          70,
+          70
+        ],
+        "pdfium_baseline_max_delta_pt": 0,
+        "Tf_max_delta_pt": 0
+      },
+      {
+        "page": 10,
+        "mupdf_literal_text_equal": true,
+        "lines_spans_before": [
+          72,
+          72
+        ],
+        "lines_spans_after": [
+          72,
+          72
+        ],
+        "line_edge_max_delta_pt": 0,
+        "baseline_max_delta_pt": 0,
+        "pdfium_literal_text_equal": true,
+        "pdfium_chars_before": 3122,
+        "pdfium_chars_after": 3122,
+        "text_objects_before_after": [
+          72,
+          72
+        ],
+        "pdfium_baseline_max_delta_pt": 0,
+        "Tf_max_delta_pt": 0
+      },
+      {
+        "page": 11,
+        "mupdf_literal_text_equal": true,
+        "lines_spans_before": [
+          103,
+          103
+        ],
+        "lines_spans_after": [
+          103,
+          103
+        ],
+        "line_edge_max_delta_pt": 0,
+        "baseline_max_delta_pt": 0,
+        "pdfium_literal_text_equal": true,
+        "pdfium_chars_before": 3144,
+        "pdfium_chars_after": 3144,
+        "text_objects_before_after": [
+          103,
+          103
+        ],
+        "pdfium_baseline_max_delta_pt": 0,
+        "Tf_max_delta_pt": 0
+      },
+      {
+        "page": 12,
+        "mupdf_literal_text_equal": true,
+        "lines_spans_before": [
+          62,
+          63
+        ],
+        "lines_spans_after": [
+          62,
+          63
+        ],
+        "line_edge_max_delta_pt": 0,
+        "baseline_max_delta_pt": 0,
+        "pdfium_literal_text_equal": true,
+        "pdfium_chars_before": 3714,
+        "pdfium_chars_after": 3714,
+        "text_objects_before_after": [
+          63,
+          63
+        ],
+        "pdfium_baseline_max_delta_pt": 0,
+        "Tf_max_delta_pt": 0
+      },
+      {
+        "page": 13,
+        "mupdf_literal_text_equal": true,
+        "lines_spans_before": [
+          72,
+          72
+        ],
+        "lines_spans_after": [
+          72,
+          72
+        ],
+        "line_edge_max_delta_pt": 0,
+        "baseline_max_delta_pt": 0,
+        "pdfium_literal_text_equal": true,
+        "pdfium_chars_before": 3469,
+        "pdfium_chars_after": 3469,
+        "text_objects_before_after": [
+          72,
+          72
+        ],
+        "pdfium_baseline_max_delta_pt": 0,
+        "Tf_max_delta_pt": 0
+      },
+      {
+        "page": 14,
+        "mupdf_literal_text_equal": true,
+        "lines_spans_before": [
+          54,
+          54
+        ],
+        "lines_spans_after": [
+          54,
+          54
+        ],
+        "line_edge_max_delta_pt": 0,
+        "baseline_max_delta_pt": 0,
+        "pdfium_literal_text_equal": true,
+        "pdfium_chars_before": 3386,
+        "pdfium_chars_after": 3386,
+        "text_objects_before_after": [
+          54,
+          54
+        ],
+        "pdfium_baseline_max_delta_pt": 0,
+        "Tf_max_delta_pt": 0
+      },
+      {
+        "page": 15,
+        "mupdf_literal_text_equal": true,
+        "lines_spans_before": [
+          123,
+          123
+        ],
+        "lines_spans_after": [
+          123,
+          123
+        ],
+        "line_edge_max_delta_pt": 0,
+        "baseline_max_delta_pt": 0,
+        "pdfium_literal_text_equal": true,
+        "pdfium_chars_before": 2799,
+        "pdfium_chars_after": 2799,
+        "text_objects_before_after": [
+          123,
+          123
+        ],
+        "pdfium_baseline_max_delta_pt": 0,
+        "Tf_max_delta_pt": 0
+      },
+      {
+        "page": 16,
+        "mupdf_literal_text_equal": true,
+        "lines_spans_before": [
+          63,
+          63
+        ],
+        "lines_spans_after": [
+          63,
+          63
+        ],
+        "line_edge_max_delta_pt": 0,
+        "baseline_max_delta_pt": 0,
+        "pdfium_literal_text_equal": true,
+        "pdfium_chars_before": 3796,
+        "pdfium_chars_after": 3796,
+        "text_objects_before_after": [
+          63,
+          63
+        ],
+        "pdfium_baseline_max_delta_pt": 0,
+        "Tf_max_delta_pt": 0
+      },
+      {
+        "page": 17,
+        "mupdf_literal_text_equal": true,
+        "lines_spans_before": [
+          54,
+          54
+        ],
+        "lines_spans_after": [
+          54,
+          54
+        ],
+        "line_edge_max_delta_pt": 0,
+        "baseline_max_delta_pt": 0,
+        "pdfium_literal_text_equal": true,
+        "pdfium_chars_before": 3514,
+        "pdfium_chars_after": 3514,
+        "text_objects_before_after": [
+          54,
+          54
+        ],
+        "pdfium_baseline_max_delta_pt": 0,
+        "Tf_max_delta_pt": 0
+      },
+      {
+        "page": 18,
+        "mupdf_literal_text_equal": true,
+        "lines_spans_before": [
+          62,
+          62
+        ],
+        "lines_spans_after": [
+          62,
+          62
+        ],
+        "line_edge_max_delta_pt": 0,
+        "baseline_max_delta_pt": 0,
+        "pdfium_literal_text_equal": true,
+        "pdfium_chars_before": 3453,
+        "pdfium_chars_after": 3453,
+        "text_objects_before_after": [
+          62,
+          62
+        ],
+        "pdfium_baseline_max_delta_pt": 0,
+        "Tf_max_delta_pt": 0
+      },
+      {
+        "page": 19,
+        "mupdf_literal_text_equal": true,
+        "lines_spans_before": [
+          53,
+          53
+        ],
+        "lines_spans_after": [
+          53,
+          53
+        ],
+        "line_edge_max_delta_pt": 0,
+        "baseline_max_delta_pt": 0,
+        "pdfium_literal_text_equal": true,
+        "pdfium_chars_before": 3246,
+        "pdfium_chars_after": 3246,
+        "text_objects_before_after": [
+          53,
+          53
+        ],
+        "pdfium_baseline_max_delta_pt": 0,
+        "Tf_max_delta_pt": 0
+      },
+      {
+        "page": 20,
+        "mupdf_literal_text_equal": true,
+        "lines_spans_before": [
+          67,
+          70
+        ],
+        "lines_spans_after": [
+          67,
+          70
+        ],
+        "line_edge_max_delta_pt": 0,
+        "baseline_max_delta_pt": 0,
+        "pdfium_literal_text_equal": true,
+        "pdfium_chars_before": 3564,
+        "pdfium_chars_after": 3564,
+        "text_objects_before_after": [
+          69,
+          69
+        ],
+        "pdfium_baseline_max_delta_pt": 0,
+        "Tf_max_delta_pt": 0
+      },
+      {
+        "page": 21,
+        "mupdf_literal_text_equal": true,
+        "lines_spans_before": [
+          41,
+          41
+        ],
+        "lines_spans_after": [
+          41,
+          41
+        ],
+        "line_edge_max_delta_pt": 0,
+        "baseline_max_delta_pt": 0,
+        "pdfium_literal_text_equal": true,
+        "pdfium_chars_before": 3440,
+        "pdfium_chars_after": 3440,
+        "text_objects_before_after": [
+          41,
+          41
+        ],
+        "pdfium_baseline_max_delta_pt": 0,
+        "Tf_max_delta_pt": 0
+      },
+      {
+        "page": 22,
+        "mupdf_literal_text_equal": true,
+        "lines_spans_before": [
+          58,
+          58
+        ],
+        "lines_spans_after": [
+          58,
+          58
+        ],
+        "line_edge_max_delta_pt": 0,
+        "baseline_max_delta_pt": 0,
+        "pdfium_literal_text_equal": true,
+        "pdfium_chars_before": 2880,
+        "pdfium_chars_after": 2880,
+        "text_objects_before_after": [
+          58,
+          58
+        ],
+        "pdfium_baseline_max_delta_pt": 0,
+        "Tf_max_delta_pt": 0
+      },
+      {
+        "page": 23,
+        "mupdf_literal_text_equal": true,
+        "lines_spans_before": [
+          83,
+          83
+        ],
+        "lines_spans_after": [
+          83,
+          83
+        ],
+        "line_edge_max_delta_pt": 0,
+        "baseline_max_delta_pt": 0,
+        "pdfium_literal_text_equal": true,
+        "pdfium_chars_before": 3866,
+        "pdfium_chars_after": 3866,
+        "text_objects_before_after": [
+          83,
+          83
+        ],
+        "pdfium_baseline_max_delta_pt": 0,
+        "Tf_max_delta_pt": 0
+      },
+      {
+        "page": 24,
+        "mupdf_literal_text_equal": true,
+        "lines_spans_before": [
+          52,
+          52
+        ],
+        "lines_spans_after": [
+          52,
+          52
+        ],
+        "line_edge_max_delta_pt": 0,
+        "baseline_max_delta_pt": 0,
+        "pdfium_literal_text_equal": true,
+        "pdfium_chars_before": 3427,
+        "pdfium_chars_after": 3427,
+        "text_objects_before_after": [
+          52,
+          52
+        ],
+        "pdfium_baseline_max_delta_pt": 0,
+        "Tf_max_delta_pt": 0
+      },
+      {
+        "page": 25,
+        "mupdf_literal_text_equal": true,
+        "lines_spans_before": [
+          63,
+          63
+        ],
+        "lines_spans_after": [
+          63,
+          63
+        ],
+        "line_edge_max_delta_pt": 0,
+        "baseline_max_delta_pt": 0,
+        "pdfium_literal_text_equal": true,
+        "pdfium_chars_before": 3371,
+        "pdfium_chars_after": 3371,
+        "text_objects_before_after": [
+          63,
+          63
+        ],
+        "pdfium_baseline_max_delta_pt": 0,
+        "Tf_max_delta_pt": 0
+      },
+      {
+        "page": 26,
+        "mupdf_literal_text_equal": true,
+        "lines_spans_before": [
+          59,
+          61
+        ],
+        "lines_spans_after": [
+          59,
+          61
+        ],
+        "line_edge_max_delta_pt": 0,
+        "baseline_max_delta_pt": 0,
+        "pdfium_literal_text_equal": true,
+        "pdfium_chars_before": 3336,
+        "pdfium_chars_after": 3336,
+        "text_objects_before_after": [
+          61,
+          61
+        ],
+        "pdfium_baseline_max_delta_pt": 0,
+        "Tf_max_delta_pt": 0
+      },
+      {
+        "page": 27,
+        "mupdf_literal_text_equal": true,
+        "lines_spans_before": [
+          76,
+          76
+        ],
+        "lines_spans_after": [
+          76,
+          76
+        ],
+        "line_edge_max_delta_pt": 0,
+        "baseline_max_delta_pt": 0,
+        "pdfium_literal_text_equal": true,
+        "pdfium_chars_before": 3613,
+        "pdfium_chars_after": 3613,
+        "text_objects_before_after": [
+          76,
+          76
+        ],
+        "pdfium_baseline_max_delta_pt": 0,
+        "Tf_max_delta_pt": 0
+      },
+      {
+        "page": 28,
+        "mupdf_literal_text_equal": true,
+        "lines_spans_before": [
+          90,
+          90
+        ],
+        "lines_spans_after": [
+          90,
+          90
+        ],
+        "line_edge_max_delta_pt": 0,
+        "baseline_max_delta_pt": 0,
+        "pdfium_literal_text_equal": true,
+        "pdfium_chars_before": 2353,
+        "pdfium_chars_after": 2353,
+        "text_objects_before_after": [
+          90,
+          90
+        ],
+        "pdfium_baseline_max_delta_pt": 0,
+        "Tf_max_delta_pt": 0
+      },
+      {
+        "page": 29,
+        "mupdf_literal_text_equal": true,
+        "lines_spans_before": [
+          32,
+          32
+        ],
+        "lines_spans_after": [
+          32,
+          32
+        ],
+        "line_edge_max_delta_pt": 0,
+        "baseline_max_delta_pt": 0,
+        "pdfium_literal_text_equal": true,
+        "pdfium_chars_before": 1284,
+        "pdfium_chars_after": 1284,
+        "text_objects_before_after": [
+          32,
+          32
+        ],
+        "pdfium_baseline_max_delta_pt": 0,
+        "Tf_max_delta_pt": 0
+      },
+      {
+        "page": 30,
+        "mupdf_literal_text_equal": true,
+        "lines_spans_before": [
+          4,
+          4
+        ],
+        "lines_spans_after": [
+          4,
+          4
+        ],
+        "line_edge_max_delta_pt": 0,
+        "baseline_max_delta_pt": 0,
+        "pdfium_literal_text_equal": true,
+        "pdfium_chars_before": 85,
+        "pdfium_chars_after": 85,
+        "text_objects_before_after": [
+          4,
+          4
+        ],
+        "pdfium_baseline_max_delta_pt": 0,
+        "Tf_max_delta_pt": 0
+      },
+      {
+        "page": 31,
+        "mupdf_literal_text_equal": true,
+        "lines_spans_before": [
+          43,
+          45
+        ],
+        "lines_spans_after": [
+          43,
+          45
+        ],
+        "line_edge_max_delta_pt": 0,
+        "baseline_max_delta_pt": 0,
+        "pdfium_literal_text_equal": true,
+        "pdfium_chars_before": 2962,
+        "pdfium_chars_after": 2962,
+        "text_objects_before_after": [
+          45,
+          45
+        ],
+        "pdfium_baseline_max_delta_pt": 0,
+        "Tf_max_delta_pt": 0
+      },
+      {
+        "page": 32,
+        "mupdf_literal_text_equal": true,
+        "lines_spans_before": [
+          56,
+          56
+        ],
+        "lines_spans_after": [
+          56,
+          56
+        ],
+        "line_edge_max_delta_pt": 0,
+        "baseline_max_delta_pt": 0,
+        "pdfium_literal_text_equal": true,
+        "pdfium_chars_before": 3492,
+        "pdfium_chars_after": 3492,
+        "text_objects_before_after": [
+          56,
+          56
+        ],
+        "pdfium_baseline_max_delta_pt": 0,
+        "Tf_max_delta_pt": 0
+      },
+      {
+        "page": 33,
+        "mupdf_literal_text_equal": true,
+        "lines_spans_before": [
+          26,
+          27
+        ],
+        "lines_spans_after": [
+          26,
+          27
+        ],
+        "line_edge_max_delta_pt": 0,
+        "baseline_max_delta_pt": 0,
+        "pdfium_literal_text_equal": true,
+        "pdfium_chars_before": 286,
+        "pdfium_chars_after": 286,
+        "text_objects_before_after": [
+          27,
+          27
+        ],
+        "pdfium_baseline_max_delta_pt": 0,
+        "Tf_max_delta_pt": 0
+      },
+      {
+        "page": 34,
+        "mupdf_literal_text_equal": true,
+        "lines_spans_before": [
+          58,
+          58
+        ],
+        "lines_spans_after": [
+          58,
+          58
+        ],
+        "line_edge_max_delta_pt": 0,
+        "baseline_max_delta_pt": 0,
+        "pdfium_literal_text_equal": true,
+        "pdfium_chars_before": 3260,
+        "pdfium_chars_after": 3260,
+        "text_objects_before_after": [
+          58,
+          58
+        ],
+        "pdfium_baseline_max_delta_pt": 0,
+        "Tf_max_delta_pt": 0
+      },
+      {
+        "page": 35,
+        "mupdf_literal_text_equal": true,
+        "lines_spans_before": [
+          56,
+          56
+        ],
+        "lines_spans_after": [
+          56,
+          56
+        ],
+        "line_edge_max_delta_pt": 0,
+        "baseline_max_delta_pt": 0,
+        "pdfium_literal_text_equal": true,
+        "pdfium_chars_before": 3132,
+        "pdfium_chars_after": 3132,
+        "text_objects_before_after": [
+          56,
+          56
+        ],
+        "pdfium_baseline_max_delta_pt": 0,
+        "Tf_max_delta_pt": 0
+      },
+      {
+        "page": 36,
+        "mupdf_literal_text_equal": true,
+        "lines_spans_before": [
+          41,
+          41
+        ],
+        "lines_spans_after": [
+          41,
+          41
+        ],
+        "line_edge_max_delta_pt": 0,
+        "baseline_max_delta_pt": 0,
+        "pdfium_literal_text_equal": true,
+        "pdfium_chars_before": 2089,
+        "pdfium_chars_after": 2089,
+        "text_objects_before_after": [
+          41,
+          41
+        ],
+        "pdfium_baseline_max_delta_pt": 0,
+        "Tf_max_delta_pt": 0
+      },
+      {
+        "page": 37,
+        "mupdf_literal_text_equal": true,
+        "lines_spans_before": [
+          58,
+          58
+        ],
+        "lines_spans_after": [
+          58,
+          58
+        ],
+        "line_edge_max_delta_pt": 0,
+        "baseline_max_delta_pt": 0,
+        "pdfium_literal_text_equal": true,
+        "pdfium_chars_before": 3217,
+        "pdfium_chars_after": 3217,
+        "text_objects_before_after": [
+          58,
+          58
+        ],
+        "pdfium_baseline_max_delta_pt": 0,
+        "Tf_max_delta_pt": 0
+      },
+      {
+        "page": 38,
+        "mupdf_literal_text_equal": true,
+        "lines_spans_before": [
+          54,
+          54
+        ],
+        "lines_spans_after": [
+          54,
+          54
+        ],
+        "line_edge_max_delta_pt": 0,
+        "baseline_max_delta_pt": 0,
+        "pdfium_literal_text_equal": true,
+        "pdfium_chars_before": 3356,
+        "pdfium_chars_after": 3356,
+        "text_objects_before_after": [
+          54,
+          54
+        ],
+        "pdfium_baseline_max_delta_pt": 0,
+        "Tf_max_delta_pt": 0
+      },
+      {
+        "page": 39,
+        "mupdf_literal_text_equal": true,
+        "lines_spans_before": [
+          74,
+          74
+        ],
+        "lines_spans_after": [
+          74,
+          74
+        ],
+        "line_edge_max_delta_pt": 0,
+        "baseline_max_delta_pt": 0,
+        "pdfium_literal_text_equal": true,
+        "pdfium_chars_before": 3790,
+        "pdfium_chars_after": 3790,
+        "text_objects_before_after": [
+          74,
+          74
+        ],
+        "pdfium_baseline_max_delta_pt": 0,
+        "Tf_max_delta_pt": 0
+      },
+      {
+        "page": 40,
+        "mupdf_literal_text_equal": true,
+        "lines_spans_before": [
+          60,
+          60
+        ],
+        "lines_spans_after": [
+          60,
+          60
+        ],
+        "line_edge_max_delta_pt": 0,
+        "baseline_max_delta_pt": 0,
+        "pdfium_literal_text_equal": true,
+        "pdfium_chars_before": 3414,
+        "pdfium_chars_after": 3414,
+        "text_objects_before_after": [
+          60,
+          60
+        ],
+        "pdfium_baseline_max_delta_pt": 0,
+        "Tf_max_delta_pt": 0
+      },
+      {
+        "page": 41,
+        "mupdf_literal_text_equal": true,
+        "lines_spans_before": [
+          42,
+          42
+        ],
+        "lines_spans_after": [
+          42,
+          42
+        ],
+        "line_edge_max_delta_pt": 0,
+        "baseline_max_delta_pt": 0,
+        "pdfium_literal_text_equal": true,
+        "pdfium_chars_before": 2868,
+        "pdfium_chars_after": 2868,
+        "text_objects_before_after": [
+          42,
+          42
+        ],
+        "pdfium_baseline_max_delta_pt": 0,
+        "Tf_max_delta_pt": 0
+      },
+      {
+        "page": 42,
+        "mupdf_literal_text_equal": true,
+        "lines_spans_before": [
+          62,
+          62
+        ],
+        "lines_spans_after": [
+          62,
+          62
+        ],
+        "line_edge_max_delta_pt": 0,
+        "baseline_max_delta_pt": 0,
+        "pdfium_literal_text_equal": true,
+        "pdfium_chars_before": 3297,
+        "pdfium_chars_after": 3297,
+        "text_objects_before_after": [
+          62,
+          62
+        ],
+        "pdfium_baseline_max_delta_pt": 0,
+        "Tf_max_delta_pt": 0
+      },
+      {
+        "page": 43,
+        "mupdf_literal_text_equal": true,
+        "lines_spans_before": [
+          57,
+          57
+        ],
+        "lines_spans_after": [
+          57,
+          57
+        ],
+        "line_edge_max_delta_pt": 0,
+        "baseline_max_delta_pt": 0,
+        "pdfium_literal_text_equal": true,
+        "pdfium_chars_before": 3702,
+        "pdfium_chars_after": 3702,
+        "text_objects_before_after": [
+          57,
+          57
+        ],
+        "pdfium_baseline_max_delta_pt": 0,
+        "Tf_max_delta_pt": 0
+      },
+      {
+        "page": 44,
+        "mupdf_literal_text_equal": true,
+        "lines_spans_before": [
+          61,
+          61
+        ],
+        "lines_spans_after": [
+          61,
+          61
+        ],
+        "line_edge_max_delta_pt": 0,
+        "baseline_max_delta_pt": 0,
+        "pdfium_literal_text_equal": true,
+        "pdfium_chars_before": 2872,
+        "pdfium_chars_after": 2872,
+        "text_objects_before_after": [
+          61,
+          61
+        ],
+        "pdfium_baseline_max_delta_pt": 0,
+        "Tf_max_delta_pt": 0
+      },
+      {
+        "page": 45,
+        "mupdf_literal_text_equal": true,
+        "lines_spans_before": [
+          72,
+          72
+        ],
+        "lines_spans_after": [
+          72,
+          72
+        ],
+        "line_edge_max_delta_pt": 0,
+        "baseline_max_delta_pt": 0,
+        "pdfium_literal_text_equal": true,
+        "pdfium_chars_before": 2705,
+        "pdfium_chars_after": 2705,
+        "text_objects_before_after": [
+          72,
+          72
+        ],
+        "pdfium_baseline_max_delta_pt": 0,
+        "Tf_max_delta_pt": 0
+      },
+      {
+        "page": 46,
+        "mupdf_literal_text_equal": true,
+        "lines_spans_before": [
+          63,
+          63
+        ],
+        "lines_spans_after": [
+          63,
+          63
+        ],
+        "line_edge_max_delta_pt": 0,
+        "baseline_max_delta_pt": 0,
+        "pdfium_literal_text_equal": true,
+        "pdfium_chars_before": 3567,
+        "pdfium_chars_after": 3567,
+        "text_objects_before_after": [
+          63,
+          63
+        ],
+        "pdfium_baseline_max_delta_pt": 0,
+        "Tf_max_delta_pt": 0
+      },
+      {
+        "page": 47,
+        "mupdf_literal_text_equal": true,
+        "lines_spans_before": [
+          64,
+          64
+        ],
+        "lines_spans_after": [
+          64,
+          64
+        ],
+        "line_edge_max_delta_pt": 0,
+        "baseline_max_delta_pt": 0,
+        "pdfium_literal_text_equal": true,
+        "pdfium_chars_before": 3616,
+        "pdfium_chars_after": 3616,
+        "text_objects_before_after": [
+          64,
+          64
+        ],
+        "pdfium_baseline_max_delta_pt": 0,
+        "Tf_max_delta_pt": 0
+      },
+      {
+        "page": 48,
+        "mupdf_literal_text_equal": true,
+        "lines_spans_before": [
+          48,
+          48
+        ],
+        "lines_spans_after": [
+          48,
+          48
+        ],
+        "line_edge_max_delta_pt": 0,
+        "baseline_max_delta_pt": 0,
+        "pdfium_literal_text_equal": true,
+        "pdfium_chars_before": 1813,
+        "pdfium_chars_after": 1813,
+        "text_objects_before_after": [
+          48,
+          48
+        ],
+        "pdfium_baseline_max_delta_pt": 0,
+        "Tf_max_delta_pt": 0
+      },
+      {
+        "page": 49,
+        "mupdf_literal_text_equal": true,
+        "lines_spans_before": [
+          43,
+          43
+        ],
+        "lines_spans_after": [
+          43,
+          43
+        ],
+        "line_edge_max_delta_pt": 0,
+        "baseline_max_delta_pt": 0,
+        "pdfium_literal_text_equal": true,
+        "pdfium_chars_before": 3438,
+        "pdfium_chars_after": 3438,
+        "text_objects_before_after": [
+          43,
+          43
+        ],
+        "pdfium_baseline_max_delta_pt": 0,
+        "Tf_max_delta_pt": 0
+      }
+    ],
+    "pixels_equal_at_200dpi": true,
+    "embedded_fonts": [
+      {
+        "name": "/OCRPositioned-0",
+        "bytes": 1360,
+        "glyphs": 21
+      }
+    ],
+    "embedded_font_bytes": 1360,
+    "pdfium_version": "159.0.8149.0@sourcebuild-toolchained",
+    "desktop_drag_verified": false,
+    "all_native_char_origin_x_max_delta_pt": 0
+  },
+  "actual_product_ocr": [
+    {
+      "case": "CJK",
+      "sha256": "9dd3020b5a86ae500c0548999d49fe34bf2b7bf21180ae33cbedeadfc359ba22",
+      "objects": 7,
+      "literal_equal": true,
+      "pixels_equal_at_200dpi": true,
+      "fonts": [
+        {
+          "glyphs": 87,
+          "bytes": 4000
+        },
+        {
+          "glyphs": 22,
+          "bytes": 1400
+        }
+      ],
+      "score": {
+        "case": "CJK",
+        "product_sha256": "9dd3020b5a86ae500c0548999d49fe34bf2b7bf21180ae33cbedeadfc359ba22",
+        "mupdf_equals_ocr_spans": true,
+        "pdfium_equals_mupdf_literal_text": true,
+        "text_objects": 7,
+        "pixels_equal_at_200dpi": true,
+        "lines": 7,
+        "spans": 7,
+        "exact_matched_nonspace_chars": 140,
+        "reference_nonspace_chars": 149,
+        "matching_coverage": 0.9395973154362416,
+        "geometry": {
+          "all": {
+            "n": 140,
+            "origin_abs_median_pt": 0.0688323974609375,
+            "origin_abs_p90_pt": 0.15869140625,
+            "origin_signed_median_pt": -0.05548858642578125
+          },
+          "cjk": {
+            "n": 121,
+            "origin_abs_median_pt": 0.06854248046875,
+            "origin_abs_p90_pt": 0.1466522216796875,
+            "origin_signed_median_pt": -0.05792236328125
+          },
+          "ascii": {
+            "n": 0,
+            "origin_abs_median_pt": null,
+            "origin_abs_p90_pt": null,
+            "origin_signed_median_pt": null
+          },
+          "punctuation_or_fullwidth": {
+            "n": 19,
+            "origin_abs_median_pt": 0.074737548828125,
+            "origin_abs_p90_pt": 0.2957763671875,
+            "origin_signed_median_pt": -0.04443359375
+          }
+        },
+        "geometry_on_exact_nonspace_lines": {
+          "all": {
+            "n": 102,
+            "origin_abs_median_pt": 0.06715011596679688,
+            "origin_abs_p90_pt": 0.1286468505859375,
+            "origin_signed_median_pt": -0.06439208984375
+          },
+          "cjk": {
+            "n": 90,
+            "origin_abs_median_pt": 0.06787490844726562,
+            "origin_abs_p90_pt": 0.1313018798828125,
+            "origin_signed_median_pt": -0.06748199462890625
+          },
+          "ascii": {
+            "n": 0,
+            "origin_abs_median_pt": null,
+            "origin_abs_p90_pt": null,
+            "origin_signed_median_pt": null
+          },
+          "punctuation_or_fullwidth": {
+            "n": 12,
+            "origin_abs_median_pt": 0.056049346923828125,
+            "origin_abs_p90_pt": 0.1286468505859375,
+            "origin_signed_median_pt": -0.05091094970703125
+          }
+        },
+        "line_results": [
+          {
+            "expected_text": "酶，及下游的用于修复、凋亡、检验点激活的蛋白机制。",
+            "ocr_text": "酶，及下游的用于修复、凋亡、检验点激活的蛋白机制。",
+            "matched_nonspace_chars": 25,
+            "expected_nonspace_chars": 25,
+            "substitutions": [],
+            "geometry": {
+              "n": 25,
+              "origin_abs_median_pt": 0.057037353515625,
+              "origin_abs_p90_pt": 0.11980438232421875,
+              "origin_signed_median_pt": -0.0314178466796875
+            }
+          },
+          {
+            "expected_text": "损伤应答的一系列过程，由蛋白激酶参与调节。",
+            "ocr_text": "损伤应答的一系列过程，由蛋白激酶参与调节。",
+            "matched_nonspace_chars": 21,
+            "expected_nonspace_chars": 21,
+            "substitutions": [],
+            "geometry": {
+              "n": 21,
+              "origin_abs_median_pt": 0.052734375,
+              "origin_abs_p90_pt": 0.09643173217773438,
+              "origin_signed_median_pt": -0.052734375
+            }
+          },
+          {
+            "expected_text": "磷酸化的效应，涉及修复及细胞周期。",
+            "ocr_text": "磷酸化的效应，涉及修复及细胞周期。",
+            "matched_nonspace_chars": 17,
+            "expected_nonspace_chars": 17,
+            "substitutions": [],
+            "geometry": {
+              "n": 17,
+              "origin_abs_median_pt": 0.054290771484375,
+              "origin_abs_p90_pt": 0.1313018798828125,
+              "origin_signed_median_pt": -0.038482666015625
+            }
+          },
+          {
+            "expected_text": "中文标点和汉字的墨迹宽度，并不等于排版步长。",
+            "ocr_text": "中文标点和汉字的墨迹宽度，并不等于排版步长。",
+            "matched_nonspace_chars": 22,
+            "expected_nonspace_chars": 22,
+            "substitutions": [],
+            "geometry": {
+              "n": 22,
+              "origin_abs_median_pt": 0.1075592041015625,
+              "origin_abs_p90_pt": 0.15869140625,
+              "origin_signed_median_pt": -0.1075592041015625
+            }
+          },
+          {
+            "expected_text": "检测基因表达，比较不同细胞的变化。",
+            "ocr_text": "检测基因表达，比较不同细胞的变化。",
+            "matched_nonspace_chars": 17,
+            "expected_nonspace_chars": 17,
+            "substitutions": [],
+            "geometry": {
+              "n": 17,
+              "origin_abs_median_pt": 0.068206787109375,
+              "origin_abs_p90_pt": 0.09918212890625,
+              "origin_signed_median_pt": -0.068206787109375
+            }
+          },
+          {
+            "expected_text": "全角ＤＮＡ、ＡＴＭ及中文标点，保持原来的字符宽度。",
+            "ocr_text": "全角DNA、ATM及中文标点，保持原来的字符宽度。",
+            "matched_nonspace_chars": 19,
+            "expected_nonspace_chars": 25,
+            "substitutions": [
+              {
+                "operation": "replace",
+                "expected": "ＤＮＡ",
+                "actual": "DNA"
+              },
+              {
+                "operation": "replace",
+                "expected": "ＡＴＭ",
+                "actual": "ATM"
+              }
+            ],
+            "geometry": {
+              "n": 19,
+              "origin_abs_median_pt": 0.064361572265625,
+              "origin_abs_p90_pt": 0.097808837890625,
+              "origin_signed_median_pt": -0.064361572265625
+            }
+          },
+          {
+            "expected_text": "正常排版的留白：括号（修复）及百分比５０％。",
+            "ocr_text": "正常排版的留白：括号（修复）及百分比50%。",
+            "matched_nonspace_chars": 19,
+            "expected_nonspace_chars": 22,
+            "substitutions": [
+              {
+                "operation": "replace",
+                "expected": "５０％",
+                "actual": "50%"
+              }
+            ],
+            "geometry": {
+              "n": 19,
+              "origin_abs_median_pt": 0.19000244140625,
+              "origin_abs_p90_pt": 0.401519775390625,
+              "origin_signed_median_pt": 0.19000244140625
+            }
+          }
+        ]
+      }
+    },
+    {
+      "case": "MIX_MONO",
+      "sha256": "316ca90262c2e4a10a987930a249a4d29aa6d4d0714c77040aff93ed7024e6d3",
+      "objects": 7,
+      "literal_equal": true,
+      "pixels_equal_at_200dpi": true,
+      "fonts": [
+        {
+          "glyphs": 90,
+          "bytes": 4120
+        },
+        {
+          "glyphs": 72,
+          "bytes": 3400
+        }
+      ],
+      "score": {
+        "case": "MIX_MONO",
+        "product_sha256": "316ca90262c2e4a10a987930a249a4d29aa6d4d0714c77040aff93ed7024e6d3",
+        "mupdf_equals_ocr_spans": true,
+        "pdfium_equals_mupdf_literal_text": true,
+        "text_objects": 7,
+        "pixels_equal_at_200dpi": true,
+        "lines": 7,
+        "spans": 7,
+        "exact_matched_nonspace_chars": 182,
+        "reference_nonspace_chars": 191,
+        "matching_coverage": 0.9528795811518325,
+        "geometry": {
+          "all": {
+            "n": 182,
+            "origin_abs_median_pt": 0.13089613119760202,
+            "origin_abs_p90_pt": 0.36850059032440186,
+            "origin_signed_median_pt": -0.060898661613464355
+          },
+          "cjk": {
+            "n": 112,
+            "origin_abs_median_pt": 0.12842969099681056,
+            "origin_abs_p90_pt": 0.2947057485579876,
+            "origin_signed_median_pt": -0.058815836906433105
+          },
+          "ascii": {
+            "n": 48,
+            "origin_abs_median_pt": 0.1609712441762241,
+            "origin_abs_p90_pt": 0.5093392133712769,
+            "origin_signed_median_pt": -0.10155528783798928
+          },
+          "punctuation_or_fullwidth": {
+            "n": 22,
+            "origin_abs_median_pt": 0.11437416076660156,
+            "origin_abs_p90_pt": 0.36850059032440186,
+            "origin_signed_median_pt": -0.035256127516476
+          }
+        },
+        "geometry_on_exact_nonspace_lines": {
+          "all": {
+            "n": 138,
+            "origin_abs_median_pt": 0.14533150196078282,
+            "origin_abs_p90_pt": 0.3874402840932163,
+            "origin_signed_median_pt": -0.0688787301381808
+          },
+          "cjk": {
+            "n": 80,
+            "origin_abs_median_pt": 0.13952553272247314,
+            "origin_abs_p90_pt": 0.3262650966644287,
+            "origin_signed_median_pt": -0.05659582217541015
+          },
+          "ascii": {
+            "n": 42,
+            "origin_abs_median_pt": 0.19291700919469434,
+            "origin_abs_p90_pt": 0.5093392133712769,
+            "origin_signed_median_pt": -0.11787470181783988
+          },
+          "punctuation_or_fullwidth": {
+            "n": 16,
+            "origin_abs_median_pt": 0.14461433887484532,
+            "origin_abs_p90_pt": 0.37976324558258057,
+            "origin_signed_median_pt": -0.025010963281118848
+          }
+        },
+        "line_results": [
+          {
+            "expected_text": "酶，及下游的用于DNA修复、凋亡、检验点激活的蛋白机制。",
+            "ocr_text": "酶，及下游的用于DNA修复、凋亡、检验点激活的蛋白机制。",
+            "matched_nonspace_chars": 28,
+            "expected_nonspace_chars": 28,
+            "substitutions": [],
+            "geometry": {
+              "n": 28,
+              "origin_abs_median_pt": 0.13879311084747314,
+              "origin_abs_p90_pt": 0.14712440967562657,
+              "origin_signed_median_pt": 0.13879311084747314
+            }
+          },
+          {
+            "expected_text": "DNA损伤应答的一系列过程，由ATM、ATR参与调节。",
+            "ocr_text": "DNA损伤应答的一系列过程，由ATM、ATR参与调节。",
+            "matched_nonspace_chars": 27,
+            "expected_nonspace_chars": 27,
+            "substitutions": [],
+            "geometry": {
+              "n": 27,
+              "origin_abs_median_pt": 0.2947057485579876,
+              "origin_abs_p90_pt": 0.5445567766825263,
+              "origin_signed_median_pt": 0.054015278816223145
+            }
+          },
+          {
+            "expected_text": "4.4.2 磷酸化的效应，涉及DNA修复及细胞周期。",
+            "ocr_text": "4.4.2 磷酸化的效应，涉及DNA修复及细胞周期。",
+            "matched_nonspace_chars": 25,
+            "expected_nonspace_chars": 25,
+            "substitutions": [],
+            "geometry": {
+              "n": 25,
+              "origin_abs_median_pt": 0.2268998622894287,
+              "origin_abs_p90_pt": 0.3874402840932163,
+              "origin_signed_median_pt": -0.2268998622894287
+            }
+          },
+          {
+            "expected_text": "中文夹英文iiiWWW，英文夹中文DNA，继续正常排版。",
+            "ocr_text": "中文夹英文iiiwww，英文夹中文DNA，继续正常排版。",
+            "matched_nonspace_chars": 25,
+            "expected_nonspace_chars": 28,
+            "substitutions": [
+              {
+                "operation": "replace",
+                "expected": "WWW",
+                "actual": "www"
+              }
+            ],
+            "geometry": {
+              "n": 25,
+              "origin_abs_median_pt": 0.05220198631286621,
+              "origin_abs_p90_pt": 0.13680267333984375,
+              "origin_signed_median_pt": -0.04280257225036621
+            }
+          },
+          {
+            "expected_text": "检测p53与BRCA1表达，比较RNA和DNA的变化。",
+            "ocr_text": "检测p53与BRCA1表达，比较RNA和DNA的变化。",
+            "matched_nonspace_chars": 27,
+            "expected_nonspace_chars": 27,
+            "substitutions": [],
+            "geometry": {
+              "n": 27,
+              "origin_abs_median_pt": 0.227735201517703,
+              "origin_abs_p90_pt": 0.3872946898142686,
+              "origin_signed_median_pt": 0.09943985939023037
+            }
+          },
+          {
+            "expected_text": "全角ＤＮＡ、ＡＴＭ及中文标点，保持原来的字符宽度。",
+            "ocr_text": "全角DNA、ATM及中文标点，保持原来的字符宽度。",
+            "matched_nonspace_chars": 19,
+            "expected_nonspace_chars": 25,
+            "substitutions": [
+              {
+                "operation": "replace",
+                "expected": "ＤＮＡ",
+                "actual": "DNA"
+              },
+              {
+                "operation": "replace",
+                "expected": "ＡＴＭ",
+                "actual": "ATM"
+              }
+            ],
+            "geometry": {
+              "n": 19,
+              "origin_abs_median_pt": 0.064361572265625,
+              "origin_abs_p90_pt": 0.097808837890625,
+              "origin_signed_median_pt": -0.064361572265625
+            }
+          },
+          {
+            "expected_text": "短标签A与B，中英文混排的标点：括号（DNA）及百分比50%。",
+            "ocr_text": "短标签A与B，中英文混排的标点：括号（DNA）及百分比50%。",
+            "matched_nonspace_chars": 31,
+            "expected_nonspace_chars": 31,
+            "substitutions": [],
+            "geometry": {
+              "n": 31,
+              "origin_abs_median_pt": 0.08645685513815238,
+              "origin_abs_p90_pt": 0.16382598876953125,
+              "origin_signed_median_pt": -0.08645685513815238
+            }
+          }
+        ]
+      }
+    },
+    {
+      "case": "MIX_PROP",
+      "sha256": "f3af8a879aee0d6f1ed10c2f92c923eed8a711337761b0e257fa14e3800db80d",
+      "objects": 7,
+      "literal_equal": true,
+      "pixels_equal_at_200dpi": true,
+      "fonts": [
+        {
+          "glyphs": 92,
+          "bytes": 4200
+        },
+        {
+          "glyphs": 73,
+          "bytes": 3440
+        }
+      ],
+      "score": {
+        "case": "MIX_PROP",
+        "product_sha256": "f3af8a879aee0d6f1ed10c2f92c923eed8a711337761b0e257fa14e3800db80d",
+        "mupdf_equals_ocr_spans": true,
+        "pdfium_equals_mupdf_literal_text": true,
+        "text_objects": 7,
+        "pixels_equal_at_200dpi": true,
+        "lines": 7,
+        "spans": 7,
+        "exact_matched_nonspace_chars": 185,
+        "reference_nonspace_chars": 191,
+        "matching_coverage": 0.9685863874345549,
+        "geometry": {
+          "all": {
+            "n": 185,
+            "origin_abs_median_pt": 0.13512039184570312,
+            "origin_abs_p90_pt": 0.4286670684814453,
+            "origin_signed_median_pt": -0.01377558708190918
+          },
+          "cjk": {
+            "n": 112,
+            "origin_abs_median_pt": 0.11898213624954224,
+            "origin_abs_p90_pt": 0.3211631774902344,
+            "origin_signed_median_pt": -0.007979035377502441
+          },
+          "ascii": {
+            "n": 51,
+            "origin_abs_median_pt": 0.18680977821350098,
+            "origin_abs_p90_pt": 1.8342851400375366,
+            "origin_signed_median_pt": -0.0595703125
+          },
+          "punctuation_or_fullwidth": {
+            "n": 22,
+            "origin_abs_median_pt": 0.09875237941741943,
+            "origin_abs_p90_pt": 0.5298023223876953,
+            "origin_signed_median_pt": 0.020050644874572754
+          }
+        },
+        "geometry_on_exact_nonspace_lines": {
+          "all": {
+            "n": 166,
+            "origin_abs_median_pt": 0.1480920910835266,
+            "origin_abs_p90_pt": 0.4592573642730713,
+            "origin_signed_median_pt": 0.011932969093322754
+          },
+          "cjk": {
+            "n": 96,
+            "origin_abs_median_pt": 0.14111000299453735,
+            "origin_abs_p90_pt": 0.33508217334747314,
+            "origin_signed_median_pt": 0.02871483564376831
+          },
+          "ascii": {
+            "n": 51,
+            "origin_abs_median_pt": 0.18680977821350098,
+            "origin_abs_p90_pt": 1.8342851400375366,
+            "origin_signed_median_pt": -0.0595703125
+          },
+          "punctuation_or_fullwidth": {
+            "n": 19,
+            "origin_abs_median_pt": 0.13960349559783936,
+            "origin_abs_p90_pt": 0.5519087314605713,
+            "origin_signed_median_pt": 0.04877817630767822
+          }
+        },
+        "line_results": [
+          {
+            "expected_text": "酶，及下游的用于DNA修复、凋亡、检验点激活的蛋白机制。",
+            "ocr_text": "酶，及下游的用于DNA修复、凋亡、检验点激活的蛋白机制。",
+            "matched_nonspace_chars": 28,
+            "expected_nonspace_chars": 28,
+            "substitutions": [],
+            "geometry": {
+              "n": 28,
+              "origin_abs_median_pt": 0.1500176191329956,
+              "origin_abs_p90_pt": 0.19807517528533936,
+              "origin_signed_median_pt": 0.1416863203048706
+            }
+          },
+          {
+            "expected_text": "DNA损伤应答的一系列过程，由ATM、ATR参与调节。",
+            "ocr_text": "DNA损伤应答的一系列过程，由ATM、ATR参与调节。",
+            "matched_nonspace_chars": 27,
+            "expected_nonspace_chars": 27,
+            "substitutions": [],
+            "geometry": {
+              "n": 27,
+              "origin_abs_median_pt": 0.3166215419769287,
+              "origin_abs_p90_pt": 0.5519087314605713,
+              "origin_signed_median_pt": -0.24240028858184814
+            }
+          },
+          {
+            "expected_text": "4.4.2 磷酸化的效应，涉及DNA修复及细胞周期。",
+            "ocr_text": "4.4.2磷酸化的效应，涉及DNA修复及细胞周期。",
+            "matched_nonspace_chars": 25,
+            "expected_nonspace_chars": 25,
+            "substitutions": [],
+            "geometry": {
+              "n": 25,
+              "origin_abs_median_pt": 0.2186739444732666,
+              "origin_abs_p90_pt": 4.067187070846558,
+              "origin_signed_median_pt": 0.2186739444732666
+            }
+          },
+          {
+            "expected_text": "中文夹英文iiiWWW，英文夹中文DNA，继续正常排版。",
+            "ocr_text": "中文夹英文iiiWWW，英文夹中文DNA，继续正常排版。",
+            "matched_nonspace_chars": 28,
+            "expected_nonspace_chars": 28,
+            "substitutions": [],
+            "geometry": {
+              "n": 28,
+              "origin_abs_median_pt": 0.0539247989654541,
+              "origin_abs_p90_pt": 0.1269989013671875,
+              "origin_signed_median_pt": -0.0539247989654541
+            }
+          },
+          {
+            "expected_text": "检测p53与BRCA1表达，比较RNA和DNA的变化。",
+            "ocr_text": "检测p53与BRCA1表达，比较RNA和DNA的变化。",
+            "matched_nonspace_chars": 27,
+            "expected_nonspace_chars": 27,
+            "substitutions": [],
+            "geometry": {
+              "n": 27,
+              "origin_abs_median_pt": 0.19012069702148438,
+              "origin_abs_p90_pt": 0.3275318145751953,
+              "origin_signed_median_pt": -0.012908697128295898
+            }
+          },
+          {
+            "expected_text": "全角ＤＮＡ、ＡＴＭ及中文标点，保持原来的字符宽度。",
+            "ocr_text": "全角DNA、ATM及中文标点，保持原来的字符宽度。",
+            "matched_nonspace_chars": 19,
+            "expected_nonspace_chars": 25,
+            "substitutions": [
+              {
+                "operation": "replace",
+                "expected": "ＤＮＡ",
+                "actual": "DNA"
+              },
+              {
+                "operation": "replace",
+                "expected": "ＡＴＭ",
+                "actual": "ATM"
+              }
+            ],
+            "geometry": {
+              "n": 19,
+              "origin_abs_median_pt": 0.064361572265625,
+              "origin_abs_p90_pt": 0.097808837890625,
+              "origin_signed_median_pt": -0.064361572265625
+            }
+          },
+          {
+            "expected_text": "短标签A与B，中英文混排的标点：括号（DNA）及百分比50%。",
+            "ocr_text": "短标签A与B，中英文混排的标点：括号（DNA）及百分比50%。",
+            "matched_nonspace_chars": 31,
+            "expected_nonspace_chars": 31,
+            "substitutions": [],
+            "geometry": {
+              "n": 31,
+              "origin_abs_median_pt": 0.11909067630767822,
+              "origin_abs_p90_pt": 0.4255387783050537,
+              "origin_signed_median_pt": 0.04278063774108887
+            }
+          }
+        ]
+      }
+    },
+    {
+      "case": "MIX_SMALL",
+      "sha256": "8c932b88d57a367ce91a7da621f2bcd1e47706c01010dc41fc13078c7ad3a49e",
+      "objects": 7,
+      "literal_equal": true,
+      "pixels_equal_at_200dpi": true,
+      "fonts": [
+        {
+          "glyphs": 93,
+          "bytes": 4240
+        },
+        {
+          "glyphs": 68,
+          "bytes": 3240
+        }
+      ],
+      "score": {
+        "case": "MIX_SMALL",
+        "product_sha256": "8c932b88d57a367ce91a7da621f2bcd1e47706c01010dc41fc13078c7ad3a49e",
+        "mupdf_equals_ocr_spans": true,
+        "pdfium_equals_mupdf_literal_text": true,
+        "text_objects": 7,
+        "pixels_equal_at_200dpi": true,
+        "lines": 7,
+        "spans": 7,
+        "exact_matched_nonspace_chars": 185,
+        "reference_nonspace_chars": 191,
+        "matching_coverage": 0.9685863874345549,
+        "geometry": {
+          "all": {
+            "n": 185,
+            "origin_abs_median_pt": 0.15588060021400452,
+            "origin_abs_p90_pt": 0.350006103515625,
+            "origin_signed_median_pt": -0.0936279296875
+          },
+          "cjk": {
+            "n": 112,
+            "origin_abs_median_pt": 0.1399078369140625,
+            "origin_abs_p90_pt": 0.2745702862739563,
+            "origin_signed_median_pt": -0.08970260620117188
+          },
+          "ascii": {
+            "n": 51,
+            "origin_abs_median_pt": 0.18760612607002258,
+            "origin_abs_p90_pt": 1.7710156738758087,
+            "origin_signed_median_pt": -0.1352933645248413
+          },
+          "punctuation_or_fullwidth": {
+            "n": 22,
+            "origin_abs_median_pt": 0.1682984083890915,
+            "origin_abs_p90_pt": 0.4578889310359955,
+            "origin_signed_median_pt": -0.0827426016330719
+          }
+        },
+        "geometry_on_exact_nonspace_lines": {
+          "all": {
+            "n": 166,
+            "origin_abs_median_pt": 0.16861850023269653,
+            "origin_abs_p90_pt": 0.3943208158016205,
+            "origin_signed_median_pt": -0.10802459716796875
+          },
+          "cjk": {
+            "n": 96,
+            "origin_abs_median_pt": 0.15789476037025452,
+            "origin_abs_p90_pt": 0.2837257385253906,
+            "origin_signed_median_pt": -0.10353788733482361
+          },
+          "ascii": {
+            "n": 51,
+            "origin_abs_median_pt": 0.18760612607002258,
+            "origin_abs_p90_pt": 1.7710156738758087,
+            "origin_signed_median_pt": -0.1352933645248413
+          },
+          "punctuation_or_fullwidth": {
+            "n": 19,
+            "origin_abs_median_pt": 0.17998948693275452,
+            "origin_abs_p90_pt": 0.800665557384491,
+            "origin_signed_median_pt": -0.0835607647895813
+          }
+        },
+        "line_results": [
+          {
+            "expected_text": "酶，及下游的用于DNA修复、凋亡、检验点激活的蛋白机制。",
+            "ocr_text": "酶，及下游的用于DNA修复、凋亡、检验点激活的蛋白机制。",
+            "matched_nonspace_chars": 28,
+            "expected_nonspace_chars": 28,
+            "substitutions": [],
+            "geometry": {
+              "n": 28,
+              "origin_abs_median_pt": 0.13372483849525452,
+              "origin_abs_p90_pt": 0.17998948693275452,
+              "origin_signed_median_pt": 0.13372483849525452
+            }
+          },
+          {
+            "expected_text": "DNA损伤应答的一系列过程，由ATM、ATR参与调节。",
+            "ocr_text": "DNA损伤应答的一系列过程，由ATM、ATR参与调节。",
+            "matched_nonspace_chars": 27,
+            "expected_nonspace_chars": 27,
+            "substitutions": [],
+            "geometry": {
+              "n": 27,
+              "origin_abs_median_pt": 0.20361647009849548,
+              "origin_abs_p90_pt": 0.6292146146297455,
+              "origin_signed_median_pt": -0.1352933645248413
+            }
+          },
+          {
+            "expected_text": "4.4.2 磷酸化的效应，涉及DNA修复及细胞周期。",
+            "ocr_text": "4.4.2磷酸化的效应，涉及DNA修复及细胞周期。",
+            "matched_nonspace_chars": 25,
+            "expected_nonspace_chars": 25,
+            "substitutions": [],
+            "geometry": {
+              "n": 25,
+              "origin_abs_median_pt": 0.13813894987106323,
+              "origin_abs_p90_pt": 2.7699623703956604,
+              "origin_signed_median_pt": -0.05393138527870178
+            }
+          },
+          {
+            "expected_text": "中文夹英文iiiWWW，英文夹中文DNA，继续正常排版。",
+            "ocr_text": "中文夹英文iiiWWW，英文夹中文DNA，继续正常排版。",
+            "matched_nonspace_chars": 28,
+            "expected_nonspace_chars": 28,
+            "substitutions": [],
+            "geometry": {
+              "n": 28,
+              "origin_abs_median_pt": 0.2214166522026062,
+              "origin_abs_p90_pt": 0.3085017502307892,
+              "origin_signed_median_pt": -0.2214166522026062
+            }
+          },
+          {
+            "expected_text": "检测p53与BRCA1表达，比较RNA和DNA的变化。",
+            "ocr_text": "检测p53与BRCA1表达，比较RNA和DNA的变化。",
+            "matched_nonspace_chars": 27,
+            "expected_nonspace_chars": 27,
+            "substitutions": [],
+            "geometry": {
+              "n": 27,
+              "origin_abs_median_pt": 0.14941611886024475,
+              "origin_abs_p90_pt": 0.2584381103515625,
+              "origin_signed_median_pt": -0.0216405987739563
+            }
+          },
+          {
+            "expected_text": "全角ＤＮＡ、ＡＴＭ及中文标点，保持原来的字符宽度。",
+            "ocr_text": "全角DNA、ATM及中文标点，保持原来的字符宽度。",
+            "matched_nonspace_chars": 19,
+            "expected_nonspace_chars": 25,
+            "substitutions": [
+              {
+                "operation": "replace",
+                "expected": "ＤＮＡ",
+                "actual": "DNA"
+              },
+              {
+                "operation": "replace",
+                "expected": "ＡＴＭ",
+                "actual": "ATM"
+              }
+            ],
+            "geometry": {
+              "n": 19,
+              "origin_abs_median_pt": 0.064361572265625,
+              "origin_abs_p90_pt": 0.097808837890625,
+              "origin_signed_median_pt": -0.064361572265625
+            }
+          },
+          {
+            "expected_text": "短标签A与B，中英文混排的标点：括号（DNA）及百分比50%。",
+            "ocr_text": "短标签A与B，中英文混排的标点：括号（DNA）及百分比50%。",
+            "matched_nonspace_chars": 31,
+            "expected_nonspace_chars": 31,
+            "substitutions": [],
+            "geometry": {
+              "n": 31,
+              "origin_abs_median_pt": 0.18760612607002258,
+              "origin_abs_p90_pt": 0.560448944568634,
+              "origin_signed_median_pt": -0.18760612607002258
+            }
+          }
+        ]
+      }
+    },
+    {
+      "case": "OCCURRENCES",
+      "sha256": "bc2766ee00a7b4f212668a2b2254e9566dc2f7b17750b9940be01c6857aecfc3",
+      "objects": 4,
+      "literal_equal": true,
+      "pixels_equal_at_200dpi": true,
+      "fonts": [
+        {
+          "glyphs": 82,
+          "bytes": 3800
+        }
+      ],
+      "occurrence_widths_verified": true
+    }
+  ],
+  "reader": {
+    "automated_selection_tests_passed": 13,
+    "new_mouse_tests": 4,
+    "original_expected_index": 31,
+    "original_actual_index": 32,
+    "fixed_gap_end_index": 31,
+    "fixed_ink_end_index": 32,
+    "source": "notecraft-reader fix/r47-ocr-hit-selection",
+    "manual_windows_verified": false,
+    "full_tests": {
+      "passed": 2043,
+      "existing_failures": 8
+    },
+    "analyze_errors": 0
+  },
+  "checks": {
+    "ocr_core": {
+      "passed": 384,
+      "skipped": 41,
+      "existing_case_failures": 3,
+      "missing_fixture_load_failures": 2
+    },
+    "toc_app": {
+      "passed": 145,
+      "skipped": 12
+    },
+    "ocr_analyze": "0 issues",
+    "chinese_full_book_verified": false,
+    "private_2356_char_sample_verified": false
+  }
+}

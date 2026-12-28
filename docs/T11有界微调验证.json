@@ -1,0 +1,4108 @@
+{
+  "metadata": {
+    "date": "2026-11-25",
+    "issue": "https://github.com/SuperShook/notecraft-ocr/issues/1#issuecomment-7137576945",
+    "base_commit": "6adb950979e6898cc0f05fa4146ce15168cb07ec",
+    "baseline_geometry_commit": "b9331a3afad6c5cfd206aee4b18ca9b64b4441e4",
+    "baseline_source_sha256": "7de5f555c390b0b40e407e6fab0b9a8d92dd014a909324d212de3a847417d4e7",
+    "candidate_source_sha256": "c9267e48db02da02b1b1ac6b1519ec10cd1b1330153afb069a980dda4c25f1e2",
+    "engines": {
+      "pdfium": "159.0.8149.0@sourcebuild-toolchained",
+      "pypdfium2": "5.15.2",
+      "mupdf": "1.26.6",
+      "libpdfium_sha256": "5574cd4164a1317bc6b2f3168a4f433ca84561aa1b33f570422ce20f199d3765",
+      "platform": "Darwin",
+      "architecture": "arm64"
+    },
+    "scope": "Frozen actual OCR replay through production geometry and PDF injection; no fresh ONNX OCR; four independently reviewed real-page rows, five public cases, six independent synthetic scan layouts.",
+    "checks": {
+      "targeted_flutter_tests_passed": 13,
+      "targeted_dart_analysis_issues": 0,
+      "final_native_replay_cases_passed": 12,
+      "controlled_tj_cases_passed": 21,
+      "known_restored_fullwidth_advances_equal_1000": true,
+      "individual_layout_row_category_mean_regression_allowance_pt": 0.02
+    },
+    "open_acceptance": [
+      "multiple_complete_real_Chinese_books",
+      "private_original_whole_page_scorer",
+      "Windows_Release_manual_drag_selection",
+      "fresh_ONNX_OCR_this_change"
+    ],
+    "inputs": [
+      {
+        "case": "ZH_P10",
+        "source": "fixtures/mixed-spacing/zh_p10_scan.pdf",
+        "source_sha256": "2a5f1c9596c7dd2f63b0d5da9df1d63b1edbc629c69110472f2a86109bbe5f28",
+        "ocr": "fixtures/mixed-spacing/zh_p10_ocr.json",
+        "ocr_sha256": "7e671ddc20c275a3a3d880ca1a3ee772b48f3a3079bcfd90aeec6f17ed92a379"
+      },
+      {
+        "case": "CJK",
+        "source": "fixtures/mixed-spacing/CJK.pdf",
+        "source_sha256": "a06fcfe92077c8533bc81f30da07f9bef5d55752e67f0096ddbd495929ec8497",
+        "ocr": "fixtures/mixed-spacing/CJK_ocr.json",
+        "ocr_sha256": "9a5d5b2ee5545dc4a9e22fdffa65216cc0842f23b9a2fd21bde3e86f643ffff1"
+      },
+      {
+        "case": "MIX_MONO",
+        "source": "fixtures/mixed-spacing/MIX_MONO.pdf",
+        "source_sha256": "4c604fc13de8399d24bb31dad648a2e5eab255d6403fac908052c5ae26e7407c",
+        "ocr": "fixtures/mixed-spacing/MIX_MONO_ocr.json",
+        "ocr_sha256": "2da518b5b2b08b958e4698f131f594d2bbba574179368122c65aa4c7c541b35e"
+      },
+      {
+        "case": "MIX_PROP",
+        "source": "fixtures/mixed-spacing/MIX_PROP.pdf",
+        "source_sha256": "197da52704f67e3151c7359cfc918fbbb5e6b6e179b116490b63fd976ea37b98",
+        "ocr": "fixtures/mixed-spacing/MIX_PROP_ocr.json",
+        "ocr_sha256": "006e762f472a5fc9f8091d9236288ed90d265f01989ed156b412a577f78594e1"
+      },
+      {
+        "case": "MIX_SMALL",
+        "source": "fixtures/mixed-spacing/MIX_SMALL.pdf",
+        "source_sha256": "1b20d368208a01bdc6a078b8ad7cc719d16d15cf403cd3b8f06d867520548da5",
+        "ocr": "fixtures/mixed-spacing/MIX_SMALL_ocr.json",
+        "ocr_sha256": "0273e8df452503771f69e3635f3e9cfe2be67a127dd3fd9b44db6ffe025a1670"
+      },
+      {
+        "case": "OCCURRENCES",
+        "source": "fixtures/occurrence-spacing/OCCURRENCES.pdf",
+        "source_sha256": "dd8f98b3575e52d091965bc3f0b5f220075a2c7d246955eb19cc2a19bf15f128",
+        "ocr": "fixtures/occurrence-spacing/OCCURRENCES_ocr.json",
+        "ocr_sha256": "3f6827cf3ec3178308b4f85c4d85f04dbf756433762e9ef1b737ad1c761d08f2"
+      },
+      {
+        "case": "GEN_SONG_SERIF",
+        "source": "fixtures/mixed-generalization/GEN_SONG_SERIF.pdf",
+        "source_sha256": "274c71dc482ba89c0a8f41145246cd443cc1b9363333874915a586409c13ae14",
+        "ocr": "fixtures/mixed-generalization/GEN_SONG_SERIF_ocr.json",
+        "ocr_sha256": "61c198014810f1bcfbdcbda6e3858c8481a24c53822a4ef94045b8948212a87a"
+      },
+      {
+        "case": "GEN_HEITI_SANS",
+        "source": "fixtures/mixed-generalization/GEN_HEITI_SANS.pdf",
+        "source_sha256": "b64f7d0ba939555cf56e361eba6fdbcc502352c7d0db9d2442eb2c4cb03528c0",
+        "ocr": "fixtures/mixed-generalization/GEN_HEITI_SANS_ocr.json",
+        "ocr_sha256": "5a4ad3a5f7c49e15fb8e88f04ec2221ea8a273754474ed4a9ff49381408491d3"
+      },
+      {
+        "case": "GEN_SONG_MONO",
+        "source": "fixtures/mixed-generalization/GEN_SONG_MONO.pdf",
+        "source_sha256": "be0bd4c6184926c65fbdb6d152dd450bfbf1dd4029d29a12b6a5df3ff1f0f5ce",
+        "ocr": "fixtures/mixed-generalization/GEN_SONG_MONO_ocr.json",
+        "ocr_sha256": "6905ba0853b806d0e6e56a1e690993a89805c5e4b0c6741b85223b759f9940a5"
+      },
+      {
+        "case": "GEN_SONG_SERIF_LONG",
+        "source": "fixtures/mixed-generalization/GEN_SONG_SERIF_LONG.pdf",
+        "source_sha256": "cefdcc5f0432244416be2b98de710ae8ba57d3d0258c9cd3e0e2377cb043405f",
+        "ocr": "fixtures/mixed-generalization/GEN_SONG_SERIF_LONG_ocr.json",
+        "ocr_sha256": "e99f14f3beef81b50df39c67b221c7a938adabfd69a2c9f700d90f5c00b8c32e"
+      },
+      {
+        "case": "GEN_HEITI_SANS_LONG",
+        "source": "fixtures/mixed-generalization/GEN_HEITI_SANS_LONG.pdf",
+        "source_sha256": "a5719645fd2ffde02f960b173138fb7cb2974563cd60b41726cd0f1f3ff48694",
+        "ocr": "fixtures/mixed-generalization/GEN_HEITI_SANS_LONG_ocr.json",
+        "ocr_sha256": "4cf740a1b08476c018143fe3a0544e9542216a8a3fb53f18083a3fc0a38ec7da"
+      },
+      {
+        "case": "GEN_SONG_MONO_LONG",
+        "source": "fixtures/mixed-generalization/GEN_SONG_MONO_LONG.pdf",
+        "source_sha256": "455d5711a402df35c323da5ff1f4ffe67dfe29b10d37741dd9a021ef5d059d32",
+        "ocr": "fixtures/mixed-generalization/GEN_SONG_MONO_LONG_ocr.json",
+        "ocr_sha256": "740ca16412f9a143b3ac40b495ad083458af7c2f2f4ed6da719cf15e8968763f"
+      }
+    ],
+    "products": [
+      {
+        "case": "ZH_P10",
+        "t10_pdf_sha256": "c4766d17bd5422ba4b4ee0eaf3fada403267f5cf8404b3c96251c9899704a884",
+        "intervals_pdf_sha256": "d235d2db47ede3cd9cc119bf37c25fb890e08709c1b5d89edd617119e243ad93",
+        "micro_pdf_sha256": "0729252385b6ba17a43e16171186e6104274f6d102540b0da864b50025df5ecf"
+      },
+      {
+        "case": "CJK",
+        "t10_pdf_sha256": "cd2af61c90d99ce472ee8099119e6558ccc131e2ffab893fb08bbcb56d67c4f3",
+        "intervals_pdf_sha256": "02149d9cff4a718daf6d5a0558bd1243652474d84878b6ef2e22a8ad2a4c9159",
+        "micro_pdf_sha256": "acefc05fa07ef0b0bba745ed287a6505f41aba2a24afdd46a6f2aee487949862"
+      },
+      {
+        "case": "MIX_MONO",
+        "t10_pdf_sha256": "b57e699890043f67a754bdd7d375652d5bd647b709247c20a05bf1e7115347bf",
+        "intervals_pdf_sha256": "850d90b1b6e28ec72ac21d52dd52808c1c8532b1e769154bb7742004c4c844e8",
+        "micro_pdf_sha256": "b99186148773f1c78c8268e9c87c0dc8f9294adf3c8e552fe19442b45a228242"
+      },
+      {
+        "case": "MIX_PROP",
+        "t10_pdf_sha256": "9b67a5203ac2d0c4f30c2a799bd5988a42957deaf90cf30888c5edcef89e4604",
+        "intervals_pdf_sha256": "770f3c05073aec3a8c46512b19b2739e37d202cad57b497ecfc92e079d4d4baf",
+        "micro_pdf_sha256": "5eba80b13f1cf8475b11f0385f5212ef4b499e33ee2c5dc7d37955e95702c042"
+      },
+      {
+        "case": "MIX_SMALL",
+        "t10_pdf_sha256": "d0ff5484426ef1f3df9efd7379d8df0eed4d1753bc879de310ded3908ce5b2a2",
+        "intervals_pdf_sha256": "de6d16170793cd94ad01858b8ae30ae9ef75154949ccb2f86d0f151a010fa409",
+        "micro_pdf_sha256": "985250db4c7415e8fc2dcffe5add824f30224b2832d2cf0fab6bfd2e1a44136d"
+      },
+      {
+        "case": "OCCURRENCES",
+        "t10_pdf_sha256": "f6c11c5b523952ef2281ccef8af192aef27ca913ebb828fc98d7626d2b8393e8",
+        "intervals_pdf_sha256": "0b43f22008ca42ceff3ba249ca1239511db0b8fb3f4d110732cea2547625327b",
+        "micro_pdf_sha256": "fcbbb18779504707c93a706adf05142c9e57fcb44d3542b884b2f880f82e1116"
+      },
+      {
+        "case": "GEN_SONG_SERIF",
+        "t10_pdf_sha256": "b79c6a44eb8d5201385a6edc6ca63dbac1e6e533512bfadd5af55ae200efa8f6",
+        "intervals_pdf_sha256": "fe4d15fae78f893ee6c5dced6800af10f3bc4c18fb277143d507c9dd0ecc8a8d",
+        "micro_pdf_sha256": "64bcd4246e97c60bdb9a261cb342aa196e345b739179f57e8855c816af633a12"
+      },
+      {
+        "case": "GEN_HEITI_SANS",
+        "t10_pdf_sha256": "313a471a5dedb06a7233607d1c47cd37adf081f06c425c741fec7ea02034297b",
+        "intervals_pdf_sha256": "a0a7f95ab0eb2cd9106b09510f2a2360d0ba0016163075458303eef5b9a2a0ff",
+        "micro_pdf_sha256": "d61ac6b6251cbbf1f72b0ab06f8ca5189206402eb2a10ba27bbc5a55ddedbfe3"
+      },
+      {
+        "case": "GEN_SONG_MONO",
+        "t10_pdf_sha256": "6f68041915927c01adbccc5d72ef49759b12720ea167fe8277e13e4dd860aca0",
+        "intervals_pdf_sha256": "b4847bb65c683db514b2efbbf97dd58f33c3afea332dcc77bf1637a37b6a6ead",
+        "micro_pdf_sha256": "d0370efcdd90b63ed7d733168ffb23be93607038f7502330f8712a1df005348f"
+      },
+      {
+        "case": "GEN_SONG_SERIF_LONG",
+        "t10_pdf_sha256": "fb4265e1ed6b39de4914ec41d1be15ef2289f40b50dc617d7d2bcc2f74f1e96b",
+        "intervals_pdf_sha256": "1b026ce0bae9db9eebfa08425a3b917bf532c7f702798b3255a2c6cf4a423bd1",
+        "micro_pdf_sha256": "5914607eed9e110ab6a00e1564fb1ceed61180c354b37c4e2c087091f3497e87"
+      },
+      {
+        "case": "GEN_HEITI_SANS_LONG",
+        "t10_pdf_sha256": "41608c89dbb146c57a40e4e547429ffe9b5e7425e9d89972447b413f5b97cf9e",
+        "intervals_pdf_sha256": "b807846a0a22abcfb6547c511d8bf4dc51eacc2de19b3af42a3aeb15911d99b3",
+        "micro_pdf_sha256": "bc713993ab4881a37f067f5637bac63bbf1c5e111d9aa1af23887f5de0a76188"
+      },
+      {
+        "case": "GEN_SONG_MONO_LONG",
+        "t10_pdf_sha256": "5adc90fcf4167132e7a9942b24d1a815fd1e11fe5322cd7f3e41f2e2944edd10",
+        "intervals_pdf_sha256": "d3e057e4bf31a22e82dfa82320e46e3351fa17696b37184b9423491674d15e0c",
+        "micro_pdf_sha256": "1a0c5ae0f0510a5c99681bfbdc912ee3b046e08775170c99fb7b96f1c6c5a1e9"
+      }
+    ],
+    "reviewed_real_ink_truth": {
+      "path": "fixtures/mixed-spacing/zh_p10_inktruth.json",
+      "sha256": "f00778f86abf491e21616cdb73c62899ece5820164d91edbfd0076893e4efe10"
+    }
+  },
+  "t10_to_final": {
+    "baseline": ".tmp/t11-base-replay",
+    "cases": [
+      {
+        "case": "ZH_P10",
+        "characters": 2266,
+        "objects": 46,
+        "lines_spans": [
+          46,
+          46
+        ],
+        "literal_text_equal": true,
+        "pixels_equal_at_200dpi": true,
+        "fonts": [
+          {
+            "glyphs": 94,
+            "bytes": 4280
+          },
+          {
+            "glyphs": 93,
+            "bytes": 4240
+          },
+          {
+            "glyphs": 99,
+            "bytes": 4480
+          },
+          {
+            "glyphs": 93,
+            "bytes": 4240
+          },
+          {
+            "glyphs": 81,
+            "bytes": 3760
+          },
+          {
+            "glyphs": 34,
+            "bytes": 1880
+          }
+        ],
+        "max_origin_shift_pt": 1.0630645751953125,
+        "shift_limit_units": 95,
+        "changed_rows": [
+          {
+            "text": "(RDS，radioresistant DNA synthesis)。同时这也是细胞在 ATM- Chk2 - Cdc25A 的轴线中存在缺陷的标志。DNA 修",
+            "offsets1000": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              -95,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              -82,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "tj_equivalent1000": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              95,
+              -95,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              82,
+              -82,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "text": "导的位点（IRIF，ionizing radiation inducible foci)。多种 ATM 和 ATR 的磷酸化底物，如 Chk1、BRCA1、BARD1 在",
+            "offsets1000": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              -95,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "tj_equivalent1000": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              95,
+              -95,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "text": "研究者建立信号通路。例如，p-ATM、p-BRCA1和p-FANCD2共定位在IRIF。如果由于胚性细胞突变或者获得性",
+            "offsets1000": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              95,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "tj_equivalent1000": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              -95,
+              95,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "text": "一些DNA损伤应答蛋白在这里值得特别注意一下。Bonner及同事已经鉴定出了一中组蛋白变体，组蛋白H2AX",
+            "offsets1000": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              -95,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "tj_equivalent1000": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              95,
+              -95,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        ]
+      },
+      {
+        "case": "CJK",
+        "characters": 149,
+        "objects": 7,
+        "lines_spans": [
+          7,
+          7
+        ],
+        "literal_text_equal": true,
+        "pixels_equal_at_200dpi": true,
+        "fonts": [
+          {
+            "glyphs": 92,
+            "bytes": 4200
+          },
+          {
+            "glyphs": 22,
+            "bytes": 1400
+          }
+        ],
+        "max_origin_shift_pt": 0,
+        "shift_limit_units": 95,
+        "changed_rows": [],
+        "ink_boundaries": {
+          "boundary_samples": 298,
+          "before_median_pt": 0.014822387695303973,
+          "after_median_pt": 0.014211730957029545,
+          "before_mean_pt": 0.15111944416225334,
+          "after_mean_pt": 0.014613475415530416,
+          "normalized_fullwidth_origin_samples": 9,
+          "normalized_fullwidth_origin_median_pt": 0.0310211181640625,
+          "normalized_fullwidth_origin_max_pt": 0.480865478515625
+        }
+      },
+      {
+        "case": "MIX_MONO",
+        "characters": 192,
+        "objects": 7,
+        "lines_spans": [
+          7,
+          7
+        ],
+        "literal_text_equal": true,
+        "pixels_equal_at_200dpi": true,
+        "fonts": [
+          {
+            "glyphs": 100,
+            "bytes": 4520
+          },
+          {
+            "glyphs": 78,
+            "bytes": 3640
+          }
+        ],
+        "max_origin_shift_pt": 0,
+        "shift_limit_units": 95,
+        "changed_rows": [],
+        "ink_boundaries": {
+          "boundary_samples": 376,
+          "before_median_pt": 0.015929412841799717,
+          "after_median_pt": 0.014283905029309096,
+          "before_mean_pt": 0.3302007411388637,
+          "after_mean_pt": 0.020373498632552126,
+          "normalized_fullwidth_origin_samples": 6,
+          "normalized_fullwidth_origin_median_pt": 0.022686004638671875,
+          "normalized_fullwidth_origin_max_pt": 0.035186767578125
+        }
+      },
+      {
+        "case": "MIX_PROP",
+        "characters": 191,
+        "objects": 7,
+        "lines_spans": [
+          7,
+          7
+        ],
+        "literal_text_equal": true,
+        "pixels_equal_at_200dpi": true,
+        "fonts": [
+          {
+            "glyphs": 98,
+            "bytes": 4440
+          },
+          {
+            "glyphs": 79,
+            "bytes": 3680
+          }
+        ],
+        "max_origin_shift_pt": 0,
+        "shift_limit_units": 95,
+        "changed_rows": [],
+        "ink_boundaries": {
+          "boundary_samples": 382,
+          "before_median_pt": 0.01649841308594091,
+          "after_median_pt": 0.014620056152352845,
+          "before_mean_pt": 0.43811179355801166,
+          "after_mean_pt": 0.12155713865270253,
+          "normalized_fullwidth_origin_samples": 6,
+          "normalized_fullwidth_origin_median_pt": 0.022686004638671875,
+          "normalized_fullwidth_origin_max_pt": 0.035186767578125
+        }
+      },
+      {
+        "case": "MIX_SMALL",
+        "characters": 191,
+        "objects": 7,
+        "lines_spans": [
+          7,
+          7
+        ],
+        "literal_text_equal": true,
+        "pixels_equal_at_200dpi": true,
+        "fonts": [
+          {
+            "glyphs": 98,
+            "bytes": 4440
+          },
+          {
+            "glyphs": 74,
+            "bytes": 3480
+          }
+        ],
+        "max_origin_shift_pt": 1.331634521484375,
+        "shift_limit_units": 95,
+        "changed_rows": [
+          {
+            "text": "短标签A与B，中英文混排的标点：括号（DNA）及百分比50%。",
+            "offsets1000": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              95,
+              0
+            ],
+            "tj_equivalent1000": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              -95,
+              95
+            ]
+          }
+        ],
+        "ink_boundaries": {
+          "boundary_samples": 382,
+          "before_median_pt": 0.016007385253914208,
+          "after_median_pt": 0.0138970947265733,
+          "before_mean_pt": 0.4239856152759164,
+          "after_mean_pt": 0.07657907416059037,
+          "normalized_fullwidth_origin_samples": 6,
+          "normalized_fullwidth_origin_median_pt": 0.022686004638671875,
+          "normalized_fullwidth_origin_max_pt": 0.035186767578125
+        }
+      },
+      {
+        "case": "OCCURRENCES",
+        "characters": 121,
+        "objects": 4,
+        "lines_spans": [
+          4,
+          4
+        ],
+        "literal_text_equal": true,
+        "pixels_equal_at_200dpi": true,
+        "fonts": [
+          {
+            "glyphs": 82,
+            "bytes": 3800
+          }
+        ],
+        "max_origin_shift_pt": 0,
+        "shift_limit_units": 95,
+        "changed_rows": [],
+        "ink_boundaries": {
+          "boundary_samples": 234,
+          "before_median_pt": 0.019322814941418187,
+          "after_median_pt": 0.019322814941418187,
+          "before_mean_pt": 1.6659924655490446,
+          "after_mean_pt": 1.6659924655490446,
+          "normalized_fullwidth_origin_samples": 10,
+          "normalized_fullwidth_origin_median_pt": 0.37718284130096436,
+          "normalized_fullwidth_origin_max_pt": 0.716607928276062
+        }
+      },
+      {
+        "case": "GEN_SONG_SERIF",
+        "characters": 121,
+        "objects": 4,
+        "lines_spans": [
+          4,
+          4
+        ],
+        "literal_text_equal": true,
+        "pixels_equal_at_200dpi": true,
+        "fonts": [
+          {
+            "glyphs": 95,
+            "bytes": 4320
+          }
+        ],
+        "max_origin_shift_pt": 1.328948974609375,
+        "shift_limit_units": 95,
+        "changed_rows": [
+          {
+            "text": "可靠的文字对齐需要中文和English words共同验证，不能为一本书调参。",
+            "offsets1000": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              -95,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "tj_equivalent1000": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              95,
+              -95,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        ]
+      },
+      {
+        "case": "GEN_HEITI_SANS",
+        "characters": 119,
+        "objects": 4,
+        "lines_spans": [
+          4,
+          4
+        ],
+        "literal_text_equal": true,
+        "pixels_equal_at_200dpi": true,
+        "fonts": [
+          {
+            "glyphs": 73,
+            "bytes": 3440
+          }
+        ],
+        "max_origin_shift_pt": 1.329864501953125,
+        "shift_limit_units": 95,
+        "changed_rows": [
+          {
+            "text": "可靠的文字对齐需要中文和English words共同验证，不能为一本书调参。",
+            "offsets1000": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              -95,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "tj_equivalent1000": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              95,
+              -95,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        ]
+      },
+      {
+        "case": "GEN_SONG_MONO",
+        "characters": 121,
+        "objects": 4,
+        "lines_spans": [
+          4,
+          4
+        ],
+        "literal_text_equal": true,
+        "pixels_equal_at_200dpi": true,
+        "fonts": [
+          {
+            "glyphs": 76,
+            "bytes": 3560
+          }
+        ],
+        "max_origin_shift_pt": 0,
+        "shift_limit_units": 95,
+        "changed_rows": []
+      },
+      {
+        "case": "GEN_SONG_SERIF_LONG",
+        "characters": 137,
+        "objects": 3,
+        "lines_spans": [
+          3,
+          3
+        ],
+        "literal_text_equal": true,
+        "pixels_equal_at_200dpi": true,
+        "fonts": [
+          {
+            "glyphs": 62,
+            "bytes": 3000
+          }
+        ],
+        "max_origin_shift_pt": 1.14013671875,
+        "shift_limit_units": 95,
+        "changed_rows": [
+          {
+            "text": "正常排版的中文正文提供多个连续字距锚点，Englishwords的字体大小和字符宽度允许发生变化。",
+            "offsets1000": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              -95,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              95,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "tj_equivalent1000": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              95,
+              -95,
+              0,
+              0,
+              0,
+              0,
+              0,
+              -95,
+              95,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        ]
+      },
+      {
+        "case": "GEN_HEITI_SANS_LONG",
+        "characters": 138,
+        "objects": 3,
+        "lines_spans": [
+          3,
+          3
+        ],
+        "literal_text_equal": true,
+        "pixels_equal_at_200dpi": true,
+        "fonts": [
+          {
+            "glyphs": 60,
+            "bytes": 2920
+          }
+        ],
+        "max_origin_shift_pt": 0,
+        "shift_limit_units": 95,
+        "changed_rows": []
+      },
+      {
+        "case": "GEN_SONG_MONO_LONG",
+        "characters": 138,
+        "objects": 3,
+        "lines_spans": [
+          3,
+          3
+        ],
+        "literal_text_equal": true,
+        "pixels_equal_at_200dpi": true,
+        "fonts": [
+          {
+            "glyphs": 75,
+            "bytes": 3520
+          }
+        ],
+        "max_origin_shift_pt": 0,
+        "shift_limit_units": 95,
+        "changed_rows": []
+      }
+    ],
+    "real_page_reviewed_characters": {
+      "truth_kind": "visually reviewed ink components; not PDF text boxes or character origins",
+      "manual_desktop_verified": false,
+      "pixels_equal_at_200dpi": true,
+      "before": {
+        "sha256": "c4766d17bd5422ba4b4ee0eaf3fada403267f5cf8404b3c96251c9899704a884",
+        "objects": 46,
+        "pdfium_tight": {
+          "ascii": {
+            "count": 26,
+            "median_pt": 0.018382568359385232,
+            "mean_pt": 0.4494930208646322,
+            "max_pt": 2.7165820312500273
+          },
+          "cjk": {
+            "count": 148,
+            "median_pt": 0.01136352539060681,
+            "mean_pt": 0.08512808310019043,
+            "max_pt": 1.7906555175781023
+          },
+          "fullwidth_punctuation": {
+            "count": 8,
+            "median_pt": 0.013411254882811363,
+            "mean_pt": 0.17949783325195057,
+            "max_pt": 1.3611328124999886
+          }
+        },
+        "mupdf_advance_boxes": {
+          "ascii": {
+            "count": 26,
+            "median_pt": 0.6787564086914131,
+            "mean_pt": 0.9108238220214866,
+            "max_pt": 2.7164599609375273
+          },
+          "cjk": {
+            "count": 148,
+            "median_pt": 0.7139208984374932,
+            "mean_pt": 0.8153218439463016,
+            "max_pt": 3.6007147216796795
+          },
+          "fullwidth_punctuation": {
+            "count": 8,
+            "median_pt": 1.0921472167968886,
+            "mean_pt": 1.071129837036132,
+            "max_pt": 1.3609497070312386
+          }
+        },
+        "lines": [
+          {
+            "span_index": 20,
+            "text": "DNA损伤应答的一个重要下游事件就是蛋白质在亚核的损伤位点处的组装。这些位点经常被归类成离子射线诱",
+            "pdfium_tight": {
+              "ascii": {
+                "count": 3,
+                "median_pt": 0.3846459960937523,
+                "mean_pt": 0.35605051676432237,
+                "max_pt": 0.671732788085933
+              },
+              "cjk": {
+                "count": 45,
+                "median_pt": 0.009729003906272737,
+                "mean_pt": 0.06340316433376832,
+                "max_pt": 0.7031665039062318
+              },
+              "fullwidth_punctuation": {
+                "count": 1,
+                "median_pt": 1.3611328124999886,
+                "mean_pt": 1.3611328124999886,
+                "max_pt": 1.3611328124999886
+              }
+            },
+            "mupdf_advance_boxes": {
+              "ascii": {
+                "count": 3,
+                "median_pt": 0.671732788085933,
+                "mean_pt": 0.712475484212239,
+                "max_pt": 1.0810400390625006
+              },
+              "cjk": {
+                "count": 45,
+                "median_pt": 0.6481201171874886,
+                "mean_pt": 0.6860776502821194,
+                "max_pt": 1.6176806640625045
+              },
+              "fullwidth_punctuation": {
+                "count": 1,
+                "median_pt": 1.3609497070312386,
+                "mean_pt": 1.3609497070312386,
+                "max_pt": 1.3609497070312386
+              }
+            },
+            "unreviewed_indices": []
+          },
+          {
+            "span_index": 24,
+            "text": "BACH1能够直接与BRCA1的BRCT结构域结合，BRCT这个结构域就是磷酸化丝氨酸受体。在真核生物的细胞核",
+            "pdfium_tight": {
+              "ascii": {
+                "count": 10,
+                "median_pt": 0.011699218749996021,
+                "mean_pt": 0.08182812499999984,
+                "max_pt": 0.37692474365233863
+              },
+              "cjk": {
+                "count": 35,
+                "median_pt": 0.014220275878912503,
+                "mean_pt": 0.09128370884486482,
+                "max_pt": 0.37816284179686477
+              },
+              "fullwidth_punctuation": {
+                "count": 2,
+                "median_pt": 0.015307006835939774,
+                "mean_pt": 0.015307006835939774,
+                "max_pt": 0.02032104492190001
+              }
+            },
+            "mupdf_advance_boxes": {
+              "ascii": {
+                "count": 10,
+                "median_pt": 0.5507997894287122,
+                "mean_pt": 0.6932672729492182,
+                "max_pt": 1.9774755859374977
+              },
+              "cjk": {
+                "count": 35,
+                "median_pt": 0.7139257812499977,
+                "mean_pt": 0.8890150669642833,
+                "max_pt": 3.593010253906243
+              },
+              "fullwidth_punctuation": {
+                "count": 2,
+                "median_pt": 1.1631683349609148,
+                "mean_pt": 1.1631683349609148,
+                "max_pt": 1.25403198242185
+              }
+            },
+            "unreviewed_indices": []
+          },
+          {
+            "span_index": 28,
+            "text": "研究者建立信号通路。例如，p-ATM、p-BRCA1和p-FANCD2共定位在IRIF。如果由于胚性细胞突变或者获得性",
+            "pdfium_tight": {
+              "ascii": {
+                "count": 4,
+                "median_pt": 0.8730499267578296,
+                "mean_pt": 0.8885076904296909,
+                "max_pt": 1.7978894042968818
+              },
+              "cjk": {
+                "count": 30,
+                "median_pt": 0.009186401367180963,
+                "mean_pt": 0.11227191162109827,
+                "max_pt": 1.4263070678710932
+              },
+              "fullwidth_punctuation": {
+                "count": 3,
+                "median_pt": 0.00360107421875,
+                "mean_pt": 0.008017985026034088,
+                "max_pt": 0.01726562499999318
+              }
+            },
+            "mupdf_advance_boxes": {
+              "ascii": {
+                "count": 4,
+                "median_pt": 1.2070648193359546,
+                "mean_pt": 1.2070648193359546,
+                "max_pt": 1.7978283691406318
+              },
+              "cjk": {
+                "count": 30,
+                "median_pt": 0.5457641601562386,
+                "mean_pt": 0.8337086842854788,
+                "max_pt": 3.6007147216796795
+              },
+              "fullwidth_punctuation": {
+                "count": 3,
+                "median_pt": 0.9014355468750068,
+                "mean_pt": 0.8991526285807367,
+                "max_pt": 1.2563934326171875
+              }
+            },
+            "unreviewed_indices": [
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23,
+              24,
+              25,
+              26,
+              27,
+              28,
+              29,
+              30,
+              31,
+              32,
+              33,
+              34
+            ]
+          },
+          {
+            "span_index": 31,
+            "text": "一些DNA损伤应答蛋白在这里值得特别注意一下。Bonner及同事已经鉴定出了一中组蛋白变体，组蛋白H2AX",
+            "pdfium_tight": {
+              "ascii": {
+                "count": 9,
+                "median_pt": 0.02986938476561818,
+                "mean_pt": 0.694039442274301,
+                "max_pt": 2.7165820312500273
+              },
+              "cjk": {
+                "count": 38,
+                "median_pt": 0.011864013671868179,
+                "mean_pt": 0.08375596698961561,
+                "max_pt": 1.7906555175781023
+              },
+              "fullwidth_punctuation": {
+                "count": 2,
+                "median_pt": 0.010090942382817047,
+                "mean_pt": 0.010090942382817047,
+                "max_pt": 0.01652954101564319
+              }
+            },
+            "mupdf_advance_boxes": {
+              "ascii": {
+                "count": 9,
+                "median_pt": 0.9150439453125045,
+                "mean_pt": 1.0870067681206592,
+                "max_pt": 2.7164599609375273
+              },
+              "cjk": {
+                "count": 38,
+                "median_pt": 0.7546824645995969,
+                "mean_pt": 0.8859829149748153,
+                "max_pt": 3.2521118164062273
+              },
+              "fullwidth_punctuation": {
+                "count": 2,
+                "median_pt": 1.0921472167968886,
+                "mean_pt": 1.0921472167968886,
+                "max_pt": 1.1021923828125182
+              }
+            },
+            "unreviewed_indices": []
+          }
+        ],
+        "fonts": [
+          {
+            "glyphs": 95,
+            "bytes": 4320
+          },
+          {
+            "glyphs": 98,
+            "bytes": 4440
+          },
+          {
+            "glyphs": 96,
+            "bytes": 4360
+          },
+          {
+            "glyphs": 92,
+            "bytes": 4200
+          },
+          {
+            "glyphs": 56,
+            "bytes": 2760
+          }
+        ],
+        "literal_text_equal": true
+      },
+      "after": {
+        "sha256": "0729252385b6ba17a43e16171186e6104274f6d102540b0da864b50025df5ecf",
+        "objects": 46,
+        "pdfium_tight": {
+          "ascii": {
+            "count": 26,
+            "median_pt": 0.01483154296873579,
+            "mean_pt": 0.07937804002028005,
+            "max_pt": 0.671732788085933
+          },
+          "cjk": {
+            "count": 148,
+            "median_pt": 0.01136352539060681,
+            "mean_pt": 0.08288215431007219,
+            "max_pt": 1.7906555175781023
+          },
+          "fullwidth_punctuation": {
+            "count": 8,
+            "median_pt": 0.013411254882811363,
+            "mean_pt": 0.052032775878906534,
+            "max_pt": 0.34138183593751137
+          }
+        },
+        "mupdf_advance_boxes": {
+          "ascii": {
+            "count": 26,
+            "median_pt": 0.6440322875976676,
+            "mean_pt": 0.8345345717210058,
+            "max_pt": 2.7164599609375273
+          },
+          "cjk": {
+            "count": 148,
+            "median_pt": 0.7139208984374932,
+            "mean_pt": 0.8153220501461538,
+            "max_pt": 3.6007147216796795
+          },
+          "fullwidth_punctuation": {
+            "count": 8,
+            "median_pt": 1.0921472167968886,
+            "mean_pt": 1.0711336517333976,
+            "max_pt": 1.3609497070312386
+          }
+        },
+        "lines": [
+          {
+            "span_index": 20,
+            "text": "DNA损伤应答的一个重要下游事件就是蛋白质在亚核的损伤位点处的组装。这些位点经常被归类成离子射线诱",
+            "pdfium_tight": {
+              "ascii": {
+                "count": 3,
+                "median_pt": 0.3846459960937523,
+                "mean_pt": 0.35605051676432237,
+                "max_pt": 0.671732788085933
+              },
+              "cjk": {
+                "count": 45,
+                "median_pt": 0.009729003906272737,
+                "mean_pt": 0.05602062310112943,
+                "max_pt": 0.7031665039062318
+              },
+              "fullwidth_punctuation": {
+                "count": 1,
+                "median_pt": 0.34138183593751137,
+                "mean_pt": 0.34138183593751137,
+                "max_pt": 0.34138183593751137
+              }
+            },
+            "mupdf_advance_boxes": {
+              "ascii": {
+                "count": 3,
+                "median_pt": 0.671732788085933,
+                "mean_pt": 0.712475484212239,
+                "max_pt": 1.0810400390625006
+              },
+              "cjk": {
+                "count": 45,
+                "median_pt": 0.6481201171874886,
+                "mean_pt": 0.6860776502821194,
+                "max_pt": 1.6176806640625045
+              },
+              "fullwidth_punctuation": {
+                "count": 1,
+                "median_pt": 1.3609497070312386,
+                "mean_pt": 1.3609497070312386,
+                "max_pt": 1.3609497070312386
+              }
+            },
+            "unreviewed_indices": []
+          },
+          {
+            "span_index": 24,
+            "text": "BACH1能够直接与BRCA1的BRCT结构域结合，BRCT这个结构域就是磷酸化丝氨酸受体。在真核生物的细胞核",
+            "pdfium_tight": {
+              "ascii": {
+                "count": 10,
+                "median_pt": 0.011699218749996021,
+                "mean_pt": 0.08182812499999984,
+                "max_pt": 0.37692474365233863
+              },
+              "cjk": {
+                "count": 35,
+                "median_pt": 0.014220275878912503,
+                "mean_pt": 0.09128370884486482,
+                "max_pt": 0.37816284179686477
+              },
+              "fullwidth_punctuation": {
+                "count": 2,
+                "median_pt": 0.015307006835939774,
+                "mean_pt": 0.015307006835939774,
+                "max_pt": 0.02032104492190001
+              }
+            },
+            "mupdf_advance_boxes": {
+              "ascii": {
+                "count": 10,
+                "median_pt": 0.5507997894287122,
+                "mean_pt": 0.6932672729492182,
+                "max_pt": 1.9774755859374977
+              },
+              "cjk": {
+                "count": 35,
+                "median_pt": 0.7139257812499977,
+                "mean_pt": 0.8890150669642833,
+                "max_pt": 3.593010253906243
+              },
+              "fullwidth_punctuation": {
+                "count": 2,
+                "median_pt": 1.1631683349609148,
+                "mean_pt": 1.1631683349609148,
+                "max_pt": 1.25403198242185
+              }
+            },
+            "unreviewed_indices": []
+          },
+          {
+            "span_index": 28,
+            "text": "研究者建立信号通路。例如，p-ATM、p-BRCA1和p-FANCD2共定位在IRIF。如果由于胚性细胞突变或者获得性",
+            "pdfium_tight": {
+              "ascii": {
+                "count": 4,
+                "median_pt": 0.0125805664062284,
+                "mean_pt": 0.011256103515620453,
+                "max_pt": 0.01765869140626819
+              },
+              "cjk": {
+                "count": 30,
+                "median_pt": 0.009186401367180963,
+                "mean_pt": 0.11226580810547328,
+                "max_pt": 1.4263070678710932
+              },
+              "fullwidth_punctuation": {
+                "count": 3,
+                "median_pt": 0.00360107421875,
+                "mean_pt": 0.008028157552075754,
+                "max_pt": 0.01726562499999318
+              }
+            },
+            "mupdf_advance_boxes": {
+              "ascii": {
+                "count": 4,
+                "median_pt": 0.7111846923828296,
+                "mean_pt": 0.9591323852539233,
+                "max_pt": 1.7978283691406318
+              },
+              "cjk": {
+                "count": 30,
+                "median_pt": 0.5457641601562386,
+                "mean_pt": 0.833709701538083,
+                "max_pt": 3.6007147216796795
+              },
+              "fullwidth_punctuation": {
+                "count": 3,
+                "median_pt": 0.9014355468750068,
+                "mean_pt": 0.8991628011067784,
+                "max_pt": 1.2563934326171875
+              }
+            },
+            "unreviewed_indices": [
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23,
+              24,
+              25,
+              26,
+              27,
+              28,
+              29,
+              30,
+              31,
+              32,
+              33,
+              34
+            ]
+          },
+          {
+            "span_index": 31,
+            "text": "一些DNA损伤应答蛋白在这里值得特别注意一下。Bonner及同事已经鉴定出了一中组蛋白变体，组蛋白H2AX",
+            "pdfium_tight": {
+              "ascii": {
+                "count": 9,
+                "median_pt": 0.015100097656272737,
+                "mean_pt": 0.01470798068575934,
+                "max_pt": 0.029890136718734084
+              },
+              "cjk": {
+                "count": 38,
+                "median_pt": 0.011864013671868179,
+                "mean_pt": 0.08375596698961561,
+                "max_pt": 1.7906555175781023
+              },
+              "fullwidth_punctuation": {
+                "count": 2,
+                "median_pt": 0.010090942382817047,
+                "mean_pt": 0.010090942382817047,
+                "max_pt": 0.01652954101564319
+              }
+            },
+            "mupdf_advance_boxes": {
+              "ascii": {
+                "count": 9,
+                "median_pt": 0.3851123046874818,
+                "mean_pt": 0.9768077935112842,
+                "max_pt": 2.7164599609375273
+              },
+              "cjk": {
+                "count": 38,
+                "median_pt": 0.7546824645995969,
+                "mean_pt": 0.8859829149748153,
+                "max_pt": 3.2521118164062273
+              },
+              "fullwidth_punctuation": {
+                "count": 2,
+                "median_pt": 1.0921472167968886,
+                "mean_pt": 1.0921472167968886,
+                "max_pt": 1.1021923828125182
+              }
+            },
+            "unreviewed_indices": []
+          }
+        ],
+        "fonts": [
+          {
+            "glyphs": 94,
+            "bytes": 4280
+          },
+          {
+            "glyphs": 93,
+            "bytes": 4240
+          },
+          {
+            "glyphs": 99,
+            "bytes": 4480
+          },
+          {
+            "glyphs": 93,
+            "bytes": 4240
+          },
+          {
+            "glyphs": 81,
+            "bytes": 3760
+          },
+          {
+            "glyphs": 34,
+            "bytes": 1880
+          }
+        ],
+        "literal_text_equal": true
+      }
+    },
+    "independent_layouts": {
+      "manual_desktop_verified": false,
+      "cases": [
+        {
+          "case": "GEN_SONG_SERIF",
+          "pixels_equal_at_200dpi": true,
+          "results": [
+            {
+              "mode": "before",
+              "literal_equal": true,
+              "objects": 4,
+              "fonts": [
+                {
+                  "glyphs": 87,
+                  "bytes": 4000
+                }
+              ],
+              "ink_left": {
+                "cjk": {
+                  "count": 82,
+                  "median_pt": 0.018781127929685226,
+                  "mean_pt": 0.8975442970089785,
+                  "max_pt": 14.78385498046876
+                },
+                "latin": {
+                  "count": 29,
+                  "median_pt": 0.037305297851560226,
+                  "mean_pt": 2.4905520103717658,
+                  "max_pt": 11.726919555664068
+                },
+                "punctuation": {
+                  "count": 9,
+                  "median_pt": 1.056959228515609,
+                  "mean_pt": 2.283999701605909,
+                  "max_pt": 14.744057617187508
+                }
+              },
+              "printed_origins": {
+                "count": 120,
+                "median_pt": 0.25895553827285767,
+                "mean_pt": 1.5657050115366777,
+                "max_pt": 14.894492149353027
+              },
+              "rows": [
+                {
+                  "text": "中文DNA混排需要可靠字距，标点和字母之间有不同留白。",
+                  "normalized_text_match": true,
+                  "substitutions": [],
+                  "ink_left": {
+                    "cjk": {
+                      "count": 22,
+                      "median_pt": 0.013966674804692047,
+                      "mean_pt": 0.03348625876686675,
+                      "max_pt": 0.43142272949219773
+                    },
+                    "latin": {
+                      "count": 3,
+                      "median_pt": 0.025391540527337497,
+                      "mean_pt": 0.02691833496093447,
+                      "max_pt": 0.037305297851560226
+                    },
+                    "punctuation": {
+                      "count": 2,
+                      "median_pt": 0.7422952270507892,
+                      "mean_pt": 0.7422952270507892,
+                      "max_pt": 1.4788385009765648
+                    }
+                  }
+                },
+                {
+                  "text": "中文DNA与DNA混排，保留同一字母的不同宽度。",
+                  "normalized_text_match": true,
+                  "substitutions": [],
+                  "ink_left": {
+                    "cjk": {
+                      "count": 16,
+                      "median_pt": 0.013776855468734084,
+                      "mean_pt": 0.03191408157348663,
+                      "max_pt": 0.2907537841796852
+                    },
+                    "latin": {
+                      "count": 6,
+                      "median_pt": 0.0050691223144525566,
+                      "mean_pt": 0.008958740234374337,
+                      "max_pt": 0.024885864257811363
+                    },
+                    "punctuation": {
+                      "count": 2,
+                      "median_pt": 0.6590795898437563,
+                      "mean_pt": 0.6590795898437563,
+                      "max_pt": 1.3148693847656148
+                    }
+                  }
+                },
+                {
+                  "text": "中文与标点,BRCT结构域结合,BRCT需要分段证据才能校准。",
+                  "normalized_text_match": true,
+                  "substitutions": [],
+                  "ink_left": {
+                    "cjk": {
+                      "count": 20,
+                      "median_pt": 0.024811401367173858,
+                      "mean_pt": 3.5773136749267556,
+                      "max_pt": 14.78385498046876
+                    },
+                    "latin": {
+                      "count": 8,
+                      "median_pt": 6.952721252441407,
+                      "mean_pt": 6.6138794708251964,
+                      "max_pt": 11.726919555664068
+                    },
+                    "punctuation": {
+                      "count": 3,
+                      "median_pt": 1.9046807861328148,
+                      "mean_pt": 5.558699747721363,
+                      "max_pt": 14.744057617187508
+                    }
+                  }
+                },
+                {
+                  "text": "可靠的文字对齐需要中文和English words共同验证，不能为一本书调参。",
+                  "normalized_text_match": true,
+                  "substitutions": [],
+                  "ink_left": {
+                    "cjk": {
+                      "count": 24,
+                      "median_pt": 0.020357666015627274,
+                      "mean_pt": 0.03354316075642819,
+                      "max_pt": 0.38782348632810226
+                    },
+                    "latin": {
+                      "count": 12,
+                      "median_pt": 0.3298968505859392,
+                      "mean_pt": 1.5983720906575485,
+                      "max_pt": 5.05299804687499
+                    },
+                    "punctuation": {
+                      "count": 2,
+                      "median_pt": 0.53857421875,
+                      "mean_pt": 0.53857421875,
+                      "max_pt": 1.056959228515609
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "mode": "after",
+              "literal_equal": true,
+              "objects": 4,
+              "fonts": [
+                {
+                  "glyphs": 95,
+                  "bytes": 4320
+                }
+              ],
+              "ink_left": {
+                "cjk": {
+                  "count": 82,
+                  "median_pt": 0.01759941101074247,
+                  "mean_pt": 0.8734656785174106,
+                  "max_pt": 14.78385498046876
+                },
+                "latin": {
+                  "count": 29,
+                  "median_pt": 0.024885864257811363,
+                  "mean_pt": 2.4073437079067874,
+                  "max_pt": 11.726919555664068
+                },
+                "punctuation": {
+                  "count": 9,
+                  "median_pt": 0.022066650390627274,
+                  "mean_pt": 1.862356431749144,
+                  "max_pt": 14.744057617187508
+                }
+              },
+              "printed_origins": {
+                "count": 120,
+                "median_pt": 0.25895553827285767,
+                "mean_pt": 1.5546304367482662,
+                "max_pt": 14.894492149353027
+              },
+              "rows": [
+                {
+                  "text": "中文DNA混排需要可靠字距，标点和字母之间有不同留白。",
+                  "normalized_text_match": true,
+                  "substitutions": [],
+                  "ink_left": {
+                    "cjk": {
+                      "count": 22,
+                      "median_pt": 0.013966674804692047,
+                      "mean_pt": 0.014640655517576045,
+                      "max_pt": 0.027174072265609084
+                    },
+                    "latin": {
+                      "count": 3,
+                      "median_pt": 0.025391540527337497,
+                      "mean_pt": 0.02691833496093447,
+                      "max_pt": 0.037305297851560226
+                    },
+                    "punctuation": {
+                      "count": 2,
+                      "median_pt": 0.013909301757820458,
+                      "mean_pt": 0.013909301757820458,
+                      "max_pt": 0.022066650390627274
+                    }
+                  }
+                },
+                {
+                  "text": "中文DNA与DNA混排，保留同一字母的不同宽度。",
+                  "normalized_text_match": true,
+                  "substitutions": [],
+                  "ink_left": {
+                    "cjk": {
+                      "count": 16,
+                      "median_pt": 0.013618164062506821,
+                      "mean_pt": 0.014434185028076474,
+                      "max_pt": 0.027746582031255684
+                    },
+                    "latin": {
+                      "count": 6,
+                      "median_pt": 0.0050691223144525566,
+                      "mean_pt": 0.008958740234374337,
+                      "max_pt": 0.024885864257811363
+                    },
+                    "punctuation": {
+                      "count": 2,
+                      "median_pt": 0.015444335937516485,
+                      "mean_pt": 0.015444335937516485,
+                      "max_pt": 0.027598876953135232
+                    }
+                  }
+                },
+                {
+                  "text": "中文与标点,BRCT结构域结合,BRCT需要分段证据才能校准。",
+                  "normalized_text_match": true,
+                  "substitutions": [],
+                  "ink_left": {
+                    "cjk": {
+                      "count": 20,
+                      "median_pt": 0.022304077148426416,
+                      "mean_pt": 3.5325031127929667,
+                      "max_pt": 14.78385498046876
+                    },
+                    "latin": {
+                      "count": 8,
+                      "median_pt": 6.952721252441407,
+                      "mean_pt": 6.6138794708251964,
+                      "max_pt": 11.726919555664068
+                    },
+                    "punctuation": {
+                      "count": 3,
+                      "median_pt": 1.9046807861328148,
+                      "mean_pt": 5.558699747721363,
+                      "max_pt": 14.744057617187508
+                    }
+                  }
+                },
+                {
+                  "text": "可靠的文字对齐需要中文和English words共同验证，不能为一本书调参。",
+                  "normalized_text_match": true,
+                  "substitutions": [],
+                  "ink_left": {
+                    "cjk": {
+                      "count": 24,
+                      "median_pt": 0.019285278320325006,
+                      "mean_pt": 0.017545083363851965,
+                      "max_pt": 0.031973876953145464
+                    },
+                    "latin": {
+                      "count": 12,
+                      "median_pt": 0.022966918945300563,
+                      "mean_pt": 1.3972853597005184,
+                      "max_pt": 5.05299804687499
+                    },
+                    "punctuation": {
+                      "count": 2,
+                      "median_pt": 0.013200683593765916,
+                      "mean_pt": 0.013200683593765916,
+                      "max_pt": 0.020189208984390916
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "case": "GEN_HEITI_SANS",
+          "pixels_equal_at_200dpi": true,
+          "results": [
+            {
+              "mode": "before",
+              "literal_equal": true,
+              "objects": 4,
+              "fonts": [
+                {
+                  "glyphs": 70,
+                  "bytes": 3320
+                }
+              ],
+              "ink_left": {
+                "cjk": {
+                  "count": 82,
+                  "median_pt": 0.017847290039071595,
+                  "mean_pt": 2.0745880108344865,
+                  "max_pt": 21.65762878417968
+                },
+                "latin": {
+                  "count": 29,
+                  "median_pt": 1.4267163085937398,
+                  "mean_pt": 3.0028869734139305,
+                  "max_pt": 17.97841857910157
+                },
+                "punctuation": {
+                  "count": 7,
+                  "median_pt": 0.01317993164062159,
+                  "mean_pt": 1.3241671316964292,
+                  "max_pt": 9.20175659179688
+                }
+              },
+              "printed_origins": {
+                "count": 118,
+                "median_pt": 0.1808062493801117,
+                "mean_pt": 2.1679044691687923,
+                "max_pt": 20.64062887430191
+              },
+              "rows": [
+                {
+                  "text": "中文DNA混排需要可靠字距，标点和字母之间有不同留白。",
+                  "normalized_text_match": true,
+                  "substitutions": [],
+                  "ink_left": {
+                    "cjk": {
+                      "count": 22,
+                      "median_pt": 0.013845672607423865,
+                      "mean_pt": 0.014606198397549135,
+                      "max_pt": 0.02681762695311818
+                    },
+                    "latin": {
+                      "count": 3,
+                      "median_pt": 0.018942871093756253,
+                      "mean_pt": 0.017605794270835418,
+                      "max_pt": 0.020052490234377274
+                    },
+                    "punctuation": {
+                      "count": 2,
+                      "median_pt": 0.007510375976565342,
+                      "mean_pt": 0.007510375976565342,
+                      "max_pt": 0.01317993164062159
+                    }
+                  }
+                },
+                {
+                  "text": "中文DNA与DNA混排，保留同一字母的不同宽度。",
+                  "normalized_text_match": true,
+                  "substitutions": [],
+                  "ink_left": {
+                    "cjk": {
+                      "count": 16,
+                      "median_pt": 0.013110046386728413,
+                      "mean_pt": 0.013234024047853676,
+                      "max_pt": 0.027895507812502274
+                    },
+                    "latin": {
+                      "count": 6,
+                      "median_pt": 0.010944976806641193,
+                      "mean_pt": 0.011065114339193846,
+                      "max_pt": 0.019621582031248863
+                    },
+                    "punctuation": {
+                      "count": 2,
+                      "median_pt": 0.013279418945316479,
+                      "mean_pt": 0.013279418945316479,
+                      "max_pt": 0.019392089843762506
+                    }
+                  }
+                },
+                {
+                  "text": "中文与标点BRCT结构域结合BRCT需要分段证据才能校准。",
+                  "normalized_text_match": false,
+                  "substitutions": [
+                    {
+                      "kind": "delete",
+                      "printed": ",",
+                      "ocr": ""
+                    },
+                    {
+                      "kind": "delete",
+                      "printed": ",",
+                      "ocr": ""
+                    }
+                  ],
+                  "ink_left": {
+                    "cjk": {
+                      "count": 20,
+                      "median_pt": 6.516064453124997,
+                      "mean_pt": 8.46220096588135,
+                      "max_pt": 21.65762878417968
+                    },
+                    "latin": {
+                      "count": 8,
+                      "median_pt": 5.60520050048828,
+                      "mean_pt": 7.22520431518555,
+                      "max_pt": 17.97841857910157
+                    },
+                    "punctuation": {
+                      "count": 1,
+                      "median_pt": 9.20175659179688,
+                      "mean_pt": 9.20175659179688,
+                      "max_pt": 9.20175659179688
+                    }
+                  }
+                },
+                {
+                  "text": "可靠的文字对齐需要中文和English words共同验证，不能为一本书调参。",
+                  "normalized_text_match": true,
+                  "substitutions": [],
+                  "ink_left": {
+                    "cjk": {
+                      "count": 24,
+                      "median_pt": 0.015218200683605687,
+                      "mean_pt": 0.014129867553715,
+                      "max_pt": 0.02621124267578523
+                    },
+                    "latin": {
+                      "count": 12,
+                      "median_pt": 2.099261474609378,
+                      "mean_pt": 2.430239969889326,
+                      "max_pt": 6.8289013671875125
+                    },
+                    "punctuation": {
+                      "count": 2,
+                      "median_pt": 0.012916870117180679,
+                      "mean_pt": 0.012916870117180679,
+                      "max_pt": 0.022316894531229536
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "mode": "after",
+              "literal_equal": true,
+              "objects": 4,
+              "fonts": [
+                {
+                  "glyphs": 73,
+                  "bytes": 3440
+                }
+              ],
+              "ink_left": {
+                "cjk": {
+                  "count": 82,
+                  "median_pt": 0.017847290039071595,
+                  "mean_pt": 2.0745872665033125,
+                  "max_pt": 21.65762878417968
+                },
+                "latin": {
+                  "count": 29,
+                  "median_pt": 0.029830322265638642,
+                  "mean_pt": 2.7777551795696422,
+                  "max_pt": 17.97841857910157
+                },
+                "punctuation": {
+                  "count": 7,
+                  "median_pt": 0.01317993164062159,
+                  "mean_pt": 1.3241845703125006,
+                  "max_pt": 9.20175659179688
+                }
+              },
+              "printed_origins": {
+                "count": 118,
+                "median_pt": 0.1808062493801117,
+                "mean_pt": 2.1566416724758635,
+                "max_pt": 20.64062887430191
+              },
+              "rows": [
+                {
+                  "text": "中文DNA混排需要可靠字距，标点和字母之间有不同留白。",
+                  "normalized_text_match": true,
+                  "substitutions": [],
+                  "ink_left": {
+                    "cjk": {
+                      "count": 22,
+                      "median_pt": 0.013845672607423865,
+                      "mean_pt": 0.014606198397549135,
+                      "max_pt": 0.02681762695311818
+                    },
+                    "latin": {
+                      "count": 3,
+                      "median_pt": 0.018942871093756253,
+                      "mean_pt": 0.017605794270835418,
+                      "max_pt": 0.020052490234377274
+                    },
+                    "punctuation": {
+                      "count": 2,
+                      "median_pt": 0.007510375976565342,
+                      "mean_pt": 0.007510375976565342,
+                      "max_pt": 0.01317993164062159
+                    }
+                  }
+                },
+                {
+                  "text": "中文DNA与DNA混排，保留同一字母的不同宽度。",
+                  "normalized_text_match": true,
+                  "substitutions": [],
+                  "ink_left": {
+                    "cjk": {
+                      "count": 16,
+                      "median_pt": 0.013110046386728413,
+                      "mean_pt": 0.013234024047853676,
+                      "max_pt": 0.027895507812502274
+                    },
+                    "latin": {
+                      "count": 6,
+                      "median_pt": 0.010944976806641193,
+                      "mean_pt": 0.011065114339193846,
+                      "max_pt": 0.019621582031248863
+                    },
+                    "punctuation": {
+                      "count": 2,
+                      "median_pt": 0.013279418945316479,
+                      "mean_pt": 0.013279418945316479,
+                      "max_pt": 0.019392089843762506
+                    }
+                  }
+                },
+                {
+                  "text": "中文与标点BRCT结构域结合BRCT需要分段证据才能校准。",
+                  "normalized_text_match": false,
+                  "substitutions": [
+                    {
+                      "kind": "delete",
+                      "printed": ",",
+                      "ocr": ""
+                    },
+                    {
+                      "kind": "delete",
+                      "printed": ",",
+                      "ocr": ""
+                    }
+                  ],
+                  "ink_left": {
+                    "cjk": {
+                      "count": 20,
+                      "median_pt": 6.516064453124997,
+                      "mean_pt": 8.46220096588135,
+                      "max_pt": 21.65762878417968
+                    },
+                    "latin": {
+                      "count": 8,
+                      "median_pt": 5.60520050048828,
+                      "mean_pt": 7.22520431518555,
+                      "max_pt": 17.97841857910157
+                    },
+                    "punctuation": {
+                      "count": 1,
+                      "median_pt": 9.20175659179688,
+                      "mean_pt": 9.20175659179688,
+                      "max_pt": 9.20175659179688
+                    }
+                  }
+                },
+                {
+                  "text": "可靠的文字对齐需要中文和English words共同验证，不能为一本书调参。",
+                  "normalized_text_match": true,
+                  "substitutions": [],
+                  "ink_left": {
+                    "cjk": {
+                      "count": 24,
+                      "median_pt": 0.015202941894543187,
+                      "mean_pt": 0.014127324422204582,
+                      "max_pt": 0.02621124267578523
+                    },
+                    "latin": {
+                      "count": 12,
+                      "median_pt": 0.030440673828138642,
+                      "mean_pt": 1.8861714680989625,
+                      "max_pt": 6.8289013671875125
+                    },
+                    "punctuation": {
+                      "count": 2,
+                      "median_pt": 0.012977905273430679,
+                      "mean_pt": 0.012977905273430679,
+                      "max_pt": 0.022377929687479536
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "case": "GEN_SONG_MONO",
+          "pixels_equal_at_200dpi": true,
+          "results": [
+            {
+              "mode": "before",
+              "literal_equal": true,
+              "objects": 4,
+              "fonts": [
+                {
+                  "glyphs": 72,
+                  "bytes": 3400
+                }
+              ],
+              "ink_left": {
+                "cjk": {
+                  "count": 82,
+                  "median_pt": 0.02239593505859716,
+                  "mean_pt": 3.301682863933284,
+                  "max_pt": 23.405551757812475
+                },
+                "latin": {
+                  "count": 29,
+                  "median_pt": 0.02013854980469887,
+                  "mean_pt": 4.208011553534146,
+                  "max_pt": 22.0043371582031
+                },
+                "punctuation": {
+                  "count": 9,
+                  "median_pt": 0.022486572265620453,
+                  "mean_pt": 3.5057526312934075,
+                  "max_pt": 19.85542114257811
+                }
+              },
+              "printed_origins": {
+                "count": 120,
+                "median_pt": 0.26904192566871643,
+                "mean_pt": 3.6405161708593368,
+                "max_pt": 23.065557181835175
+              },
+              "rows": [
+                {
+                  "text": "中文DNA混排需要可靠字距，标点和字母之间有不同留白。",
+                  "normalized_text_match": true,
+                  "substitutions": [],
+                  "ink_left": {
+                    "cjk": {
+                      "count": 22,
+                      "median_pt": 0.014816589355469034,
+                      "mean_pt": 0.02848209727894193,
+                      "max_pt": 0.33438781738280454
+                    },
+                    "latin": {
+                      "count": 3,
+                      "median_pt": 0.011264038085940342,
+                      "mean_pt": 0.01024907430012926,
+                      "max_pt": 0.011500244140620453
+                    },
+                    "punctuation": {
+                      "count": 2,
+                      "median_pt": 0.702076416015629,
+                      "mean_pt": 0.702076416015629,
+                      "max_pt": 1.3816662597656375
+                    }
+                  }
+                },
+                {
+                  "text": "中文DNA与DNA混排，保留同一字母的不同宽度。",
+                  "normalized_text_match": true,
+                  "substitutions": [],
+                  "ink_left": {
+                    "cjk": {
+                      "count": 16,
+                      "median_pt": 0.006936035156250853,
+                      "mean_pt": 0.019153556823732654,
+                      "max_pt": 0.13913818359375796
+                    },
+                    "latin": {
+                      "count": 6,
+                      "median_pt": 0.015359497070313921,
+                      "mean_pt": 0.015755666097007293,
+                      "max_pt": 0.025441284179692047
+                    },
+                    "punctuation": {
+                      "count": 2,
+                      "median_pt": 0.5891442871093773,
+                      "mean_pt": 0.5891442871093773,
+                      "max_pt": 1.163665771484375
+                    }
+                  }
+                },
+                {
+                  "text": "中文与标点，BRCT结构域结合，BRCT需要分段证据才能校准。",
+                  "normalized_text_match": true,
+                  "substitutions": [],
+                  "ink_left": {
+                    "cjk": {
+                      "count": 20,
+                      "median_pt": 0.01872558593748863,
+                      "mean_pt": 0.017924438476557825,
+                      "max_pt": 0.028082580566405113
+                    },
+                    "latin": {
+                      "count": 8,
+                      "median_pt": 0.014062194824219887,
+                      "mean_pt": 0.013148574829104476,
+                      "max_pt": 0.0252227783203125
+                    },
+                    "punctuation": {
+                      "count": 3,
+                      "median_pt": 0.012971801757799994,
+                      "mean_pt": 0.012117513020835228,
+                      "max_pt": 0.019426269531265916
+                    }
+                  }
+                },
+                {
+                  "text": "可靠的文字对齐需要中文和English words共同验证，不能为一本书调参。",
+                  "normalized_text_match": true,
+                  "substitutions": [],
+                  "ink_left": {
+                    "cjk": {
+                      "count": 24,
+                      "median_pt": 10.944020385742192,
+                      "mean_pt": 11.226935125986737,
+                      "max_pt": 23.405551757812475
+                    },
+                    "latin": {
+                      "count": 12,
+                      "median_pt": 9.944296874999992,
+                      "mean_pt": 10.150155436197913,
+                      "max_pt": 22.0043371582031
+                    },
+                    "punctuation": {
+                      "count": 2,
+                      "median_pt": 14.466489868164075,
+                      "mean_pt": 14.466489868164075,
+                      "max_pt": 19.85542114257811
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "mode": "after",
+              "literal_equal": true,
+              "objects": 4,
+              "fonts": [
+                {
+                  "glyphs": 76,
+                  "bytes": 3560
+                }
+              ],
+              "ink_left": {
+                "cjk": {
+                  "count": 82,
+                  "median_pt": 0.021327209472673303,
+                  "mean_pt": 3.296262480572956,
+                  "max_pt": 23.405551757812475
+                },
+                "latin": {
+                  "count": 29,
+                  "median_pt": 0.02013854980469887,
+                  "mean_pt": 4.208011553534146,
+                  "max_pt": 22.0043371582031
+                },
+                "punctuation": {
+                  "count": 9,
+                  "median_pt": 0.019060058593737494,
+                  "mean_pt": 3.226283230251738,
+                  "max_pt": 19.85542114257811
+                }
+              },
+              "printed_origins": {
+                "count": 120,
+                "median_pt": 0.26904192566871643,
+                "mean_pt": 3.6405161708593368,
+                "max_pt": 23.065557181835175
+              },
+              "rows": [
+                {
+                  "text": "中文DNA混排需要可靠字距，标点和字母之间有不同留白。",
+                  "normalized_text_match": true,
+                  "substitutions": [],
+                  "ink_left": {
+                    "cjk": {
+                      "count": 22,
+                      "median_pt": 0.013022766113280682,
+                      "mean_pt": 0.01336418845436879,
+                      "max_pt": 0.02650756835936363
+                    },
+                    "latin": {
+                      "count": 3,
+                      "median_pt": 0.011264038085940342,
+                      "mean_pt": 0.01024907430012926,
+                      "max_pt": 0.011500244140620453
+                    },
+                    "punctuation": {
+                      "count": 2,
+                      "median_pt": 0.020773315429678973,
+                      "mean_pt": 0.020773315429678973,
+                      "max_pt": 0.022486572265620453
+                    }
+                  }
+                },
+                {
+                  "text": "中文DNA与DNA混排，保留同一字母的不同宽度。",
+                  "normalized_text_match": true,
+                  "substitutions": [],
+                  "ink_left": {
+                    "cjk": {
+                      "count": 16,
+                      "median_pt": 0.006936035156250853,
+                      "mean_pt": 0.012161216735842029,
+                      "max_pt": 0.027714843750004547
+                    },
+                    "latin": {
+                      "count": 6,
+                      "median_pt": 0.015359497070313921,
+                      "mean_pt": 0.015755666097007293,
+                      "max_pt": 0.025441284179692047
+                    },
+                    "punctuation": {
+                      "count": 2,
+                      "median_pt": 0.012835083007814774,
+                      "mean_pt": 0.012835083007814774,
+                      "max_pt": 0.014622802734379547
+                    }
+                  }
+                },
+                {
+                  "text": "中文与标点，BRCT结构域结合，BRCT需要分段证据才能校准。",
+                  "normalized_text_match": true,
+                  "substitutions": [],
+                  "ink_left": {
+                    "cjk": {
+                      "count": 20,
+                      "median_pt": 0.01872558593748863,
+                      "mean_pt": 0.017924438476557825,
+                      "max_pt": 0.028082580566405113
+                    },
+                    "latin": {
+                      "count": 8,
+                      "median_pt": 0.014062194824219887,
+                      "mean_pt": 0.013148574829104476,
+                      "max_pt": 0.0252227783203125
+                    },
+                    "punctuation": {
+                      "count": 3,
+                      "median_pt": 0.012971801757799994,
+                      "mean_pt": 0.012117513020835228,
+                      "max_pt": 0.019426269531265916
+                    }
+                  }
+                },
+                {
+                  "text": "可靠的文字对齐需要中文和English words共同验证，不能为一本书调参。",
+                  "normalized_text_match": true,
+                  "substitutions": [],
+                  "ink_left": {
+                    "cjk": {
+                      "count": 24,
+                      "median_pt": 10.944020385742192,
+                      "mean_pt": 11.226935125986737,
+                      "max_pt": 23.405551757812475
+                    },
+                    "latin": {
+                      "count": 12,
+                      "median_pt": 9.944296874999992,
+                      "mean_pt": 10.150155436197913,
+                      "max_pt": 22.0043371582031
+                    },
+                    "punctuation": {
+                      "count": 2,
+                      "median_pt": 14.466489868164075,
+                      "mean_pt": 14.466489868164075,
+                      "max_pt": 19.85542114257811
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "case": "GEN_SONG_SERIF_LONG",
+          "pixels_equal_at_200dpi": true,
+          "results": [
+            {
+              "mode": "before",
+              "literal_equal": true,
+              "objects": 3,
+              "fonts": [
+                {
+                  "glyphs": 57,
+                  "bytes": 2800
+                }
+              ],
+              "ink_left": {
+                "cjk": {
+                  "count": 107,
+                  "median_pt": 0.019223632812497726,
+                  "mean_pt": 1.0445624734753778,
+                  "max_pt": 9.518298339843739
+                },
+                "latin": {
+                  "count": 23,
+                  "median_pt": 1.4442065429687432,
+                  "mean_pt": 1.647706822934357,
+                  "max_pt": 5.984150390625018
+                },
+                "punctuation": {
+                  "count": 7,
+                  "median_pt": 1.086832275390634,
+                  "mean_pt": 2.694829275948653,
+                  "max_pt": 8.008317871093709
+                }
+              },
+              "printed_origins": {
+                "count": 137,
+                "median_pt": 0.283966064453125,
+                "mean_pt": 1.4264096147822638,
+                "max_pt": 8.842298030853271
+              },
+              "rows": [
+                {
+                  "text": "中文DNA宽度判断应当依赖独立的原始扫描证据，连续汉字提供可靠的局部定位依据。",
+                  "normalized_text_match": true,
+                  "substitutions": [],
+                  "ink_left": {
+                    "cjk": {
+                      "count": 34,
+                      "median_pt": 0.012163696289064774,
+                      "mean_pt": 0.01821494158576275,
+                      "max_pt": 0.20911865234376137
+                    },
+                    "latin": {
+                      "count": 3,
+                      "median_pt": 0.0112457275390625,
+                      "mean_pt": 0.007652537027996213,
+                      "max_pt": 0.011538696289065342
+                    },
+                    "punctuation": {
+                      "count": 2,
+                      "median_pt": 0.5306042480468705,
+                      "mean_pt": 0.5306042480468705,
+                      "max_pt": 1.0494543457031114
+                    }
+                  }
+                },
+                {
+                  "text": "中文标点和文字留白需要分别校准,BRCT结构域结合涉及许多不同的蛋白质分子,BRCT需要可靠定位。",
+                  "normalized_text_match": true,
+                  "substitutions": [],
+                  "ink_left": {
+                    "cjk": {
+                      "count": 38,
+                      "median_pt": 1.6758685302734477,
+                      "mean_pt": 2.9138479413484357,
+                      "max_pt": 9.518298339843739
+                    },
+                    "latin": {
+                      "count": 8,
+                      "median_pt": 3.003538818359374,
+                      "mean_pt": 3.2471127319335906,
+                      "max_pt": 5.984150390625018
+                    },
+                    "punctuation": {
+                      "count": 3,
+                      "median_pt": 4.5054931640625,
+                      "mean_pt": 5.568791503906236,
+                      "max_pt": 8.008317871093709
+                    }
+                  }
+                },
+                {
+                  "text": "正常排版的中文正文提供多个连续字距锚点，Englishwords的字体大小和字符宽度允许发生变化。",
+                  "normalized_text_match": true,
+                  "substitutions": [],
+                  "ink_left": {
+                    "cjk": {
+                      "count": 35,
+                      "median_pt": 0.012299194335923858,
+                      "mean_pt": 0.012075853620254812,
+                      "max_pt": 0.023343505859372726
+                    },
+                    "latin": {
+                      "count": 12,
+                      "median_pt": 0.8492138671875011,
+                      "mean_pt": 0.9914497884114581,
+                      "max_pt": 2.6027783203124955
+                    },
+                    "punctuation": {
+                      "count": 2,
+                      "median_pt": 0.5481109619140625,
+                      "mean_pt": 0.5481109619140625,
+                      "max_pt": 1.086832275390634
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "mode": "after",
+              "literal_equal": true,
+              "objects": 3,
+              "fonts": [
+                {
+                  "glyphs": 62,
+                  "bytes": 3000
+                }
+              ],
+              "ink_left": {
+                "cjk": {
+                  "count": 107,
+                  "median_pt": 0.01914672851563637,
+                  "mean_pt": 1.042768211008234,
+                  "max_pt": 9.518298339843739
+                },
+                "latin": {
+                  "count": 23,
+                  "median_pt": 0.019616699218772737,
+                  "mean_pt": 1.1378494329037863,
+                  "max_pt": 5.984150390625018
+                },
+                "punctuation": {
+                  "count": 7,
+                  "median_pt": 0.017263183593740905,
+                  "mean_pt": 2.393051060267851,
+                  "max_pt": 8.008317871093709
+                }
+              },
+              "printed_origins": {
+                "count": 137,
+                "median_pt": 0.283966064453125,
+                "mean_pt": 1.4097652831216798,
+                "max_pt": 8.842298030853271
+              },
+              "rows": [
+                {
+                  "text": "中文DNA宽度判断应当依赖独立的原始扫描证据，连续汉字提供可靠的局部定位依据。",
+                  "normalized_text_match": true,
+                  "substitutions": [],
+                  "ink_left": {
+                    "cjk": {
+                      "count": 34,
+                      "median_pt": 0.012163696289064774,
+                      "mean_pt": 0.012568292056810544,
+                      "max_pt": 0.023853759765621874
+                    },
+                    "latin": {
+                      "count": 3,
+                      "median_pt": 0.0112457275390625,
+                      "mean_pt": 0.007652537027996213,
+                      "max_pt": 0.011538696289065342
+                    },
+                    "punctuation": {
+                      "count": 2,
+                      "median_pt": 0.009165039062509095,
+                      "mean_pt": 0.009165039062509095,
+                      "max_pt": 0.011754150390629547
+                    }
+                  }
+                },
+                {
+                  "text": "中文标点和文字留白需要分别校准,BRCT结构域结合涉及许多不同的蛋白质分子,BRCT需要可靠定位。",
+                  "normalized_text_match": true,
+                  "substitutions": [],
+                  "ink_left": {
+                    "cjk": {
+                      "count": 38,
+                      "median_pt": 1.6758685302734477,
+                      "mean_pt": 2.9138479413484357,
+                      "max_pt": 9.518298339843739
+                    },
+                    "latin": {
+                      "count": 8,
+                      "median_pt": 3.003538818359374,
+                      "mean_pt": 3.2471127319335906,
+                      "max_pt": 5.984150390625018
+                    },
+                    "punctuation": {
+                      "count": 3,
+                      "median_pt": 4.5054931640625,
+                      "mean_pt": 5.568791503906236,
+                      "max_pt": 8.008317871093709
+                    }
+                  }
+                },
+                {
+                  "text": "正常排版的中文正文提供多个连续字距锚点，Englishwords的字体大小和字符宽度允许发生变化。",
+                  "normalized_text_match": true,
+                  "substitutions": [],
+                  "ink_left": {
+                    "cjk": {
+                      "count": 35,
+                      "median_pt": 0.012299194335923858,
+                      "mean_pt": 0.012075853620254812,
+                      "max_pt": 0.023343505859372726
+                    },
+                    "latin": {
+                      "count": 12,
+                      "median_pt": 0.01069274902343409,
+                      "mean_pt": 0.014223124186197348,
+                      "max_pt": 0.03379394531248181
+                    },
+                    "punctuation": {
+                      "count": 2,
+                      "median_pt": 0.013326416015615905,
+                      "mean_pt": 0.013326416015615905,
+                      "max_pt": 0.017263183593740905
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "case": "GEN_HEITI_SANS_LONG",
+          "pixels_equal_at_200dpi": true,
+          "results": [
+            {
+              "mode": "before",
+              "literal_equal": true,
+              "objects": 3,
+              "fonts": [
+                {
+                  "glyphs": 60,
+                  "bytes": 2920
+                }
+              ],
+              "ink_left": {
+                "cjk": {
+                  "count": 107,
+                  "median_pt": 0.017139892578114768,
+                  "mean_pt": 1.3025031473035034,
+                  "max_pt": 8.758431396484355
+                },
+                "latin": {
+                  "count": 23,
+                  "median_pt": 0.022247314453125,
+                  "mean_pt": 1.5480161185886558,
+                  "max_pt": 8.858774414062509
+                },
+                "punctuation": {
+                  "count": 5,
+                  "median_pt": 0.015048828125031832,
+                  "mean_pt": 1.4197839355468773,
+                  "max_pt": 7.046103515624964
+                }
+              },
+              "printed_origins": {
+                "count": 135,
+                "median_pt": 0.04405885934829712,
+                "mean_pt": 1.5091850095325046,
+                "max_pt": 9.954774379730225
+              },
+              "rows": [
+                {
+                  "text": "中文DNA宽度判断应当依赖独立的原始扫描证据，连续汉字提供可靠的局部定位依据。",
+                  "normalized_text_match": true,
+                  "substitutions": [],
+                  "ink_left": {
+                    "cjk": {
+                      "count": 34,
+                      "median_pt": 0.011629638671877274,
+                      "mean_pt": 0.01104516422047297,
+                      "max_pt": 0.023662109375003126
+                    },
+                    "latin": {
+                      "count": 3,
+                      "median_pt": 0.022247314453125,
+                      "mean_pt": 0.018883260091146308,
+                      "max_pt": 0.023524780273440626
+                    },
+                    "punctuation": {
+                      "count": 2,
+                      "median_pt": 0.014647827148451142,
+                      "mean_pt": 0.014647827148451142,
+                      "max_pt": 0.020604248046879547
+                    }
+                  }
+                },
+                {
+                  "text": "中文标点和文字留白需要分别校准 BRCT结构域结合涉及许多不同的蛋白质分子 BRCT需要可靠定位。",
+                  "normalized_text_match": false,
+                  "substitutions": [
+                    {
+                      "kind": "delete",
+                      "printed": ",",
+                      "ocr": ""
+                    },
+                    {
+                      "kind": "delete",
+                      "printed": ",",
+                      "ocr": ""
+                    }
+                  ],
+                  "ink_left": {
+                    "cjk": {
+                      "count": 38,
+                      "median_pt": 3.6177944946289244,
+                      "mean_pt": 3.646311794080239,
+                      "max_pt": 8.758431396484355
+                    },
+                    "latin": {
+                      "count": 8,
+                      "median_pt": 4.166577758789089,
+                      "mean_pt": 4.3068492126464974,
+                      "max_pt": 8.858774414062509
+                    },
+                    "punctuation": {
+                      "count": 1,
+                      "median_pt": 7.046103515624964,
+                      "mean_pt": 7.046103515624964,
+                      "max_pt": 7.046103515624964
+                    }
+                  }
+                },
+                {
+                  "text": "正常排版的中文正文提供多个连续字距锚点，English words的字体大小和字符宽度允许发生变化。",
+                  "normalized_text_match": true,
+                  "substitutions": [],
+                  "ink_left": {
+                    "cjk": {
+                      "count": 35,
+                      "median_pt": 0.01226806640625,
+                      "mean_pt": 0.012355800083705454,
+                      "max_pt": 0.019895782470705115
+                    },
+                    "latin": {
+                      "count": 12,
+                      "median_pt": 0.011483764648431816,
+                      "mean_pt": 0.0910772705078055,
+                      "max_pt": 0.9455383300781364
+                    },
+                    "punctuation": {
+                      "count": 2,
+                      "median_pt": 0.011760253906260232,
+                      "mean_pt": 0.011760253906260232,
+                      "max_pt": 0.015048828125031832
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "mode": "after",
+              "literal_equal": true,
+              "objects": 3,
+              "fonts": [
+                {
+                  "glyphs": 60,
+                  "bytes": 2920
+                }
+              ],
+              "ink_left": {
+                "cjk": {
+                  "count": 107,
+                  "median_pt": 0.017139892578114768,
+                  "mean_pt": 1.3025031473035034,
+                  "max_pt": 8.758431396484355
+                },
+                "latin": {
+                  "count": 23,
+                  "median_pt": 0.01530029296873181,
+                  "mean_pt": 1.5059697955587636,
+                  "max_pt": 8.858774414062509
+                },
+                "punctuation": {
+                  "count": 5,
+                  "median_pt": 0.015048828125031832,
+                  "mean_pt": 1.4197839355468773,
+                  "max_pt": 7.046103515624964
+                }
+              },
+              "printed_origins": {
+                "count": 135,
+                "median_pt": 0.04405885934829712,
+                "mean_pt": 1.5091850095325046,
+                "max_pt": 9.954774379730225
+              },
+              "rows": [
+                {
+                  "text": "中文DNA宽度判断应当依赖独立的原始扫描证据，连续汉字提供可靠的局部定位依据。",
+                  "normalized_text_match": true,
+                  "substitutions": [],
+                  "ink_left": {
+                    "cjk": {
+                      "count": 34,
+                      "median_pt": 0.011629638671877274,
+                      "mean_pt": 0.01104516422047297,
+                      "max_pt": 0.023662109375003126
+                    },
+                    "latin": {
+                      "count": 3,
+                      "median_pt": 0.022247314453125,
+                      "mean_pt": 0.018883260091146308,
+                      "max_pt": 0.023524780273440626
+                    },
+                    "punctuation": {
+                      "count": 2,
+                      "median_pt": 0.014647827148451142,
+                      "mean_pt": 0.014647827148451142,
+                      "max_pt": 0.020604248046879547
+                    }
+                  }
+                },
+                {
+                  "text": "中文标点和文字留白需要分别校准 BRCT结构域结合涉及许多不同的蛋白质分子 BRCT需要可靠定位。",
+                  "normalized_text_match": false,
+                  "substitutions": [
+                    {
+                      "kind": "delete",
+                      "printed": ",",
+                      "ocr": ""
+                    },
+                    {
+                      "kind": "delete",
+                      "printed": ",",
+                      "ocr": ""
+                    }
+                  ],
+                  "ink_left": {
+                    "cjk": {
+                      "count": 38,
+                      "median_pt": 3.6177944946289244,
+                      "mean_pt": 3.646311794080239,
+                      "max_pt": 8.758431396484355
+                    },
+                    "latin": {
+                      "count": 8,
+                      "median_pt": 4.166577758789089,
+                      "mean_pt": 4.3068492126464974,
+                      "max_pt": 8.858774414062509
+                    },
+                    "punctuation": {
+                      "count": 1,
+                      "median_pt": 7.046103515624964,
+                      "mean_pt": 7.046103515624964,
+                      "max_pt": 7.046103515624964
+                    }
+                  }
+                },
+                {
+                  "text": "正常排版的中文正文提供多个连续字距锚点，English words的字体大小和字符宽度允许发生变化。",
+                  "normalized_text_match": true,
+                  "substitutions": [],
+                  "ink_left": {
+                    "cjk": {
+                      "count": 35,
+                      "median_pt": 0.01226806640625,
+                      "mean_pt": 0.012355800083705454,
+                      "max_pt": 0.019895782470705115
+                    },
+                    "latin": {
+                      "count": 12,
+                      "median_pt": 0.011483764648431816,
+                      "mean_pt": 0.010488484700511927,
+                      "max_pt": 0.021047363281240905
+                    },
+                    "punctuation": {
+                      "count": 2,
+                      "median_pt": 0.011760253906260232,
+                      "mean_pt": 0.011760253906260232,
+                      "max_pt": 0.015048828125031832
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "case": "GEN_SONG_MONO_LONG",
+          "pixels_equal_at_200dpi": true,
+          "results": [
+            {
+              "mode": "before",
+              "literal_equal": true,
+              "objects": 3,
+              "fonts": [
+                {
+                  "glyphs": 74,
+                  "bytes": 3480
+                }
+              ],
+              "ink_left": {
+                "cjk": {
+                  "count": 107,
+                  "median_pt": 0.019266357421884095,
+                  "mean_pt": 3.1870105664975186,
+                  "max_pt": 19.940312500000005
+                },
+                "latin": {
+                  "count": 23,
+                  "median_pt": 0.6432910156249818,
+                  "mean_pt": 4.625195916217304,
+                  "max_pt": 17.682392578125018
+                },
+                "punctuation": {
+                  "count": 7,
+                  "median_pt": 0.012978515624979536,
+                  "mean_pt": 3.1980416434151704,
+                  "max_pt": 13.208974609374991
+                }
+              },
+              "printed_origins": {
+                "count": 137,
+                "median_pt": 0.27873992919921875,
+                "mean_pt": 3.542356753001248,
+                "max_pt": 18.820317149162292
+              },
+              "rows": [
+                {
+                  "text": "中文DNA宽度判断应当依赖独立的原始扫描证据，连续汉字提供可靠的局部定位依据。",
+                  "normalized_text_match": true,
+                  "substitutions": [],
+                  "ink_left": {
+                    "cjk": {
+                      "count": 34,
+                      "median_pt": 0.00882751464844489,
+                      "mean_pt": 0.02004946540384137,
+                      "max_pt": 0.34515991210935226
+                    },
+                    "latin": {
+                      "count": 3,
+                      "median_pt": 0.015959014892580115,
+                      "mean_pt": 0.013281402587895267,
+                      "max_pt": 0.022634887695318184
+                    },
+                    "punctuation": {
+                      "count": 2,
+                      "median_pt": 0.594889526367183,
+                      "mean_pt": 0.594889526367183,
+                      "max_pt": 1.181558837890634
+                    }
+                  }
+                },
+                {
+                  "text": "中文标点和文字留白需要分别校准,BRCT结构域结合涉及许多不同的蛋白质分子,BRCT需要可靠定位。",
+                  "normalized_text_match": true,
+                  "substitutions": [],
+                  "ink_left": {
+                    "cjk": {
+                      "count": 38,
+                      "median_pt": 0.012041015625015916,
+                      "mean_pt": 0.012886990998923858,
+                      "max_pt": 0.024172363281252274
+                    },
+                    "latin": {
+                      "count": 8,
+                      "median_pt": 0.012155151367181816,
+                      "mean_pt": 0.010442657470701278,
+                      "max_pt": 0.015823974609361358
+                    },
+                    "punctuation": {
+                      "count": 3,
+                      "median_pt": 0.012420654296875,
+                      "mean_pt": 0.010957438151024235,
+                      "max_pt": 0.012978515624979536
+                    }
+                  }
+                },
+                {
+                  "text": "正常排版的中文正文提供多个连续字距锚点，English words的字体大小和字符宽度允许发生变化。",
+                  "normalized_text_match": true,
+                  "substitutions": [],
+                  "ink_left": {
+                    "cjk": {
+                      "count": 35,
+                      "median_pt": 10.22838745117187,
+                      "mean_pt": 9.709678375244136,
+                      "max_pt": 19.940312500000005
+                    },
+                    "latin": {
+                      "count": 12,
+                      "median_pt": 9.342841796875007,
+                      "mean_pt": 8.854676717122393,
+                      "max_pt": 17.682392578125018
+                    },
+                    "punctuation": {
+                      "count": 2,
+                      "median_pt": 10.581820068359377,
+                      "mean_pt": 10.581820068359377,
+                      "max_pt": 13.208974609374991
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "mode": "after",
+              "literal_equal": true,
+              "objects": 3,
+              "fonts": [
+                {
+                  "glyphs": 75,
+                  "bytes": 3520
+                }
+              ],
+              "ink_left": {
+                "cjk": {
+                  "count": 107,
+                  "median_pt": 0.018002166748047443,
+                  "mean_pt": 3.1838715341158013,
+                  "max_pt": 19.940312500000005
+                },
+                "latin": {
+                  "count": 23,
+                  "median_pt": 0.6432910156249818,
+                  "mean_pt": 4.625195916217304,
+                  "max_pt": 17.682392578125018
+                },
+                "punctuation": {
+                  "count": 7,
+                  "median_pt": 0.012978515624979536,
+                  "mean_pt": 3.031831403459811,
+                  "max_pt": 13.208974609374991
+                }
+              },
+              "printed_origins": {
+                "count": 137,
+                "median_pt": 0.27873992919921875,
+                "mean_pt": 3.542356753001248,
+                "max_pt": 18.820317149162292
+              },
+              "rows": [
+                {
+                  "text": "中文DNA宽度判断应当依赖独立的原始扫描证据，连续汉字提供可靠的局部定位依据。",
+                  "normalized_text_match": true,
+                  "substitutions": [],
+                  "ink_left": {
+                    "cjk": {
+                      "count": 34,
+                      "median_pt": 0.008629760742181247,
+                      "mean_pt": 0.01017074584961343,
+                      "max_pt": 0.02335693359374602
+                    },
+                    "latin": {
+                      "count": 3,
+                      "median_pt": 0.015959014892580115,
+                      "mean_pt": 0.013281402587895267,
+                      "max_pt": 0.022634887695318184
+                    },
+                    "punctuation": {
+                      "count": 2,
+                      "median_pt": 0.013153686523423858,
+                      "mean_pt": 0.013153686523423858,
+                      "max_pt": 0.018087158203115905
+                    }
+                  }
+                },
+                {
+                  "text": "中文标点和文字留白需要分别校准,BRCT结构域结合涉及许多不同的蛋白质分子,BRCT需要可靠定位。",
+                  "normalized_text_match": true,
+                  "substitutions": [],
+                  "ink_left": {
+                    "cjk": {
+                      "count": 38,
+                      "median_pt": 0.012041015625015916,
+                      "mean_pt": 0.012886990998923858,
+                      "max_pt": 0.024172363281252274
+                    },
+                    "latin": {
+                      "count": 8,
+                      "median_pt": 0.012155151367181816,
+                      "mean_pt": 0.010442657470701278,
+                      "max_pt": 0.015823974609361358
+                    },
+                    "punctuation": {
+                      "count": 3,
+                      "median_pt": 0.012420654296875,
+                      "mean_pt": 0.010957438151024235,
+                      "max_pt": 0.012978515624979536
+                    }
+                  }
+                },
+                {
+                  "text": "正常排版的中文正文提供多个连续字距锚点，English words的字体大小和字符宽度允许发生变化。",
+                  "normalized_text_match": true,
+                  "substitutions": [],
+                  "ink_left": {
+                    "cjk": {
+                      "count": 35,
+                      "median_pt": 10.22838745117187,
+                      "mean_pt": 9.709678375244136,
+                      "max_pt": 19.940312500000005
+                    },
+                    "latin": {
+                      "count": 12,
+                      "median_pt": 9.342841796875007,
+                      "mean_pt": 8.854676717122393,
+                      "max_pt": 17.682392578125018
+                    },
+                    "punctuation": {
+                      "count": 2,
+                      "median_pt": 10.581820068359377,
+                      "mean_pt": 10.581820068359377,
+                      "max_pt": 13.208974609374991
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "manual_drag_verified": false,
+    "fresh_ocr_verified": false
+  },
+  "intervals_to_micro_real_page": {
+    "before": {
+      "pdfium_tight": {
+        "ascii": {
+          "count": 26,
+          "median_pt": 0.01633911132813637,
+          "mean_pt": 0.2597135925292957,
+          "max_pt": 1.7978894042968818
+        },
+        "cjk": {
+          "count": 148,
+          "median_pt": 0.01136352539060681,
+          "mean_pt": 0.08288339150918538,
+          "max_pt": 1.7906555175781023
+        },
+        "fullwidth_punctuation": {
+          "count": 8,
+          "median_pt": 0.013411254882811363,
+          "mean_pt": 0.05202896118164091,
+          "max_pt": 0.34138183593751137
+        }
+      },
+      "mupdf_advance_boxes": {
+        "ascii": {
+          "count": 26,
+          "median_pt": 0.6787564086914131,
+          "mean_pt": 0.9108238220214866,
+          "max_pt": 2.7164599609375273
+        },
+        "cjk": {
+          "count": 148,
+          "median_pt": 0.7139208984374932,
+          "mean_pt": 0.8153218439463016,
+          "max_pt": 3.6007147216796795
+        },
+        "fullwidth_punctuation": {
+          "count": 8,
+          "median_pt": 1.0921472167968886,
+          "mean_pt": 1.071129837036132,
+          "max_pt": 1.3609497070312386
+        }
+      },
+      "objects": 46,
+      "literal_text_equal": true
+    },
+    "after": {
+      "pdfium_tight": {
+        "ascii": {
+          "count": 26,
+          "median_pt": 0.01483154296873579,
+          "mean_pt": 0.07937804002028005,
+          "max_pt": 0.671732788085933
+        },
+        "cjk": {
+          "count": 148,
+          "median_pt": 0.01136352539060681,
+          "mean_pt": 0.08288215431007219,
+          "max_pt": 1.7906555175781023
+        },
+        "fullwidth_punctuation": {
+          "count": 8,
+          "median_pt": 0.013411254882811363,
+          "mean_pt": 0.052032775878906534,
+          "max_pt": 0.34138183593751137
+        }
+      },
+      "mupdf_advance_boxes": {
+        "ascii": {
+          "count": 26,
+          "median_pt": 0.6440322875976676,
+          "mean_pt": 0.8345345717210058,
+          "max_pt": 2.7164599609375273
+        },
+        "cjk": {
+          "count": 148,
+          "median_pt": 0.7139208984374932,
+          "mean_pt": 0.8153220501461538,
+          "max_pt": 3.6007147216796795
+        },
+        "fullwidth_punctuation": {
+          "count": 8,
+          "median_pt": 1.0921472167968886,
+          "mean_pt": 1.0711336517333976,
+          "max_pt": 1.3609497070312386
+        }
+      },
+      "objects": 46,
+      "literal_text_equal": true
+    }
+  },
+  "controlled_tj_probe": {
+    "results": [
+      {
+        "pattern": "none",
+        "scale": 1.0,
+        "pdfium_text": "ABCDE",
+        "mupdf_text": "ABCDE",
+        "origins": [
+          50.0,
+          60.0,
+          70.0,
+          80.0,
+          90.0
+        ],
+        "objects": 1,
+        "lines_spans": [
+          1,
+          1
+        ]
+      },
+      {
+        "pattern": "single_minus99",
+        "scale": 1.0,
+        "pdfium_text": "ABCDE",
+        "mupdf_text": "ABCDE",
+        "origins": [
+          50.0,
+          61.97999954223633,
+          71.97999572753906,
+          81.97999572753906,
+          91.97999572753906
+        ],
+        "objects": 1,
+        "lines_spans": [
+          1,
+          1
+        ]
+      },
+      {
+        "pattern": "single_minus100",
+        "scale": 1.0,
+        "pdfium_text": "A BCDE",
+        "mupdf_text": "ABCDE",
+        "origins": [
+          50.0,
+          62.0,
+          62.0,
+          72.0,
+          82.0,
+          92.0
+        ],
+        "objects": 1,
+        "lines_spans": [
+          1,
+          1
+        ]
+      },
+      {
+        "pattern": "single_minus101",
+        "scale": 1.0,
+        "pdfium_text": "A BCDE",
+        "mupdf_text": "ABCDE",
+        "origins": [
+          50.0,
+          62.02000045776367,
+          62.02000045776367,
+          72.02000427246094,
+          82.02000427246094,
+          92.02000427246094
+        ],
+        "objects": 1,
+        "lines_spans": [
+          1,
+          1
+        ]
+      },
+      {
+        "pattern": "each_minus99",
+        "scale": 1.0,
+        "pdfium_text": "ABCDE",
+        "mupdf_text": "ABCDE",
+        "origins": [
+          50.0,
+          61.97999954223633,
+          73.95999908447266,
+          85.94000244140625,
+          97.91999816894531
+        ],
+        "objects": 1,
+        "lines_spans": [
+          1,
+          1
+        ]
+      },
+      {
+        "pattern": "double_minus99",
+        "scale": 1.0,
+        "pdfium_text": "A BCDE",
+        "mupdf_text": "A BCDE",
+        "origins": [
+          50.0,
+          63.959999084472656,
+          63.959999084472656,
+          73.95999908447266,
+          83.95999908447266,
+          93.95999908447266
+        ],
+        "objects": 1,
+        "lines_spans": [
+          1,
+          1
+        ]
+      },
+      {
+        "pattern": "bounded_targets",
+        "scale": 1.0,
+        "pdfium_text": "ABCDE",
+        "mupdf_text": "ABCDE",
+        "origins": [
+          50.0,
+          60.79999923706055,
+          69.19999694824219,
+          80.80000305175781,
+          90.0
+        ],
+        "objects": 1,
+        "lines_spans": [
+          1,
+          1
+        ]
+      },
+      {
+        "pattern": "none",
+        "scale": 0.7,
+        "pdfium_text": "ABCDE",
+        "mupdf_text": "ABCDE",
+        "origins": [
+          50.0,
+          57.0,
+          64.0,
+          71.0,
+          78.0
+        ],
+        "objects": 1,
+        "lines_spans": [
+          1,
+          1
+        ]
+      },
+      {
+        "pattern": "single_minus99",
+        "scale": 0.7,
+        "pdfium_text": "ABCDE",
+        "mupdf_text": "ABCDE",
+        "origins": [
+          50.0,
+          58.38600158691406,
+          65.38600158691406,
+          72.38600158691406,
+          79.38600158691406
+        ],
+        "objects": 1,
+        "lines_spans": [
+          1,
+          1
+        ]
+      },
+      {
+        "pattern": "single_minus100",
+        "scale": 0.7,
+        "pdfium_text": "A BCDE",
+        "mupdf_text": "ABCDE",
+        "origins": [
+          50.0,
+          58.400001525878906,
+          58.400001525878906,
+          65.4000015258789,
+          72.4000015258789,
+          79.4000015258789
+        ],
+        "objects": 1,
+        "lines_spans": [
+          1,
+          1
+        ]
+      },
+      {
+        "pattern": "single_minus101",
+        "scale": 0.7,
+        "pdfium_text": "A BCDE",
+        "mupdf_text": "ABCDE",
+        "origins": [
+          50.0,
+          58.41400146484375,
+          58.41400146484375,
+          65.41400146484375,
+          72.41400146484375,
+          79.41400146484375
+        ],
+        "objects": 1,
+        "lines_spans": [
+          1,
+          1
+        ]
+      },
+      {
+        "pattern": "each_minus99",
+        "scale": 0.7,
+        "pdfium_text": "ABCDE",
+        "mupdf_text": "ABCDE",
+        "origins": [
+          50.0,
+          58.38600158691406,
+          66.77200317382812,
+          75.15799713134766,
+          83.54399871826172
+        ],
+        "objects": 1,
+        "lines_spans": [
+          1,
+          1
+        ]
+      },
+      {
+        "pattern": "double_minus99",
+        "scale": 0.7,
+        "pdfium_text": "A BCDE",
+        "mupdf_text": "A BCDE",
+        "origins": [
+          50.0,
+          59.77199935913086,
+          59.77199935913086,
+          66.77200317382812,
+          73.77200317382812,
+          80.77200317382812
+        ],
+        "objects": 1,
+        "lines_spans": [
+          1,
+          1
+        ]
+      },
+      {
+        "pattern": "bounded_targets",
+        "scale": 0.7,
+        "pdfium_text": "ABCDE",
+        "mupdf_text": "ABCDE",
+        "origins": [
+          50.0,
+          57.560001373291016,
+          63.439998626708984,
+          71.55999755859375,
+          78.0
+        ],
+        "objects": 1,
+        "lines_spans": [
+          1,
+          1
+        ]
+      },
+      {
+        "pattern": "none",
+        "scale": 0.5,
+        "pdfium_text": "ABCDE",
+        "mupdf_text": "ABCDE",
+        "origins": [
+          50.0,
+          55.0,
+          60.0,
+          65.0,
+          70.0
+        ],
+        "objects": 1,
+        "lines_spans": [
+          1,
+          1
+        ]
+      },
+      {
+        "pattern": "single_minus99",
+        "scale": 0.5,
+        "pdfium_text": "ABCDE",
+        "mupdf_text": "ABCDE",
+        "origins": [
+          50.0,
+          55.98999786376953,
+          60.98999786376953,
+          65.98999786376953,
+          70.98999786376953
+        ],
+        "objects": 1,
+        "lines_spans": [
+          1,
+          1
+        ]
+      },
+      {
+        "pattern": "single_minus100",
+        "scale": 0.5,
+        "pdfium_text": "A BCDE",
+        "mupdf_text": "ABCDE",
+        "origins": [
+          50.0,
+          56.0,
+          56.0,
+          61.0,
+          66.0,
+          71.0
+        ],
+        "objects": 1,
+        "lines_spans": [
+          1,
+          1
+        ]
+      },
+      {
+        "pattern": "single_minus101",
+        "scale": 0.5,
+        "pdfium_text": "A BCDE",
+        "mupdf_text": "ABCDE",
+        "origins": [
+          50.0,
+          56.01000213623047,
+          56.01000213623047,
+          61.01000213623047,
+          66.01000213623047,
+          71.01000213623047
+        ],
+        "objects": 1,
+        "lines_spans": [
+          1,
+          1
+        ]
+      },
+      {
+        "pattern": "each_minus99",
+        "scale": 0.5,
+        "pdfium_text": "ABCDE",
+        "mupdf_text": "ABCDE",
+        "origins": [
+          50.0,
+          55.98999786376953,
+          61.97999954223633,
+          67.97000122070312,
+          73.95999908447266
+        ],
+        "objects": 1,
+        "lines_spans": [
+          1,
+          1
+        ]
+      },
+      {
+        "pattern": "double_minus99",
+        "scale": 0.5,
+        "pdfium_text": "A BCDE",
+        "mupdf_text": "ABCDE",
+        "origins": [
+          50.0,
+          56.97999954223633,
+          56.97999954223633,
+          61.97999954223633,
+          66.97999572753906,
+          71.97999572753906
+        ],
+        "objects": 1,
+        "lines_spans": [
+          1,
+          1
+        ]
+      },
+      {
+        "pattern": "bounded_targets",
+        "scale": 0.5,
+        "pdfium_text": "ABCDE",
+        "mupdf_text": "ABCDE",
+        "origins": [
+          50.0,
+          55.400001525878906,
+          59.599998474121094,
+          65.4000015258789,
+          70.0
+        ],
+        "objects": 1,
+        "lines_spans": [
+          1,
+          1
+        ]
+      }
+    ],
+    "manual_drag_verified": false,
+    "scan_geometry_verified": false
+  }
+}

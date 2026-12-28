@@ -1,0 +1,1910 @@
+{
+  "date": "2026-11-23",
+  "base_commit": "bb37261fa8a55add626077cdee6be3b9ea3d313a",
+  "scope": "Actual native OCR/injector outputs; 61 page checks including 50 scanned Roskin pages; no packaged desktop drag acceptance",
+  "checks": {
+    "new_flutter_tests": 6,
+    "focused_flutter_tests_passed": 10,
+    "python_regression_tests_passed": 2,
+    "core_tests": {
+      "passed": 376,
+      "skipped": 41,
+      "failed": 5,
+      "failures": "existing Windows icacls and private layout/golden fixture failures"
+    },
+    "app_tests": {
+      "passed": 145,
+      "skipped": 12,
+      "failed": 0
+    },
+    "core_analyze_issues": 0,
+    "app_analyze_issues": 0,
+    "native_core_passed": true
+  },
+  "results": {
+    "F1": {
+      "verified": true,
+      "errors": [],
+      "pages": [
+        {
+          "page": 0,
+          "mupdf_literal_text_equal": true,
+          "lines_spans_before": [
+            40,
+            40
+          ],
+          "lines_spans_after": [
+            40,
+            40
+          ],
+          "line_edge_max_delta_pt": 0,
+          "baseline_max_delta_pt": 0,
+          "pdfium_literal_text_equal": true,
+          "pdfium_chars_before": 1749,
+          "pdfium_chars_after": 1749,
+          "text_objects_before_after": [
+            40,
+            40
+          ],
+          "pdfium_baseline_max_delta_pt": 0,
+          "Tf_max_delta_pt": 0
+        }
+      ],
+      "pixels_equal_at_200dpi": true,
+      "embedded_fonts": [
+        {
+          "name": "/OCRPDFText",
+          "bytes": 9472,
+          "glyphs": 187
+        }
+      ],
+      "embedded_font_bytes": 9472,
+      "pdfium_version": "159.0.8149.0@sourcebuild-toolchained",
+      "desktop_drag_verified": false,
+      "spacing_profile_lines": {},
+      "ocr_text_and_boxes_unchanged": true,
+      "candidate_sha256": "41e4b52bfd52ab9d5b07129208b8312fcda49768d6626dcf73c174dfc2a1bf2d",
+      "baseline_sha256": "ceaa82b61a50e6d2568838c0fe6eea76174b547a3ea2d010d70a4d7163256d63",
+      "scan_sha256": "cf12d8b4ac3869b430315fed31c6e44c0fa2a6b71e46bc1dfb11b35e0c50f410",
+      "score": {
+        "before": {
+          "stdout": "fakebook F1: 匹配行=42/42 行=40 span=40 文本长=1711\n  逐字误差(pt): 中位=0.19 p90=0.28 行首=0.10 行尾=0.29 n=1673\n",
+          "metric": "absolute character bbox left, normalized text-coordinate indices",
+          "median_pt": 0.19,
+          "p90_pt": 0.28,
+          "head_pt": 0.1,
+          "tail_pt": 0.29
+        },
+        "after": {
+          "stdout": "fakebook F1: 匹配行=42/42 行=40 span=40 文本长=1711\n  逐字误差(pt): 中位=0.19 p90=0.28 行首=0.10 行尾=0.29 n=1673\n",
+          "metric": "absolute character bbox left, normalized text-coordinate indices",
+          "median_pt": 0.19,
+          "p90_pt": 0.28,
+          "head_pt": 0.1,
+          "tail_pt": 0.29
+        }
+      }
+    },
+    "F2": {
+      "verified": true,
+      "errors": [],
+      "pages": [
+        {
+          "page": 0,
+          "mupdf_literal_text_equal": true,
+          "lines_spans_before": [
+            80,
+            80
+          ],
+          "lines_spans_after": [
+            80,
+            80
+          ],
+          "line_edge_max_delta_pt": 0,
+          "baseline_max_delta_pt": 0,
+          "pdfium_literal_text_equal": true,
+          "pdfium_chars_before": 1634,
+          "pdfium_chars_after": 1634,
+          "text_objects_before_after": [
+            80,
+            80
+          ],
+          "pdfium_baseline_max_delta_pt": 0,
+          "Tf_max_delta_pt": 0
+        }
+      ],
+      "pixels_equal_at_200dpi": true,
+      "embedded_fonts": [
+        {
+          "name": "/OCRPDFText",
+          "bytes": 9328,
+          "glyphs": 184
+        }
+      ],
+      "embedded_font_bytes": 9328,
+      "pdfium_version": "159.0.8149.0@sourcebuild-toolchained",
+      "desktop_drag_verified": false,
+      "spacing_profile_lines": {},
+      "ocr_text_and_boxes_unchanged": true,
+      "candidate_sha256": "47405b505e38676ac90db39fb378cd4e50e0705f25a73c78f15224e20a8491e2",
+      "baseline_sha256": "06f1277bd489912514f00821a0de8188d0a38bcd43b53db49e7c9903b4421944",
+      "scan_sha256": "0c6d921650b180e5c84a56a079439c0aa7cb29066b45c49fdd7a06b025b25349",
+      "score": {
+        "before": {
+          "stdout": "fakebook F2: 匹配行=84/84 行=80 span=80 文本长=1556\n  逐字误差(pt): 中位=0.22 p90=0.34 行首=0.18 行尾=0.28 n=1480\n",
+          "metric": "absolute character bbox left, normalized text-coordinate indices",
+          "median_pt": 0.22,
+          "p90_pt": 0.34,
+          "head_pt": 0.18,
+          "tail_pt": 0.28
+        },
+        "after": {
+          "stdout": "fakebook F2: 匹配行=84/84 行=80 span=80 文本长=1556\n  逐字误差(pt): 中位=0.22 p90=0.34 行首=0.18 行尾=0.28 n=1480\n",
+          "metric": "absolute character bbox left, normalized text-coordinate indices",
+          "median_pt": 0.22,
+          "p90_pt": 0.34,
+          "head_pt": 0.18,
+          "tail_pt": 0.28
+        }
+      }
+    },
+    "F8b": {
+      "verified": true,
+      "errors": [],
+      "pages": [
+        {
+          "page": 0,
+          "mupdf_literal_text_equal": true,
+          "lines_spans_before": [
+            42,
+            43
+          ],
+          "lines_spans_after": [
+            42,
+            43
+          ],
+          "line_edge_max_delta_pt": 0,
+          "baseline_max_delta_pt": 0,
+          "pdfium_literal_text_equal": true,
+          "pdfium_chars_before": 1505,
+          "pdfium_chars_after": 1505,
+          "text_objects_before_after": [
+            43,
+            43
+          ],
+          "pdfium_baseline_max_delta_pt": 0,
+          "Tf_max_delta_pt": 0
+        }
+      ],
+      "pixels_equal_at_200dpi": true,
+      "embedded_fonts": [
+        {
+          "name": "/OCRPDFText",
+          "bytes": 9568,
+          "glyphs": 189
+        }
+      ],
+      "embedded_font_bytes": 9568,
+      "pdfium_version": "159.0.8149.0@sourcebuild-toolchained",
+      "desktop_drag_verified": false,
+      "spacing_profile_lines": {},
+      "ocr_text_and_boxes_unchanged": true,
+      "candidate_sha256": "dd17c504e448184c2d602b06aaa2f66ebd734e882bfe3238f3ac8c57fc4f109d",
+      "baseline_sha256": "22fd9998885680ea853e223ce85728200d0b9aae2ba769012d07b7b746f9fd07",
+      "scan_sha256": "da650d80d2dcd42b1f2c1c2bb1057d4604333bccec8c011e9275f0992e2fa073",
+      "score": {
+        "before": {
+          "stdout": "fakebook F8b: 匹配行=44/44 行=42 span=43 文本长=1466\n  逐字误差(pt): 中位=0.22 p90=0.70 行首=0.13 行尾=0.34 n=1416\n",
+          "metric": "absolute character bbox left, normalized text-coordinate indices",
+          "median_pt": 0.22,
+          "p90_pt": 0.7,
+          "head_pt": 0.13,
+          "tail_pt": 0.34
+        },
+        "after": {
+          "stdout": "fakebook F8b: 匹配行=44/44 行=42 span=43 文本长=1466\n  逐字误差(pt): 中位=0.22 p90=0.70 行首=0.13 行尾=0.34 n=1416\n",
+          "metric": "absolute character bbox left, normalized text-coordinate indices",
+          "median_pt": 0.22,
+          "p90_pt": 0.7,
+          "head_pt": 0.13,
+          "tail_pt": 0.34
+        }
+      }
+    },
+    "S1": {
+      "verified": true,
+      "errors": [],
+      "pages": [
+        {
+          "page": 0,
+          "mupdf_literal_text_equal": true,
+          "lines_spans_before": [
+            58,
+            60
+          ],
+          "lines_spans_after": [
+            58,
+            60
+          ],
+          "line_edge_max_delta_pt": 0,
+          "baseline_max_delta_pt": 0,
+          "pdfium_literal_text_equal": true,
+          "pdfium_chars_before": 1881,
+          "pdfium_chars_after": 1881,
+          "text_objects_before_after": [
+            60,
+            60
+          ],
+          "pdfium_baseline_max_delta_pt": 0,
+          "Tf_max_delta_pt": 0
+        }
+      ],
+      "pixels_equal_at_200dpi": true,
+      "embedded_fonts": [
+        {
+          "name": "/OCRPDFText",
+          "bytes": 9328,
+          "glyphs": 184
+        }
+      ],
+      "embedded_font_bytes": 9328,
+      "pdfium_version": "159.0.8149.0@sourcebuild-toolchained",
+      "desktop_drag_verified": false,
+      "spacing_profile_lines": {},
+      "ocr_text_and_boxes_unchanged": true,
+      "candidate_sha256": "e2de2524af49daea7b23c10d5605edd351d820167bd63accdbbe44699e043c90",
+      "baseline_sha256": "42915c2a7a44aefe6871b797def6688ca986c22b0e640cbc55b084e4e2400cb8",
+      "scan_sha256": "23ca6fa114d5ed211e8736a3ac26c2250ce352b0aeff7519b2309188272b26ab",
+      "score": {
+        "before": {
+          "stdout": "fakebook S1: 匹配行=84/84 行=58 span=60 文本长=1838\n  逐字误差(pt): 中位=0.46 p90=10.62 行首=0.32 行尾=0.69 n=1718\n",
+          "metric": "absolute character bbox left, normalized text-coordinate indices",
+          "median_pt": 0.46,
+          "p90_pt": 10.62,
+          "head_pt": 0.32,
+          "tail_pt": 0.69
+        },
+        "after": {
+          "stdout": "fakebook S1: 匹配行=84/84 行=58 span=60 文本长=1838\n  逐字误差(pt): 中位=0.46 p90=10.62 行首=0.32 行尾=0.69 n=1718\n",
+          "metric": "absolute character bbox left, normalized text-coordinate indices",
+          "median_pt": 0.46,
+          "p90_pt": 10.62,
+          "head_pt": 0.32,
+          "tail_pt": 0.69
+        }
+      }
+    },
+    "PADZH": {
+      "verified": true,
+      "errors": [],
+      "pages": [
+        {
+          "page": 0,
+          "mupdf_literal_text_equal": true,
+          "lines_spans_before": [
+            8,
+            8
+          ],
+          "lines_spans_after": [
+            8,
+            8
+          ],
+          "line_edge_max_delta_pt": 0,
+          "baseline_max_delta_pt": 0,
+          "pdfium_literal_text_equal": true,
+          "pdfium_chars_before": 239,
+          "pdfium_chars_after": 239,
+          "text_objects_before_after": [
+            8,
+            8
+          ],
+          "pdfium_baseline_max_delta_pt": 0,
+          "Tf_max_delta_pt": 0
+        }
+      ],
+      "pixels_equal_at_200dpi": true,
+      "embedded_fonts": [
+        {
+          "name": "/OCRPDFText",
+          "bytes": 7456,
+          "glyphs": 145
+        }
+      ],
+      "embedded_font_bytes": 7456,
+      "pdfium_version": "159.0.8149.0@sourcebuild-toolchained",
+      "desktop_drag_verified": false,
+      "spacing_profile_lines": {},
+      "ocr_text_and_boxes_unchanged": true,
+      "candidate_sha256": "0db70faa1c465415e02501d76b29a9ad3f9e34d6698808778bfb153b50755874",
+      "baseline_sha256": "57e45ca5880b5e45e7e16e0e51e0523b6e914ac767084a7b0be2b78c1ed9e0f4",
+      "scan_sha256": "7c093b6ec803fa4891576237edad7504c0267190432b4ac58242de61c94f6ab2",
+      "score": {
+        "before": {
+          "stdout": "fakebook PADZH: 匹配行=8/8 行=8 span=8 文本长=233\n  逐字误差(pt): 中位=0.14 p90=0.29 行首=0.02 行尾=0.31 n=225\n",
+          "metric": "absolute character bbox left, normalized text-coordinate indices",
+          "median_pt": 0.14,
+          "p90_pt": 0.29,
+          "head_pt": 0.02,
+          "tail_pt": 0.31
+        },
+        "after": {
+          "stdout": "fakebook PADZH: 匹配行=8/8 行=8 span=8 文本长=233\n  逐字误差(pt): 中位=0.14 p90=0.29 行首=0.02 行尾=0.31 n=225\n",
+          "metric": "absolute character bbox left, normalized text-coordinate indices",
+          "median_pt": 0.14,
+          "p90_pt": 0.29,
+          "head_pt": 0.02,
+          "tail_pt": 0.31
+        }
+      }
+    },
+    "PADEN": {
+      "verified": true,
+      "errors": [],
+      "pages": [
+        {
+          "page": 0,
+          "mupdf_literal_text_equal": true,
+          "lines_spans_before": [
+            8,
+            8
+          ],
+          "lines_spans_after": [
+            8,
+            8
+          ],
+          "line_edge_max_delta_pt": 0.00067138671875,
+          "baseline_max_delta_pt": 0,
+          "pdfium_literal_text_equal": true,
+          "pdfium_chars_before": 584,
+          "pdfium_chars_after": 584,
+          "text_objects_before_after": [
+            8,
+            8
+          ],
+          "pdfium_baseline_max_delta_pt": 0,
+          "Tf_max_delta_pt": 0
+        }
+      ],
+      "pixels_equal_at_200dpi": true,
+      "embedded_fonts": [
+        {
+          "name": "/OCRPDFText",
+          "bytes": 1936,
+          "glyphs": 30
+        },
+        {
+          "name": "/OCRPDFText-sans",
+          "bytes": 1944,
+          "glyphs": 30
+        }
+      ],
+      "embedded_font_bytes": 3880,
+      "pdfium_version": "159.0.8149.0@sourcebuild-toolchained",
+      "desktop_drag_verified": false,
+      "spacing_profile_lines": {
+        "sans": 8
+      },
+      "ocr_text_and_boxes_unchanged": true,
+      "candidate_sha256": "34a311efbf57c83f66a6de759062bd538d32e7ca1b1e5d79a9bd7d399c9b15b2",
+      "baseline_sha256": "0780a38cdaddf4de23ca6a89126c4212f75059de1a240155afd1ff2fa44eb99b",
+      "scan_sha256": "273cb1963bed7762929e416891234e11abf813308663ba5b98f1f5d26fa43ff7",
+      "score": {
+        "before": {
+          "stdout": "fakebook PADEN: 匹配行=8/8 行=8 span=8 文本长=578\n  逐字误差(pt): 中位=4.84 p90=10.02 行首=3.38 行尾=2.85 n=497\n",
+          "metric": "absolute character bbox left, normalized text-coordinate indices",
+          "median_pt": 4.84,
+          "p90_pt": 10.02,
+          "head_pt": 3.38,
+          "tail_pt": 2.85
+        },
+        "after": {
+          "stdout": "fakebook PADEN: 匹配行=8/8 行=8 span=8 文本长=578\n  逐字误差(pt): 中位=0.66 p90=1.52 行首=0.86 行尾=1.58 n=497\n",
+          "metric": "absolute character bbox left, normalized text-coordinate indices",
+          "median_pt": 0.66,
+          "p90_pt": 1.52,
+          "head_pt": 0.86,
+          "tail_pt": 1.58
+        }
+      }
+    },
+    "ROSKIN2": {
+      "verified": true,
+      "errors": [],
+      "pages": [
+        {
+          "page": 0,
+          "mupdf_literal_text_equal": true,
+          "lines_spans_before": [
+            88,
+            89
+          ],
+          "lines_spans_after": [
+            88,
+            89
+          ],
+          "line_edge_max_delta_pt": 0.00091552734375,
+          "baseline_max_delta_pt": 0,
+          "pdfium_literal_text_equal": true,
+          "pdfium_chars_before": 3997,
+          "pdfium_chars_after": 3997,
+          "text_objects_before_after": [
+            89,
+            89
+          ],
+          "pdfium_baseline_max_delta_pt": 0,
+          "Tf_max_delta_pt": 0
+        },
+        {
+          "page": 1,
+          "mupdf_literal_text_equal": true,
+          "lines_spans_before": [
+            27,
+            35
+          ],
+          "lines_spans_after": [
+            27,
+            35
+          ],
+          "line_edge_max_delta_pt": 0.000640869140625,
+          "baseline_max_delta_pt": 0,
+          "pdfium_literal_text_equal": true,
+          "pdfium_chars_before": 1486,
+          "pdfium_chars_after": 1486,
+          "text_objects_before_after": [
+            34,
+            34
+          ],
+          "pdfium_baseline_max_delta_pt": 0,
+          "Tf_max_delta_pt": 0
+        }
+      ],
+      "pixels_equal_at_200dpi": true,
+      "embedded_fonts": [
+        {
+          "name": "/OCRPDFText",
+          "bytes": 3960,
+          "glyphs": 73
+        },
+        {
+          "name": "/OCRPDFText-serif",
+          "bytes": 3620,
+          "glyphs": 65
+        }
+      ],
+      "embedded_font_bytes": 7580,
+      "pdfium_version": "159.0.8149.0@sourcebuild-toolchained",
+      "desktop_drag_verified": false,
+      "spacing_profile_lines": {
+        "serif": 55
+      },
+      "ocr_text_and_boxes_unchanged": true,
+      "candidate_sha256": "e092ca0f89afd80aaa5b56a922eba918ed9c03d2a6879111988d1a9f3b7dcb75",
+      "baseline_sha256": "2fa970154d53ffe917a4b0359135461ea916a64cedfb11d13fa997ed096bdff2",
+      "scan_sha256": "41d6ee960b24b5ab4ed3fda4452a77162421963d121f47564483b425e6c85284",
+      "score": {
+        "before": {
+          "stdout": "english: 行=100\n  逐字误差(pt): 中位=2.18 p90=5.80 行首=1.66 行尾=1.51\n",
+          "metric": "absolute character bbox left, normalized text-coordinate indices",
+          "median_pt": 2.18,
+          "p90_pt": 5.8,
+          "head_pt": 1.66,
+          "tail_pt": 1.51
+        },
+        "after": {
+          "stdout": "english: 行=100\n  逐字误差(pt): 中位=1.28 p90=4.45 行首=1.01 行尾=1.48\n",
+          "metric": "absolute character bbox left, normalized text-coordinate indices",
+          "median_pt": 1.28,
+          "p90_pt": 4.45,
+          "head_pt": 1.01,
+          "tail_pt": 1.48
+        }
+      }
+    },
+    "LATIN_SERIF": {
+      "verified": true,
+      "errors": [],
+      "pages": [
+        {
+          "page": 0,
+          "mupdf_literal_text_equal": true,
+          "lines_spans_before": [
+            6,
+            6
+          ],
+          "lines_spans_after": [
+            6,
+            6
+          ],
+          "line_edge_max_delta_pt": 0.00042724609375,
+          "baseline_max_delta_pt": 0,
+          "pdfium_literal_text_equal": true,
+          "pdfium_chars_before": 366,
+          "pdfium_chars_after": 366,
+          "text_objects_before_after": [
+            6,
+            6
+          ],
+          "pdfium_baseline_max_delta_pt": 0,
+          "Tf_max_delta_pt": 0
+        }
+      ],
+      "pixels_equal_at_200dpi": true,
+      "embedded_fonts": [
+        {
+          "name": "/OCRPDFText",
+          "bytes": 1984,
+          "glyphs": 31
+        },
+        {
+          "name": "/OCRPDFText-serif",
+          "bytes": 1996,
+          "glyphs": 31
+        }
+      ],
+      "embedded_font_bytes": 3980,
+      "pdfium_version": "159.0.8149.0@sourcebuild-toolchained",
+      "desktop_drag_verified": false,
+      "spacing_profile_lines": {
+        "serif": 6
+      },
+      "ocr_text_and_boxes_unchanged": true,
+      "candidate_sha256": "d1b7af2ef08c97c6dcce7bde301e32c268663ca0ab4226997036801eaab27ef4",
+      "baseline_sha256": "96f2dab8dd5fd433388525a1a69d4133503d73a699059177de92e2da196404ae",
+      "scan_sha256": "d59782f0a4db71e9a47bcd7e762049a0cfbfc625eaa6947f2a9c3a160522954c",
+      "score": {
+        "before": {
+          "stdout": "fakebook SERIF: 匹配行=6/6 行=6 span=6 文本长=362\n  逐字误差(pt): 中位=4.25 p90=9.83 行首=3.79 行尾=1.08 n=303\n",
+          "metric": "absolute character bbox left, normalized text-coordinate indices",
+          "median_pt": 4.25,
+          "p90_pt": 9.83,
+          "head_pt": 3.79,
+          "tail_pt": 1.08
+        },
+        "after": {
+          "stdout": "fakebook SERIF: 匹配行=6/6 行=6 span=6 文本长=362\n  逐字误差(pt): 中位=0.69 p90=1.36 行首=1.11 行尾=1.29 n=303\n",
+          "metric": "absolute character bbox left, normalized text-coordinate indices",
+          "median_pt": 0.69,
+          "p90_pt": 1.36,
+          "head_pt": 1.11,
+          "tail_pt": 1.29
+        }
+      }
+    },
+    "LATIN_SANS": {
+      "verified": true,
+      "errors": [],
+      "pages": [
+        {
+          "page": 0,
+          "mupdf_literal_text_equal": true,
+          "lines_spans_before": [
+            6,
+            6
+          ],
+          "lines_spans_after": [
+            6,
+            6
+          ],
+          "line_edge_max_delta_pt": 0.000457763671875,
+          "baseline_max_delta_pt": 0,
+          "pdfium_literal_text_equal": true,
+          "pdfium_chars_before": 366,
+          "pdfium_chars_after": 366,
+          "text_objects_before_after": [
+            6,
+            6
+          ],
+          "pdfium_baseline_max_delta_pt": 0,
+          "Tf_max_delta_pt": 0
+        }
+      ],
+      "pixels_equal_at_200dpi": true,
+      "embedded_fonts": [
+        {
+          "name": "/OCRPDFText",
+          "bytes": 1984,
+          "glyphs": 31
+        },
+        {
+          "name": "/OCRPDFText-sans",
+          "bytes": 1992,
+          "glyphs": 31
+        }
+      ],
+      "embedded_font_bytes": 3976,
+      "pdfium_version": "159.0.8149.0@sourcebuild-toolchained",
+      "desktop_drag_verified": false,
+      "spacing_profile_lines": {
+        "sans": 6
+      },
+      "ocr_text_and_boxes_unchanged": true,
+      "candidate_sha256": "4edee003d0067f14bb8874b6cab63bebb83996adb9438d2292fff1eeecbb225d",
+      "baseline_sha256": "9ef5dd82904817b992096fcdde479513112b46c2759e1f44dde70551755523a1",
+      "scan_sha256": "0876ee83740ccfd89c2efad9d88d95ff55a9c262ebf5f438cd00f5ff5561aad3",
+      "score": {
+        "before": {
+          "stdout": "fakebook SANS: 匹配行=6/6 行=6 span=6 文本长=362\n  逐字误差(pt): 中位=4.37 p90=9.75 行首=2.29 行尾=2.07 n=303\n",
+          "metric": "absolute character bbox left, normalized text-coordinate indices",
+          "median_pt": 4.37,
+          "p90_pt": 9.75,
+          "head_pt": 2.29,
+          "tail_pt": 2.07
+        },
+        "after": {
+          "stdout": "fakebook SANS: 匹配行=6/6 行=6 span=6 文本长=362\n  逐字误差(pt): 中位=0.62 p90=1.15 行首=0.93 行尾=1.15 n=303\n",
+          "metric": "absolute character bbox left, normalized text-coordinate indices",
+          "median_pt": 0.62,
+          "p90_pt": 1.15,
+          "head_pt": 0.93,
+          "tail_pt": 1.15
+        }
+      }
+    },
+    "LATIN_MONO": {
+      "verified": true,
+      "errors": [],
+      "pages": [
+        {
+          "page": 0,
+          "mupdf_literal_text_equal": true,
+          "lines_spans_before": [
+            6,
+            6
+          ],
+          "lines_spans_after": [
+            6,
+            6
+          ],
+          "line_edge_max_delta_pt": 0,
+          "baseline_max_delta_pt": 0,
+          "pdfium_literal_text_equal": true,
+          "pdfium_chars_before": 366,
+          "pdfium_chars_after": 366,
+          "text_objects_before_after": [
+            6,
+            6
+          ],
+          "pdfium_baseline_max_delta_pt": 0,
+          "Tf_max_delta_pt": 0
+        }
+      ],
+      "pixels_equal_at_200dpi": true,
+      "embedded_fonts": [
+        {
+          "name": "/OCRPDFText",
+          "bytes": 1984,
+          "glyphs": 31
+        }
+      ],
+      "embedded_font_bytes": 1984,
+      "pdfium_version": "159.0.8149.0@sourcebuild-toolchained",
+      "desktop_drag_verified": false,
+      "spacing_profile_lines": {},
+      "ocr_text_and_boxes_unchanged": true,
+      "candidate_sha256": "9c7e13f3c5418924d5e6fd03c52f9c3a8af9f4a5fd3f0cfc093ac2042c0f3fcb",
+      "baseline_sha256": "920b125e90c5edd187c5c7e6edeb1936d13be01b39ce54888126db5f09900d30",
+      "scan_sha256": "3f20995f21c2443f1272620f91e2eee8bb231377c9343fc24042c624bf0763cd",
+      "score": {
+        "before": {
+          "stdout": "fakebook MONO: 匹配行=6/6 行=6 span=6 文本长=362\n  逐字误差(pt): 中位=0.55 p90=1.12 行首=1.12 行尾=0.69 n=303\n",
+          "metric": "absolute character bbox left, normalized text-coordinate indices",
+          "median_pt": 0.55,
+          "p90_pt": 1.12,
+          "head_pt": 1.12,
+          "tail_pt": 0.69
+        },
+        "after": {
+          "stdout": "fakebook MONO: 匹配行=6/6 行=6 span=6 文本长=362\n  逐字误差(pt): 中位=0.55 p90=1.12 行首=1.12 行尾=0.69 n=303\n",
+          "metric": "absolute character bbox left, normalized text-coordinate indices",
+          "median_pt": 0.55,
+          "p90_pt": 1.12,
+          "head_pt": 1.12,
+          "tail_pt": 0.69
+        }
+      }
+    },
+    "ROSKIN50": {
+      "verified": true,
+      "errors": [],
+      "pages": [
+        {
+          "page": 0,
+          "mupdf_literal_text_equal": true,
+          "lines_spans_before": [
+            88,
+            89
+          ],
+          "lines_spans_after": [
+            88,
+            89
+          ],
+          "line_edge_max_delta_pt": 0.00091552734375,
+          "baseline_max_delta_pt": 0,
+          "pdfium_literal_text_equal": true,
+          "pdfium_chars_before": 3997,
+          "pdfium_chars_after": 3997,
+          "text_objects_before_after": [
+            89,
+            89
+          ],
+          "pdfium_baseline_max_delta_pt": 0,
+          "Tf_max_delta_pt": 0
+        },
+        {
+          "page": 1,
+          "mupdf_literal_text_equal": true,
+          "lines_spans_before": [
+            27,
+            35
+          ],
+          "lines_spans_after": [
+            27,
+            35
+          ],
+          "line_edge_max_delta_pt": 0.000640869140625,
+          "baseline_max_delta_pt": 0,
+          "pdfium_literal_text_equal": true,
+          "pdfium_chars_before": 1486,
+          "pdfium_chars_after": 1486,
+          "text_objects_before_after": [
+            34,
+            34
+          ],
+          "pdfium_baseline_max_delta_pt": 0,
+          "Tf_max_delta_pt": 0
+        },
+        {
+          "page": 2,
+          "mupdf_literal_text_equal": true,
+          "lines_spans_before": [
+            19,
+            19
+          ],
+          "lines_spans_after": [
+            19,
+            19
+          ],
+          "line_edge_max_delta_pt": 0,
+          "baseline_max_delta_pt": 0,
+          "pdfium_literal_text_equal": true,
+          "pdfium_chars_before": 947,
+          "pdfium_chars_after": 947,
+          "text_objects_before_after": [
+            19,
+            19
+          ],
+          "pdfium_baseline_max_delta_pt": 0,
+          "Tf_max_delta_pt": 0
+        },
+        {
+          "page": 3,
+          "mupdf_literal_text_equal": true,
+          "lines_spans_before": [
+            1,
+            1
+          ],
+          "lines_spans_after": [
+            1,
+            1
+          ],
+          "line_edge_max_delta_pt": 0,
+          "baseline_max_delta_pt": 0,
+          "pdfium_literal_text_equal": true,
+          "pdfium_chars_before": 34,
+          "pdfium_chars_after": 34,
+          "text_objects_before_after": [
+            1,
+            1
+          ],
+          "pdfium_baseline_max_delta_pt": 0,
+          "Tf_max_delta_pt": 0
+        },
+        {
+          "page": 4,
+          "mupdf_literal_text_equal": true,
+          "lines_spans_before": [
+            54,
+            54
+          ],
+          "lines_spans_after": [
+            54,
+            54
+          ],
+          "line_edge_max_delta_pt": 0.00103759765625,
+          "baseline_max_delta_pt": 0,
+          "pdfium_literal_text_equal": true,
+          "pdfium_chars_before": 2236,
+          "pdfium_chars_after": 2236,
+          "text_objects_before_after": [
+            54,
+            54
+          ],
+          "pdfium_baseline_max_delta_pt": 0,
+          "Tf_max_delta_pt": 0
+        },
+        {
+          "page": 5,
+          "mupdf_literal_text_equal": true,
+          "lines_spans_before": [
+            1,
+            1
+          ],
+          "lines_spans_after": [
+            1,
+            1
+          ],
+          "line_edge_max_delta_pt": 0,
+          "baseline_max_delta_pt": 0,
+          "pdfium_literal_text_equal": true,
+          "pdfium_chars_before": 34,
+          "pdfium_chars_after": 34,
+          "text_objects_before_after": [
+            1,
+            1
+          ],
+          "pdfium_baseline_max_delta_pt": 0,
+          "Tf_max_delta_pt": 0
+        },
+        {
+          "page": 6,
+          "mupdf_literal_text_equal": true,
+          "lines_spans_before": [
+            5,
+            5
+          ],
+          "lines_spans_after": [
+            5,
+            5
+          ],
+          "line_edge_max_delta_pt": 0,
+          "baseline_max_delta_pt": 0,
+          "pdfium_literal_text_equal": true,
+          "pdfium_chars_before": 161,
+          "pdfium_chars_after": 161,
+          "text_objects_before_after": [
+            5,
+            5
+          ],
+          "pdfium_baseline_max_delta_pt": 0,
+          "Tf_max_delta_pt": 0
+        },
+        {
+          "page": 7,
+          "mupdf_literal_text_equal": true,
+          "lines_spans_before": [
+            61,
+            63
+          ],
+          "lines_spans_after": [
+            61,
+            63
+          ],
+          "line_edge_max_delta_pt": 0.000885009765625,
+          "baseline_max_delta_pt": 0,
+          "pdfium_literal_text_equal": true,
+          "pdfium_chars_before": 2973,
+          "pdfium_chars_after": 2973,
+          "text_objects_before_after": [
+            63,
+            63
+          ],
+          "pdfium_baseline_max_delta_pt": 0,
+          "Tf_max_delta_pt": 0
+        },
+        {
+          "page": 8,
+          "mupdf_literal_text_equal": true,
+          "lines_spans_before": [
+            55,
+            55
+          ],
+          "lines_spans_after": [
+            55,
+            55
+          ],
+          "line_edge_max_delta_pt": 0,
+          "baseline_max_delta_pt": 0,
+          "pdfium_literal_text_equal": true,
+          "pdfium_chars_before": 3189,
+          "pdfium_chars_after": 3189,
+          "text_objects_before_after": [
+            55,
+            55
+          ],
+          "pdfium_baseline_max_delta_pt": 0,
+          "Tf_max_delta_pt": 0
+        },
+        {
+          "page": 9,
+          "mupdf_literal_text_equal": true,
+          "lines_spans_before": [
+            70,
+            70
+          ],
+          "lines_spans_after": [
+            70,
+            70
+          ],
+          "line_edge_max_delta_pt": 0.000701904296875,
+          "baseline_max_delta_pt": 0,
+          "pdfium_literal_text_equal": true,
+          "pdfium_chars_before": 3493,
+          "pdfium_chars_after": 3493,
+          "text_objects_before_after": [
+            70,
+            70
+          ],
+          "pdfium_baseline_max_delta_pt": 0,
+          "Tf_max_delta_pt": 0
+        },
+        {
+          "page": 10,
+          "mupdf_literal_text_equal": true,
+          "lines_spans_before": [
+            72,
+            72
+          ],
+          "lines_spans_after": [
+            72,
+            72
+          ],
+          "line_edge_max_delta_pt": 0.001007080078125,
+          "baseline_max_delta_pt": 0,
+          "pdfium_literal_text_equal": true,
+          "pdfium_chars_before": 3122,
+          "pdfium_chars_after": 3122,
+          "text_objects_before_after": [
+            72,
+            72
+          ],
+          "pdfium_baseline_max_delta_pt": 0,
+          "Tf_max_delta_pt": 0
+        },
+        {
+          "page": 11,
+          "mupdf_literal_text_equal": true,
+          "lines_spans_before": [
+            103,
+            103
+          ],
+          "lines_spans_after": [
+            103,
+            103
+          ],
+          "line_edge_max_delta_pt": 0.000885009765625,
+          "baseline_max_delta_pt": 0,
+          "pdfium_literal_text_equal": true,
+          "pdfium_chars_before": 3144,
+          "pdfium_chars_after": 3144,
+          "text_objects_before_after": [
+            103,
+            103
+          ],
+          "pdfium_baseline_max_delta_pt": 0,
+          "Tf_max_delta_pt": 0
+        },
+        {
+          "page": 12,
+          "mupdf_literal_text_equal": true,
+          "lines_spans_before": [
+            62,
+            63
+          ],
+          "lines_spans_after": [
+            62,
+            63
+          ],
+          "line_edge_max_delta_pt": 0.000732421875,
+          "baseline_max_delta_pt": 0,
+          "pdfium_literal_text_equal": true,
+          "pdfium_chars_before": 3714,
+          "pdfium_chars_after": 3714,
+          "text_objects_before_after": [
+            63,
+            63
+          ],
+          "pdfium_baseline_max_delta_pt": 0,
+          "Tf_max_delta_pt": 0
+        },
+        {
+          "page": 13,
+          "mupdf_literal_text_equal": true,
+          "lines_spans_before": [
+            72,
+            72
+          ],
+          "lines_spans_after": [
+            72,
+            72
+          ],
+          "line_edge_max_delta_pt": 0,
+          "baseline_max_delta_pt": 0,
+          "pdfium_literal_text_equal": true,
+          "pdfium_chars_before": 3469,
+          "pdfium_chars_after": 3469,
+          "text_objects_before_after": [
+            72,
+            72
+          ],
+          "pdfium_baseline_max_delta_pt": 0,
+          "Tf_max_delta_pt": 0
+        },
+        {
+          "page": 14,
+          "mupdf_literal_text_equal": true,
+          "lines_spans_before": [
+            54,
+            54
+          ],
+          "lines_spans_after": [
+            54,
+            54
+          ],
+          "line_edge_max_delta_pt": 0.00067138671875,
+          "baseline_max_delta_pt": 0,
+          "pdfium_literal_text_equal": true,
+          "pdfium_chars_before": 3386,
+          "pdfium_chars_after": 3386,
+          "text_objects_before_after": [
+            54,
+            54
+          ],
+          "pdfium_baseline_max_delta_pt": 0,
+          "Tf_max_delta_pt": 0
+        },
+        {
+          "page": 15,
+          "mupdf_literal_text_equal": true,
+          "lines_spans_before": [
+            123,
+            123
+          ],
+          "lines_spans_after": [
+            123,
+            123
+          ],
+          "line_edge_max_delta_pt": 0,
+          "baseline_max_delta_pt": 0,
+          "pdfium_literal_text_equal": true,
+          "pdfium_chars_before": 2799,
+          "pdfium_chars_after": 2799,
+          "text_objects_before_after": [
+            123,
+            123
+          ],
+          "pdfium_baseline_max_delta_pt": 0,
+          "Tf_max_delta_pt": 0
+        },
+        {
+          "page": 16,
+          "mupdf_literal_text_equal": true,
+          "lines_spans_before": [
+            63,
+            63
+          ],
+          "lines_spans_after": [
+            63,
+            63
+          ],
+          "line_edge_max_delta_pt": 0.000579833984375,
+          "baseline_max_delta_pt": 0,
+          "pdfium_literal_text_equal": true,
+          "pdfium_chars_before": 3796,
+          "pdfium_chars_after": 3796,
+          "text_objects_before_after": [
+            63,
+            63
+          ],
+          "pdfium_baseline_max_delta_pt": 0,
+          "Tf_max_delta_pt": 0
+        },
+        {
+          "page": 17,
+          "mupdf_literal_text_equal": true,
+          "lines_spans_before": [
+            54,
+            54
+          ],
+          "lines_spans_after": [
+            54,
+            54
+          ],
+          "line_edge_max_delta_pt": 0.0006103515625,
+          "baseline_max_delta_pt": 0,
+          "pdfium_literal_text_equal": true,
+          "pdfium_chars_before": 3514,
+          "pdfium_chars_after": 3514,
+          "text_objects_before_after": [
+            54,
+            54
+          ],
+          "pdfium_baseline_max_delta_pt": 0,
+          "Tf_max_delta_pt": 0
+        },
+        {
+          "page": 18,
+          "mupdf_literal_text_equal": true,
+          "lines_spans_before": [
+            62,
+            62
+          ],
+          "lines_spans_after": [
+            62,
+            62
+          ],
+          "line_edge_max_delta_pt": 0.0006103515625,
+          "baseline_max_delta_pt": 0,
+          "pdfium_literal_text_equal": true,
+          "pdfium_chars_before": 3453,
+          "pdfium_chars_after": 3453,
+          "text_objects_before_after": [
+            62,
+            62
+          ],
+          "pdfium_baseline_max_delta_pt": 0,
+          "Tf_max_delta_pt": 0
+        },
+        {
+          "page": 19,
+          "mupdf_literal_text_equal": true,
+          "lines_spans_before": [
+            53,
+            53
+          ],
+          "lines_spans_after": [
+            53,
+            53
+          ],
+          "line_edge_max_delta_pt": 0.000823974609375,
+          "baseline_max_delta_pt": 0,
+          "pdfium_literal_text_equal": true,
+          "pdfium_chars_before": 3246,
+          "pdfium_chars_after": 3246,
+          "text_objects_before_after": [
+            53,
+            53
+          ],
+          "pdfium_baseline_max_delta_pt": 0,
+          "Tf_max_delta_pt": 0
+        },
+        {
+          "page": 20,
+          "mupdf_literal_text_equal": true,
+          "lines_spans_before": [
+            67,
+            70
+          ],
+          "lines_spans_after": [
+            67,
+            70
+          ],
+          "line_edge_max_delta_pt": 0.0008544921875,
+          "baseline_max_delta_pt": 0,
+          "pdfium_literal_text_equal": true,
+          "pdfium_chars_before": 3564,
+          "pdfium_chars_after": 3564,
+          "text_objects_before_after": [
+            69,
+            69
+          ],
+          "pdfium_baseline_max_delta_pt": 0,
+          "Tf_max_delta_pt": 0
+        },
+        {
+          "page": 21,
+          "mupdf_literal_text_equal": true,
+          "lines_spans_before": [
+            41,
+            41
+          ],
+          "lines_spans_after": [
+            41,
+            41
+          ],
+          "line_edge_max_delta_pt": 0.0008544921875,
+          "baseline_max_delta_pt": 0,
+          "pdfium_literal_text_equal": true,
+          "pdfium_chars_before": 3440,
+          "pdfium_chars_after": 3440,
+          "text_objects_before_after": [
+            41,
+            41
+          ],
+          "pdfium_baseline_max_delta_pt": 0,
+          "Tf_max_delta_pt": 0
+        },
+        {
+          "page": 22,
+          "mupdf_literal_text_equal": true,
+          "lines_spans_before": [
+            58,
+            58
+          ],
+          "lines_spans_after": [
+            58,
+            58
+          ],
+          "line_edge_max_delta_pt": 0.000762939453125,
+          "baseline_max_delta_pt": 0,
+          "pdfium_literal_text_equal": true,
+          "pdfium_chars_before": 2880,
+          "pdfium_chars_after": 2880,
+          "text_objects_before_after": [
+            58,
+            58
+          ],
+          "pdfium_baseline_max_delta_pt": 0,
+          "Tf_max_delta_pt": 0
+        },
+        {
+          "page": 23,
+          "mupdf_literal_text_equal": true,
+          "lines_spans_before": [
+            83,
+            83
+          ],
+          "lines_spans_after": [
+            83,
+            83
+          ],
+          "line_edge_max_delta_pt": 0.0008544921875,
+          "baseline_max_delta_pt": 0,
+          "pdfium_literal_text_equal": true,
+          "pdfium_chars_before": 3866,
+          "pdfium_chars_after": 3866,
+          "text_objects_before_after": [
+            83,
+            83
+          ],
+          "pdfium_baseline_max_delta_pt": 0,
+          "Tf_max_delta_pt": 0
+        },
+        {
+          "page": 24,
+          "mupdf_literal_text_equal": true,
+          "lines_spans_before": [
+            52,
+            52
+          ],
+          "lines_spans_after": [
+            52,
+            52
+          ],
+          "line_edge_max_delta_pt": 0.00067138671875,
+          "baseline_max_delta_pt": 0,
+          "pdfium_literal_text_equal": true,
+          "pdfium_chars_before": 3427,
+          "pdfium_chars_after": 3427,
+          "text_objects_before_after": [
+            52,
+            52
+          ],
+          "pdfium_baseline_max_delta_pt": 0,
+          "Tf_max_delta_pt": 0
+        },
+        {
+          "page": 25,
+          "mupdf_literal_text_equal": true,
+          "lines_spans_before": [
+            63,
+            63
+          ],
+          "lines_spans_after": [
+            63,
+            63
+          ],
+          "line_edge_max_delta_pt": 0,
+          "baseline_max_delta_pt": 0,
+          "pdfium_literal_text_equal": true,
+          "pdfium_chars_before": 3371,
+          "pdfium_chars_after": 3371,
+          "text_objects_before_after": [
+            63,
+            63
+          ],
+          "pdfium_baseline_max_delta_pt": 0,
+          "Tf_max_delta_pt": 0
+        },
+        {
+          "page": 26,
+          "mupdf_literal_text_equal": true,
+          "lines_spans_before": [
+            59,
+            61
+          ],
+          "lines_spans_after": [
+            59,
+            61
+          ],
+          "line_edge_max_delta_pt": 0,
+          "baseline_max_delta_pt": 0,
+          "pdfium_literal_text_equal": true,
+          "pdfium_chars_before": 3336,
+          "pdfium_chars_after": 3336,
+          "text_objects_before_after": [
+            61,
+            61
+          ],
+          "pdfium_baseline_max_delta_pt": 0,
+          "Tf_max_delta_pt": 0
+        },
+        {
+          "page": 27,
+          "mupdf_literal_text_equal": true,
+          "lines_spans_before": [
+            76,
+            76
+          ],
+          "lines_spans_after": [
+            76,
+            76
+          ],
+          "line_edge_max_delta_pt": 0.000946044921875,
+          "baseline_max_delta_pt": 0,
+          "pdfium_literal_text_equal": true,
+          "pdfium_chars_before": 3613,
+          "pdfium_chars_after": 3613,
+          "text_objects_before_after": [
+            76,
+            76
+          ],
+          "pdfium_baseline_max_delta_pt": 0,
+          "Tf_max_delta_pt": 0
+        },
+        {
+          "page": 28,
+          "mupdf_literal_text_equal": true,
+          "lines_spans_before": [
+            90,
+            90
+          ],
+          "lines_spans_after": [
+            90,
+            90
+          ],
+          "line_edge_max_delta_pt": 0.000762939453125,
+          "baseline_max_delta_pt": 0,
+          "pdfium_literal_text_equal": true,
+          "pdfium_chars_before": 2353,
+          "pdfium_chars_after": 2353,
+          "text_objects_before_after": [
+            90,
+            90
+          ],
+          "pdfium_baseline_max_delta_pt": 0,
+          "Tf_max_delta_pt": 0
+        },
+        {
+          "page": 29,
+          "mupdf_literal_text_equal": true,
+          "lines_spans_before": [
+            32,
+            32
+          ],
+          "lines_spans_after": [
+            32,
+            32
+          ],
+          "line_edge_max_delta_pt": 0.00067138671875,
+          "baseline_max_delta_pt": 0,
+          "pdfium_literal_text_equal": true,
+          "pdfium_chars_before": 1284,
+          "pdfium_chars_after": 1284,
+          "text_objects_before_after": [
+            32,
+            32
+          ],
+          "pdfium_baseline_max_delta_pt": 0,
+          "Tf_max_delta_pt": 0
+        },
+        {
+          "page": 30,
+          "mupdf_literal_text_equal": true,
+          "lines_spans_before": [
+            4,
+            4
+          ],
+          "lines_spans_after": [
+            4,
+            4
+          ],
+          "line_edge_max_delta_pt": 0,
+          "baseline_max_delta_pt": 0,
+          "pdfium_literal_text_equal": true,
+          "pdfium_chars_before": 85,
+          "pdfium_chars_after": 85,
+          "text_objects_before_after": [
+            4,
+            4
+          ],
+          "pdfium_baseline_max_delta_pt": 0,
+          "Tf_max_delta_pt": 0
+        },
+        {
+          "page": 31,
+          "mupdf_literal_text_equal": true,
+          "lines_spans_before": [
+            43,
+            45
+          ],
+          "lines_spans_after": [
+            43,
+            45
+          ],
+          "line_edge_max_delta_pt": 0,
+          "baseline_max_delta_pt": 0,
+          "pdfium_literal_text_equal": true,
+          "pdfium_chars_before": 2962,
+          "pdfium_chars_after": 2962,
+          "text_objects_before_after": [
+            45,
+            45
+          ],
+          "pdfium_baseline_max_delta_pt": 0,
+          "Tf_max_delta_pt": 0
+        },
+        {
+          "page": 32,
+          "mupdf_literal_text_equal": true,
+          "lines_spans_before": [
+            56,
+            56
+          ],
+          "lines_spans_after": [
+            56,
+            56
+          ],
+          "line_edge_max_delta_pt": 0.0006103515625,
+          "baseline_max_delta_pt": 0,
+          "pdfium_literal_text_equal": true,
+          "pdfium_chars_before": 3492,
+          "pdfium_chars_after": 3492,
+          "text_objects_before_after": [
+            56,
+            56
+          ],
+          "pdfium_baseline_max_delta_pt": 0,
+          "Tf_max_delta_pt": 0
+        },
+        {
+          "page": 33,
+          "mupdf_literal_text_equal": true,
+          "lines_spans_before": [
+            26,
+            27
+          ],
+          "lines_spans_after": [
+            26,
+            27
+          ],
+          "line_edge_max_delta_pt": 0,
+          "baseline_max_delta_pt": 0,
+          "pdfium_literal_text_equal": true,
+          "pdfium_chars_before": 286,
+          "pdfium_chars_after": 286,
+          "text_objects_before_after": [
+            27,
+            27
+          ],
+          "pdfium_baseline_max_delta_pt": 0,
+          "Tf_max_delta_pt": 0
+        },
+        {
+          "page": 34,
+          "mupdf_literal_text_equal": true,
+          "lines_spans_before": [
+            58,
+            58
+          ],
+          "lines_spans_after": [
+            58,
+            58
+          ],
+          "line_edge_max_delta_pt": 0,
+          "baseline_max_delta_pt": 0,
+          "pdfium_literal_text_equal": true,
+          "pdfium_chars_before": 3260,
+          "pdfium_chars_after": 3260,
+          "text_objects_before_after": [
+            58,
+            58
+          ],
+          "pdfium_baseline_max_delta_pt": 0,
+          "Tf_max_delta_pt": 0
+        },
+        {
+          "page": 35,
+          "mupdf_literal_text_equal": true,
+          "lines_spans_before": [
+            56,
+            56
+          ],
+          "lines_spans_after": [
+            56,
+            56
+          ],
+          "line_edge_max_delta_pt": 0,
+          "baseline_max_delta_pt": 0,
+          "pdfium_literal_text_equal": true,
+          "pdfium_chars_before": 3132,
+          "pdfium_chars_after": 3132,
+          "text_objects_before_after": [
+            56,
+            56
+          ],
+          "pdfium_baseline_max_delta_pt": 0,
+          "Tf_max_delta_pt": 0
+        },
+        {
+          "page": 36,
+          "mupdf_literal_text_equal": true,
+          "lines_spans_before": [
+            41,
+            41
+          ],
+          "lines_spans_after": [
+            41,
+            41
+          ],
+          "line_edge_max_delta_pt": 0,
+          "baseline_max_delta_pt": 0,
+          "pdfium_literal_text_equal": true,
+          "pdfium_chars_before": 2089,
+          "pdfium_chars_after": 2089,
+          "text_objects_before_after": [
+            41,
+            41
+          ],
+          "pdfium_baseline_max_delta_pt": 0,
+          "Tf_max_delta_pt": 0
+        },
+        {
+          "page": 37,
+          "mupdf_literal_text_equal": true,
+          "lines_spans_before": [
+            58,
+            58
+          ],
+          "lines_spans_after": [
+            58,
+            58
+          ],
+          "line_edge_max_delta_pt": 0.000732421875,
+          "baseline_max_delta_pt": 0,
+          "pdfium_literal_text_equal": true,
+          "pdfium_chars_before": 3217,
+          "pdfium_chars_after": 3217,
+          "text_objects_before_after": [
+            58,
+            58
+          ],
+          "pdfium_baseline_max_delta_pt": 0,
+          "Tf_max_delta_pt": 0
+        },
+        {
+          "page": 38,
+          "mupdf_literal_text_equal": true,
+          "lines_spans_before": [
+            54,
+            54
+          ],
+          "lines_spans_after": [
+            54,
+            54
+          ],
+          "line_edge_max_delta_pt": 0,
+          "baseline_max_delta_pt": 0,
+          "pdfium_literal_text_equal": true,
+          "pdfium_chars_before": 3356,
+          "pdfium_chars_after": 3356,
+          "text_objects_before_after": [
+            54,
+            54
+          ],
+          "pdfium_baseline_max_delta_pt": 0,
+          "Tf_max_delta_pt": 0
+        },
+        {
+          "page": 39,
+          "mupdf_literal_text_equal": true,
+          "lines_spans_before": [
+            74,
+            74
+          ],
+          "lines_spans_after": [
+            74,
+            74
+          ],
+          "line_edge_max_delta_pt": 0,
+          "baseline_max_delta_pt": 0,
+          "pdfium_literal_text_equal": true,
+          "pdfium_chars_before": 3790,
+          "pdfium_chars_after": 3790,
+          "text_objects_before_after": [
+            74,
+            74
+          ],
+          "pdfium_baseline_max_delta_pt": 0,
+          "Tf_max_delta_pt": 0
+        },
+        {
+          "page": 40,
+          "mupdf_literal_text_equal": true,
+          "lines_spans_before": [
+            60,
+            60
+          ],
+          "lines_spans_after": [
+            60,
+            60
+          ],
+          "line_edge_max_delta_pt": 0.001007080078125,
+          "baseline_max_delta_pt": 0,
+          "pdfium_literal_text_equal": true,
+          "pdfium_chars_before": 3414,
+          "pdfium_chars_after": 3414,
+          "text_objects_before_after": [
+            60,
+            60
+          ],
+          "pdfium_baseline_max_delta_pt": 0,
+          "Tf_max_delta_pt": 0
+        },
+        {
+          "page": 41,
+          "mupdf_literal_text_equal": true,
+          "lines_spans_before": [
+            42,
+            42
+          ],
+          "lines_spans_after": [
+            42,
+            42
+          ],
+          "line_edge_max_delta_pt": 0,
+          "baseline_max_delta_pt": 0,
+          "pdfium_literal_text_equal": true,
+          "pdfium_chars_before": 2868,
+          "pdfium_chars_after": 2868,
+          "text_objects_before_after": [
+            42,
+            42
+          ],
+          "pdfium_baseline_max_delta_pt": 0,
+          "Tf_max_delta_pt": 0
+        },
+        {
+          "page": 42,
+          "mupdf_literal_text_equal": true,
+          "lines_spans_before": [
+            62,
+            62
+          ],
+          "lines_spans_after": [
+            62,
+            62
+          ],
+          "line_edge_max_delta_pt": 0,
+          "baseline_max_delta_pt": 0,
+          "pdfium_literal_text_equal": true,
+          "pdfium_chars_before": 3297,
+          "pdfium_chars_after": 3297,
+          "text_objects_before_after": [
+            62,
+            62
+          ],
+          "pdfium_baseline_max_delta_pt": 0,
+          "Tf_max_delta_pt": 0
+        },
+        {
+          "page": 43,
+          "mupdf_literal_text_equal": true,
+          "lines_spans_before": [
+            57,
+            57
+          ],
+          "lines_spans_after": [
+            57,
+            57
+          ],
+          "line_edge_max_delta_pt": 0.000732421875,
+          "baseline_max_delta_pt": 0,
+          "pdfium_literal_text_equal": true,
+          "pdfium_chars_before": 3702,
+          "pdfium_chars_after": 3702,
+          "text_objects_before_after": [
+            57,
+            57
+          ],
+          "pdfium_baseline_max_delta_pt": 0,
+          "Tf_max_delta_pt": 0
+        },
+        {
+          "page": 44,
+          "mupdf_literal_text_equal": true,
+          "lines_spans_before": [
+            61,
+            61
+          ],
+          "lines_spans_after": [
+            61,
+            61
+          ],
+          "line_edge_max_delta_pt": 0,
+          "baseline_max_delta_pt": 0,
+          "pdfium_literal_text_equal": true,
+          "pdfium_chars_before": 2872,
+          "pdfium_chars_after": 2872,
+          "text_objects_before_after": [
+            61,
+            61
+          ],
+          "pdfium_baseline_max_delta_pt": 0,
+          "Tf_max_delta_pt": 0
+        },
+        {
+          "page": 45,
+          "mupdf_literal_text_equal": true,
+          "lines_spans_before": [
+            72,
+            72
+          ],
+          "lines_spans_after": [
+            72,
+            72
+          ],
+          "line_edge_max_delta_pt": 0.0010986328125,
+          "baseline_max_delta_pt": 0,
+          "pdfium_literal_text_equal": true,
+          "pdfium_chars_before": 2705,
+          "pdfium_chars_after": 2705,
+          "text_objects_before_after": [
+            72,
+            72
+          ],
+          "pdfium_baseline_max_delta_pt": 0,
+          "Tf_max_delta_pt": 0
+        },
+        {
+          "page": 46,
+          "mupdf_literal_text_equal": true,
+          "lines_spans_before": [
+            63,
+            63
+          ],
+          "lines_spans_after": [
+            63,
+            63
+          ],
+          "line_edge_max_delta_pt": 0,
+          "baseline_max_delta_pt": 0,
+          "pdfium_literal_text_equal": true,
+          "pdfium_chars_before": 3567,
+          "pdfium_chars_after": 3567,
+          "text_objects_before_after": [
+            63,
+            63
+          ],
+          "pdfium_baseline_max_delta_pt": 0,
+          "Tf_max_delta_pt": 0
+        },
+        {
+          "page": 47,
+          "mupdf_literal_text_equal": true,
+          "lines_spans_before": [
+            64,
+            64
+          ],
+          "lines_spans_after": [
+            64,
+            64
+          ],
+          "line_edge_max_delta_pt": 0.000762939453125,
+          "baseline_max_delta_pt": 0,
+          "pdfium_literal_text_equal": true,
+          "pdfium_chars_before": 3616,
+          "pdfium_chars_after": 3616,
+          "text_objects_before_after": [
+            64,
+            64
+          ],
+          "pdfium_baseline_max_delta_pt": 0,
+          "Tf_max_delta_pt": 0
+        },
+        {
+          "page": 48,
+          "mupdf_literal_text_equal": true,
+          "lines_spans_before": [
+            48,
+            48
+          ],
+          "lines_spans_after": [
+            48,
+            48
+          ],
+          "line_edge_max_delta_pt": 0.000640869140625,
+          "baseline_max_delta_pt": 0,
+          "pdfium_literal_text_equal": true,
+          "pdfium_chars_before": 1813,
+          "pdfium_chars_after": 1813,
+          "text_objects_before_after": [
+            48,
+            48
+          ],
+          "pdfium_baseline_max_delta_pt": 0,
+          "Tf_max_delta_pt": 0
+        },
+        {
+          "page": 49,
+          "mupdf_literal_text_equal": true,
+          "lines_spans_before": [
+            43,
+            43
+          ],
+          "lines_spans_after": [
+            43,
+            43
+          ],
+          "line_edge_max_delta_pt": 0.000823974609375,
+          "baseline_max_delta_pt": 0,
+          "pdfium_literal_text_equal": true,
+          "pdfium_chars_before": 3438,
+          "pdfium_chars_after": 3438,
+          "text_objects_before_after": [
+            43,
+            43
+          ],
+          "pdfium_baseline_max_delta_pt": 0,
+          "Tf_max_delta_pt": 0
+        }
+      ],
+      "pixels_equal_at_200dpi": true,
+      "embedded_fonts": [
+        {
+          "name": "/OCRPDFText",
+          "bytes": 4672,
+          "glyphs": 88
+        },
+        {
+          "name": "/OCRPDFText-serif",
+          "bytes": 4148,
+          "glyphs": 76
+        },
+        {
+          "name": "/OCRPDFText-sans",
+          "bytes": 3944,
+          "glyphs": 72
+        }
+      ],
+      "embedded_font_bytes": 12764,
+      "pdfium_version": "159.0.8149.0@sourcebuild-toolchained",
+      "desktop_drag_verified": false,
+      "spacing_profile_lines": {
+        "serif": 500,
+        "sans": 296
+      },
+      "ocr_text_and_boxes_unchanged": true,
+      "candidate_sha256": "6ef21b14a3b50e98b81a314f701192742c048c964837554350e89f3b8514cd03",
+      "baseline_sha256": "c32d50f20278db8654ae238e19a0f3b1ffc8183e0d772cea9557d29d55c76780",
+      "scan_sha256": "85e3619bb83b5460aef539cf2e713f0c8172c0f0a1dba9484651ed8f80d7c327",
+      "score": {
+        "before": {
+          "stdout": "english: 行=2086\n  逐字误差(pt): 中位=2.53 p90=6.89 行首=1.42 行尾=1.57\n",
+          "metric": "absolute character bbox left, normalized text-coordinate indices",
+          "median_pt": 2.53,
+          "p90_pt": 6.89,
+          "head_pt": 1.42,
+          "tail_pt": 1.57
+        },
+        "after": {
+          "stdout": "english: 行=2086\n  逐字误差(pt): 中位=1.44 p90=5.74 行首=1.00 行尾=1.29\n",
+          "metric": "absolute character bbox left, normalized text-coordinate indices",
+          "median_pt": 1.44,
+          "p90_pt": 5.74,
+          "head_pt": 1.0,
+          "tail_pt": 1.29
+        }
+      }
+    }
+  }
+}
