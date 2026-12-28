@@ -1,0 +1,10 @@
+name: notecraft_core
+description: Notecraft 数据层：笔记本 / 文档 / 摘录 / 大纲的模型、序列化与存储接口（纯 Dart，不依赖 Flutter，可单独测试）。
+version: 0.1.0
+publish_to: none
+
+environment:
+  sdk: '>=3.0.0 <4.0.0'
+
+dev_dependencies:
+  test: ^1.24.0

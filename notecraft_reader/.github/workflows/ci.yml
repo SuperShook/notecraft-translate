@@ -1,0 +1,20 @@
+name: ci
+# 只在 PR 时跑（+ 可手动触发）。push 到 main 不跑：
+# 现在分支保护用不了（私有库免费账号不支持），跑在 main 上只会制造噪音。
+on:
+  pull_request:
+  workflow_dispatch:
+jobs:
+  analyze-test:
+    runs-on: windows-latest
+    defaults:
+      run:
+        working-directory: app
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+      - run: flutter pub get
+      - run: flutter analyze --no-fatal-warnings --no-fatal-infos lib test
+      - run: flutter test

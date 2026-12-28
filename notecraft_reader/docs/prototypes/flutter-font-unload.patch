@@ -1,0 +1,599 @@
+diff --git a/engine/src/flutter/lib/ui/dart_ui.cc b/engine/src/flutter/lib/ui/dart_ui.cc
+index 73eb4917d52..d00c298f82e 100644
+--- a/engine/src/flutter/lib/ui/dart_ui.cc
++++ b/engine/src/flutter/lib/ui/dart_ui.cc
+@@ -84,6 +84,10 @@ typedef CanvasPath Path;
+   V(SemanticsUpdateBuilder::Create)                                \
+   /* Other */                                                      \
+   V(FontCollection::LoadFontFromList)                              \
++  V(FontCollection::UnloadFontFamily)                              \
++  V(FontCollection::GetDynamicTypefaceCount)                  \
++  V(FontCollection::GetDynamicFontBytes)                      \
++  V(FontCollection::GetDynamicFontBuffers)                    \
+   V(ImageDescriptor::initEncoded)                                  \
+   V(Image::decodeImageFromPixelsSync)                              \
+   V(ImageFilter::equals)                                           \
+diff --git a/engine/src/flutter/lib/ui/text.dart b/engine/src/flutter/lib/ui/text.dart
+index 1998c18f4b7..4d8f356cc60 100644
+--- a/engine/src/flutter/lib/ui/text.dart
++++ b/engine/src/flutter/lib/ui/text.dart
+@@ -3844,3 +3844,31 @@ FutureOr<void> _sendFontChangeMessage() async {
+ 
+ @Native<Void Function(Handle, Handle, Handle)>(symbol: 'FontCollection::LoadFontFromList')
+ external void _loadFontFromList(Uint8List list, _Callback<void> callback, String fontFamily);
++
++/// Removes one runtime-registered family. Existing font objects keep their
++/// ref-counted backing stores until released by their last user.
++void unloadFontFamily(String fontFamily) {
++  _unloadFontFamily(fontFamily);
++  _sendFontChangeMessage();
++}
++
++@Native<Void Function(Handle)>(symbol: 'FontCollection::UnloadFontFamily')
++external void _unloadFontFamily(String fontFamily);
++
++/// Number of typefaces still owned by runtime-registered families.
++int get dynamicTypefaceCount => _dynamicTypefaceCount();
++
++@Native<Int64 Function()>(symbol: 'FontCollection::GetDynamicTypefaceCount', isLeaf: true)
++external int _dynamicTypefaceCount();
++
++/// Copied dynamic font bytes still owned by live typefaces or paragraphs.
++int get retainedDynamicFontBytes => _retainedDynamicFontBytes();
++
++@Native<Int64 Function()>(symbol: 'FontCollection::GetDynamicFontBytes', isLeaf: true)
++external int _retainedDynamicFontBytes();
++
++/// Native dynamic font buffers still owned by live typefaces or paragraphs.
++int get retainedDynamicFontBuffers => _retainedDynamicFontBuffers();
++
++@Native<Int64 Function()>(symbol: 'FontCollection::GetDynamicFontBuffers', isLeaf: true)
++external int _retainedDynamicFontBuffers();
+diff --git a/engine/src/flutter/lib/ui/text/font_collection.cc b/engine/src/flutter/lib/ui/text/font_collection.cc
+index 34ff63ea87d..92c99f22923 100644
+--- a/engine/src/flutter/lib/ui/text/font_collection.cc
++++ b/engine/src/flutter/lib/ui/text/font_collection.cc
+@@ -4,7 +4,9 @@
+ 
+ #include "flutter/lib/ui/text/font_collection.h"
+ 
++#include <atomic>
+ #include <mutex>
++#include <unordered_set>
+ 
+ #include "flutter/lib/ui/text/asset_manager_font_provider.h"
+ #include "flutter/lib/ui/ui_dart_state.h"
+@@ -28,8 +30,36 @@
+ #include "txt/platform_mac.h"
+ #endif
+ 
++extern "C" void FlutterNcRetireDynamicTypefaceGroup(uint32_t id);
++
+ namespace flutter {
+ 
++namespace {
++std::atomic<int64_t> g_dynamic_font_buffers{0};
++std::atomic<int64_t> g_dynamic_font_bytes{0};
++
++// The typeface owns this stream through its font data. The counters let the
++// embedding prove that dropping the family and dependent paragraphs actually
++// frees the copied font bytes, not merely hides the family from lookup.
++class TrackedFontStream final : public SkMemoryStream {
++ public:
++  TrackedFontStream(const void* data, size_t length)
++      : SkMemoryStream(data, length, true), length_(length) {
++    g_dynamic_font_buffers.fetch_add(1, std::memory_order_relaxed);
++    g_dynamic_font_bytes.fetch_add(static_cast<int64_t>(length),
++                                   std::memory_order_relaxed);
++  }
++  ~TrackedFontStream() override {
++    g_dynamic_font_buffers.fetch_sub(1, std::memory_order_relaxed);
++    g_dynamic_font_bytes.fetch_sub(static_cast<int64_t>(length_),
++                                   std::memory_order_relaxed);
++  }
++
++ private:
++  size_t length_;
++};
++}  // namespace
++
+ FontCollection::FontCollection()
+     : collection_(std::make_shared<txt::FontCollection>()) {
+   dynamic_font_manager_ = sk_make_sp<txt::DynamicFontManager>();
+@@ -158,8 +188,9 @@ void FontCollection::LoadFontFromList(Dart_Handle font_data_handle,
+                                         ->client()
+                                         ->GetFontCollection();
+ 
+-  std::unique_ptr<SkStreamAsset> font_stream = std::make_unique<SkMemoryStream>(
+-      font_data.data(), font_data.num_elements(), true);
++  std::unique_ptr<SkStreamAsset> font_stream =
++      std::make_unique<TrackedFontStream>(font_data.data(),
++                                          font_data.num_elements());
+   sk_sp<SkFontMgr> font_mgr = txt::GetDefaultFontManager();
+   sk_sp<SkTypeface> typeface = font_mgr->makeFromStream(std::move(font_stream));
+   txt::TypefaceFontAssetProvider& font_provider =
+@@ -175,4 +206,80 @@ void FontCollection::LoadFontFromList(Dart_Handle font_data_handle,
+   tonic::DartInvoke(callback, {tonic::ToDart(0)});
+ }
+ 
++void FontCollection::UnloadFontFamily(const std::string& family_name) {
++  UIDartState::ThrowIfUIOperationsProhibited();
++  FontCollection& font_collection = UIDartState::Current()
++                                        ->platform_configuration()
++                                        ->client()
++                                        ->GetFontCollection();
++  const std::vector<SkTypefaceID> retired =
++      font_collection.dynamic_font_manager_->font_provider().RemoveFamily(
++          family_name);
++  for (const SkTypefaceID id : retired) {
++    FlutterNcRetireDynamicTypefaceGroup(id);
++  }
++  // Also used as the trim step after old paragraphs are disposed: glyph/strike
++  // caches may have been repopulated by an old paragraph between unregister and
++  // its disposal, and those caches retain the typeface until purged.
++  font_collection.collection_->ClearFontFamilyCache();
++  SkGraphics::PurgeFontCache();
++}
++
++int64_t FontCollection::GetDynamicTypefaceCount() {
++  FontCollection& font_collection = UIDartState::Current()
++                                        ->platform_configuration()
++                                        ->client()
++                                        ->GetFontCollection();
++  return static_cast<int64_t>(
++      font_collection.dynamic_font_manager_->font_provider()
++          .GetRegisteredTypefaceCountForTesting());
++}
++
++int64_t FontCollection::GetDynamicFontBytes() {
++  return g_dynamic_font_bytes.load(std::memory_order_relaxed);
++}
++
++int64_t FontCollection::GetDynamicFontBuffers() {
++  return g_dynamic_font_buffers.load(std::memory_order_relaxed);
++}
++
+ }  // namespace flutter
++
++#if defined(_WIN32)
++#define NC_FONT_EXPORT __declspec(dllexport)
++#else
++#define NC_FONT_EXPORT __attribute__((visibility("default")))
++#endif
++
++// Stock-compilable app bridge: Dart FFI can look these up on the custom
++// Flutter engine. The first function is unregister + immediate cache trim;
++// call it again after retired paragraphs/pictures are disposed to trim strikes
++// that were repopulated by an old paragraph in the meantime.
++extern "C" NC_FONT_EXPORT int FlutterDesktopUnloadDynamicFontFamily(
++    const char* family_name) {
++  if (family_name == nullptr || family_name[0] == '\0') {
++    return 0;
++  }
++  if (flutter::UIDartState::Current() == nullptr) {
++    return 0;
++  }
++  flutter::FontCollection::UnloadFontFamily(std::string(family_name));
++  return 1;
++}
++
++extern "C" NC_FONT_EXPORT int64_t
++FlutterDesktopRetainedDynamicFontBytes() {
++  return flutter::FontCollection::GetDynamicFontBytes();
++}
++
++extern "C" NC_FONT_EXPORT int64_t
++FlutterDesktopRetainedDynamicFontBuffers() {
++  return flutter::FontCollection::GetDynamicFontBuffers();
++}
++
++extern "C" NC_FONT_EXPORT int64_t
++FlutterDesktopDynamicTypefaceCount() {
++  return flutter::FontCollection::GetDynamicTypefaceCount();
++}
++
++
+diff --git a/engine/src/flutter/lib/ui/text/font_collection.h b/engine/src/flutter/lib/ui/text/font_collection.h
+index 78e4ff9125b..27dc26e96d1 100644
+--- a/engine/src/flutter/lib/ui/text/font_collection.h
++++ b/engine/src/flutter/lib/ui/text/font_collection.h
+@@ -36,6 +36,16 @@ class FontCollection {
+                                Dart_Handle callback,
+                                const std::string& family_name);
+ 
++  // Removes a dynamically registered family and invalidates dependent caches.
++  static void UnloadFontFamily(const std::string& family_name);
++
++  // Native diagnostic: number of typefaces still owned by dynamic families.
++  static int64_t GetDynamicTypefaceCount();
++
++  // Native diagnostic: copied font bytes/buffers still owned by live streams.
++  static int64_t GetDynamicFontBytes();
++  static int64_t GetDynamicFontBuffers();
++
+  private:
+   std::shared_ptr<txt::FontCollection> collection_;
+   sk_sp<txt::DynamicFontManager> dynamic_font_manager_;
+diff --git a/engine/src/flutter/shell/common/rasterizer.cc b/engine/src/flutter/shell/common/rasterizer.cc
+index d60c9226b83..5d1cc99b5b7 100644
+--- a/engine/src/flutter/shell/common/rasterizer.cc
++++ b/engine/src/flutter/shell/common/rasterizer.cc
+@@ -44,6 +44,8 @@
+ #include "impeller/display_list/dl_dispatcher.h"  // nogncheck
+ #endif
+ 
++extern "C" bool FlutterNcIsRetiredDynamicTypeface(uint32_t id);
++
+ namespace flutter {
+ 
+ // The rasterizer will tell Skia to purge cached resources that have not been
+@@ -201,7 +203,7 @@ void Rasterizer::ClearRenderTargetCache() const {
+   if (!context_switch->GetResult()) {
+     return;
+   }
+-  context->performDeferredCleanup(std::chrono::milliseconds(0));
++  context->purgeGpuTextStrikes(&FlutterNcIsRetiredDynamicTypeface);
+ #endif  // !SLIMPELLER
+ }
+ 
+@@ -1237,3 +1239,4 @@ Rasterizer::Screenshot::Screenshot(const Screenshot& other) = default;
+ Rasterizer::Screenshot::~Screenshot() = default;
+ 
+ }  // namespace flutter
++
+diff --git a/engine/src/flutter/shell/platform/windows/flutter_windows_engine.cc b/engine/src/flutter/shell/platform/windows/flutter_windows_engine.cc
+index f22ec26b74d..706a285282b 100644
+--- a/engine/src/flutter/shell/platform/windows/flutter_windows_engine.cc
++++ b/engine/src/flutter/shell/platform/windows/flutter_windows_engine.cc
+@@ -37,6 +37,9 @@ static constexpr char kAccessibilityChannelName[] = "flutter/accessibility";
+ 
+ namespace flutter {
+ 
++// Invoked by the app's optional native font-unload bridge on the UI thread.
++FlutterWindowsEngine* g_nc_active_engine = nullptr;
++
+ namespace {
+ 
+ // Lifted from vsync_waiter_fallback.cc
+@@ -155,6 +158,7 @@ FlutterWindowsEngine::FlutterWindowsEngine(
+       windows_proc_table_(std::move(windows_proc_table)),
+       aot_data_(nullptr, nullptr),
+       lifecycle_manager_(std::make_unique<WindowsLifecycleManager>(this)) {
++  g_nc_active_engine = this;
+   if (windows_proc_table_ == nullptr) {
+     windows_proc_table_ = std::make_shared<WindowsProcTable>();
+   }
+@@ -268,10 +272,22 @@ FlutterWindowsEngine::FlutterWindowsEngine(
+ }
+ 
+ FlutterWindowsEngine::~FlutterWindowsEngine() {
++  if (g_nc_active_engine == this) {
++    g_nc_active_engine = nullptr;
++  }
+   messenger_->SetEngine(nullptr);
+   Stop();
+ }
+ 
++extern "C" FlutterEngineResult FlutterEngineNotifyLowMemoryWarning(
++    FLUTTER_API_SYMBOL(FlutterEngine) raw_engine);
++
++void FlutterWindowsEngine::NotifyLowMemoryCachePurge() {
++  if (engine_ != nullptr) {
++    FlutterEngineNotifyLowMemoryWarning(engine_);
++  }
++}
++
+ FlutterWindowsEngine* FlutterWindowsEngine::GetEngineForId(int64_t engine_id) {
+   return reinterpret_cast<FlutterWindowsEngine*>(engine_id);
+ }
+@@ -1212,3 +1228,15 @@ bool FlutterWindowsEngine::HandleDisplayMonitorMessage(HWND hwnd,
+ }
+ 
+ }  // namespace flutter
++
++// The embedder notification posts rasterizer cleanup to the raster thread.
++// On Ganesh this releases GPU text strikes, glyph atlases, and unused GPU
++// resources, which are not covered by SkGraphics::PurgeFontCache().
++extern "C" __declspec(dllexport) int64_t
++FlutterDesktopNotifyLowMemoryCachePurge() {
++  if (flutter::g_nc_active_engine == nullptr) {
++    return 0;
++  }
++  flutter::g_nc_active_engine->NotifyLowMemoryCachePurge();
++  return 1;
++}
+diff --git a/engine/src/flutter/shell/platform/windows/flutter_windows_engine.h b/engine/src/flutter/shell/platform/windows/flutter_windows_engine.h
+index fef08a76f25..8669dbb6ac2 100644
+--- a/engine/src/flutter/shell/platform/windows/flutter_windows_engine.h
++++ b/engine/src/flutter/shell/platform/windows/flutter_windows_engine.h
+@@ -124,6 +124,8 @@ class FlutterWindowsEngine {
+   // Returns true if the engine is currently running.
+   virtual bool running() const { return engine_ != nullptr; }
+ 
++  void NotifyLowMemoryCachePurge();
++
+   // Stops the engine. This invalidates the pointer returned by engine().
+   //
+   // Returns false if stopping the engine fails, or if it was not running.
+diff --git a/engine/src/flutter/txt/src/txt/typeface_font_asset_provider.cc b/engine/src/flutter/txt/src/txt/typeface_font_asset_provider.cc
+index de16a6ed243..a8514a0f0b1 100644
+--- a/engine/src/flutter/txt/src/txt/typeface_font_asset_provider.cc
++++ b/engine/src/flutter/txt/src/txt/typeface_font_asset_provider.cc
+@@ -4,6 +4,8 @@
+ 
+ #include "txt/typeface_font_asset_provider.h"
+ 
++#include <algorithm>
++
+ #include "flutter/fml/logging.h"
+ #include "third_party/skia/include/core/SkString.h"
+ #include "third_party/skia/include/core/SkTypeface.h"
+@@ -12,6 +14,34 @@ namespace txt {
+ 
+ TypefaceFontAssetProvider::TypefaceFontAssetProvider() = default;
+ 
++std::vector<SkTypefaceID> TypefaceFontAssetProvider::RemoveFamily(
++    const std::string& family_name_alias) {
++  std::vector<SkTypefaceID> removed_ids;
++  const std::string canonical_name = CanonicalFamilyName(family_name_alias);
++  auto found = registered_families_.find(canonical_name);
++  if (found == registered_families_.end()) {
++    return removed_ids;
++  }
++  for (const sk_sp<SkTypeface>& typeface : found->second->typefaces()) {
++    if (typeface) {
++      removed_ids.push_back(typeface->uniqueID());
++    }
++  }
++  registered_families_.erase(found);
++  family_names_.erase(
++      std::remove(family_names_.begin(), family_names_.end(), family_name_alias),
++      family_names_.end());
++  return removed_ids;
++}
++
++size_t TypefaceFontAssetProvider::GetRegisteredTypefaceCountForTesting() const {
++  size_t total = 0;
++  for (const auto& family : registered_families_) {
++    total += family.second->count();
++  }
++  return total;
++}
++
+ TypefaceFontAssetProvider::~TypefaceFontAssetProvider() = default;
+ 
+ // |FontAssetProvider|
+diff --git a/engine/src/flutter/txt/src/txt/typeface_font_asset_provider.h b/engine/src/flutter/txt/src/txt/typeface_font_asset_provider.h
+index 70aa1f592aa..e745ffc9bc3 100644
+--- a/engine/src/flutter/txt/src/txt/typeface_font_asset_provider.h
++++ b/engine/src/flutter/txt/src/txt/typeface_font_asset_provider.h
+@@ -11,6 +11,7 @@
+ 
+ #include "flutter/fml/macros.h"
+ #include "third_party/skia/include/core/SkFontMgr.h"
++#include "third_party/skia/include/core/SkTypeface.h"
+ #include "txt/font_asset_provider.h"
+ 
+ namespace txt {
+@@ -26,6 +27,8 @@ class TypefaceFontStyleSet : public SkFontStyleSet {
+   // |SkFontStyleSet|
+   int count() override;
+ 
++  const std::vector<sk_sp<SkTypeface>>& typefaces() const { return typefaces_; }
++
+   // |SkFontStyleSet|
+   void getStyle(int index, SkFontStyle* style, SkString* name) override;
+ 
+@@ -51,6 +54,10 @@ class TypefaceFontAssetProvider : public FontAssetProvider {
+   void RegisterTypeface(sk_sp<SkTypeface> typeface,
+                         const std::string& family_name_alias);
+ 
++  // Removes one dynamic family. Returns the number of released typefaces.
++  std::vector<SkTypefaceID> RemoveFamily(const std::string& family_name_alias);
++  size_t GetRegisteredTypefaceCountForTesting() const;
++
+   // |FontAssetProvider|
+   size_t GetFamilyCount() const override;
+ 
+@@ -71,3 +78,4 @@ class TypefaceFontAssetProvider : public FontAssetProvider {
+ }  // namespace txt
+ 
+ #endif  // FLUTTER_TXT_SRC_TXT_TYPEFACE_FONT_ASSET_PROVIDER_H_
++
+diff --git a/engine/src/flutter/third_party/skia/include/gpu/ganesh/GrDirectContext.h b/include/gpu/ganesh/GrDirectContext.h
+index 8ccf5a4..1aedf8b 100644
+--- a/engine/src/flutter/third_party/skia/include/gpu/ganesh/GrDirectContext.h
++++ b/engine/src/flutter/third_party/skia/include/gpu/ganesh/GrDirectContext.h
+@@ -213,6 +213,9 @@ public:
+      */
+     void freeGpuResources();
+ 
++    // Evicts GPU text strikes only, optionally limited to matching typeface IDs.
++    int purgeGpuTextStrikes(bool (*should_purge)(uint32_t));
++
+     /**
+      * Purge GPU resources that haven't been used in the past 'msNotUsed' milliseconds or are
+      * otherwise marked for deletion, regardless of whether the context is under budget.
+diff --git a/engine/src/flutter/third_party/skia/src/core/SkTypeface.cpp b/src/core/SkTypeface.cpp
+index d028823..1a76e70 100644
+--- a/engine/src/flutter/third_party/skia/src/core/SkTypeface.cpp
++++ b/engine/src/flutter/third_party/skia/src/core/SkTypeface.cpp
+@@ -587,3 +587,8 @@ bool SkTypeface::onComputeBounds(SkRect* bounds) const {
+                     fm.fXMax * invTextSize, fm.fBottom * invTextSize);
+     return true;
+ }
++
++#if !defined(SK_BUILD_FOR_WIN)
++extern "C" void FlutterNcRetireDynamicTypefaceGroup(uint32_t) {}
++extern "C" bool FlutterNcIsRetiredDynamicTypeface(uint32_t) { return false; }
++#endif
+diff --git a/engine/src/flutter/third_party/skia/src/gpu/ganesh/GrDirectContext.cpp b/src/gpu/ganesh/GrDirectContext.cpp
+index bac84f3..6426c85 100644
+--- a/engine/src/flutter/third_party/skia/src/gpu/ganesh/GrDirectContext.cpp
++++ b/engine/src/flutter/third_party/skia/src/gpu/ganesh/GrDirectContext.cpp
+@@ -241,6 +241,15 @@ void GrDirectContext::freeGpuResources() {
+     fResourceCache->purgeUnlockedResources(GrPurgeResourceOptions::kAllResources);
+ }
+ 
++int GrDirectContext::purgeGpuTextStrikes(bool (*should_purge)(uint32_t)) {
++    ASSERT_SINGLE_OWNER
++    if (this->abandoned()) {
++        return 0;
++    }
++    (void) this->flushAndSubmit();
++    return fStrikeCache->purgeWithFilter(should_purge);
++}
++
+ bool GrDirectContext::init() {
+     ASSERT_SINGLE_OWNER
+     if (!fGpu) {
+diff --git a/engine/src/flutter/third_party/skia/src/ports/SkTypeface_win_dw.cpp b/src/ports/SkTypeface_win_dw.cpp
+index 85bce6d..c24c3e8 100644
+--- a/engine/src/flutter/third_party/skia/src/ports/SkTypeface_win_dw.cpp
++++ b/engine/src/flutter/third_party/skia/src/ports/SkTypeface_win_dw.cpp
+@@ -34,6 +34,50 @@
+ #include "src/utils/win/SkDWrite.h"
+ #include "src/utils/win/SkDWriteFontFileStream.h"
+ 
++#include <atomic>
++#include <mutex>
++#include <unordered_map>
++#include <unordered_set>
++
++namespace {
++std::atomic<uint64_t> g_nc_next_font_group_id{1};
++std::mutex g_nc_font_group_mutex;
++std::unordered_map<uint64_t, std::unordered_set<uint32_t>> g_nc_group_typefaces;
++std::unordered_map<uint32_t, uint64_t> g_nc_typeface_group;
++std::unordered_set<uint64_t> g_nc_retired_groups;
++std::unordered_set<uint32_t> g_nc_retired_typefaces;
++
++void NcTrackDynamicTypeface(uint32_t id, uint64_t group) {
++  std::lock_guard<std::mutex> lock(g_nc_font_group_mutex);
++  g_nc_group_typefaces[group].insert(id);
++  g_nc_typeface_group[id] = group;
++  if (g_nc_retired_groups.count(group)) {
++    g_nc_retired_typefaces.insert(id);
++  }
++}
++}  // namespace
++
++extern "C" void FlutterNcRetireDynamicTypefaceGroup(uint32_t id) {
++  std::lock_guard<std::mutex> lock(g_nc_font_group_mutex);
++  auto group_it = g_nc_typeface_group.find(id);
++  if (group_it == g_nc_typeface_group.end()) {
++    return;
++  }
++  const uint64_t group = group_it->second;
++  g_nc_retired_groups.insert(group);
++  auto faces = g_nc_group_typefaces.find(group);
++  if (faces != g_nc_group_typefaces.end()) {
++    for (uint32_t face_id : faces->second) {
++      g_nc_retired_typefaces.insert(face_id);
++    }
++  }
++}
++
++extern "C" bool FlutterNcIsRetiredDynamicTypeface(uint32_t id) {
++  std::lock_guard<std::mutex> lock(g_nc_font_group_mutex);
++  return g_nc_retired_typefaces.count(id) != 0;
++}
++
+ using namespace skia_private;
+ 
+ SkFontStyle DWriteFontTypeface::GetStyle(IDWriteFont* font, IDWriteFontFace* fontFace) {
+@@ -216,6 +260,9 @@ DWriteFontTypeface::DWriteFontTypeface(const SkFontStyle& style,
+     if (!SUCCEEDED(fFactory->QueryInterface(&fFactory2))) {
+         SkASSERT_RELEASE(nullptr == fFactory2.get());
+     }
++    if (fLoaders && fLoaders->fNcGroupId != 0) {
++        NcTrackDynamicTypeface(this->uniqueID(), fLoaders->fNcGroupId);
++    }
+ 
+     // Before FontFace3, need Font and Family for names.
+     SkASSERT(fDWriteFontFace3 || (fDWriteFont && fDWriteFontFamily));
+@@ -1303,16 +1350,19 @@ sk_sp<SkTypeface> DWriteFontTypeface::MakeFromStream(std::unique_ptr<SkStreamAss
+ 
+         apply_fontargument_variation(fontFace, args);
+ 
++        auto loaders = sk_make_sp<DWriteFontTypeface::Loaders>(
++            factory,
++            autoUnregisterFontFileLoader.release(),
++            autoUnregisterFontCollectionLoader.release());
++        loaders->fNcGroupId =
++            g_nc_next_font_group_id.fetch_add(1, std::memory_order_relaxed);
+         return DWriteFontTypeface::Make(
+             factory, fontFace.get(), font.get(), fontFamily.get(),
+-            sk_make_sp<DWriteFontTypeface::Loaders>(
+-                factory,
+-                autoUnregisterFontFileLoader.release(),
+-                autoUnregisterFontCollectionLoader.release()),
+-            args.getPalette());
++            std::move(loaders), args.getPalette());
+     }
+ 
+     return nullptr;
+ }
+ 
+ #endif//defined(SK_BUILD_FOR_WIN)
++
+diff --git a/engine/src/flutter/third_party/skia/src/ports/SkTypeface_win_dw.h b/src/ports/SkTypeface_win_dw.h
+index 2ba7e26..a0065d9 100644
+--- a/engine/src/flutter/third_party/skia/src/ports/SkTypeface_win_dw.h
++++ b/engine/src/flutter/third_party/skia/src/ports/SkTypeface_win_dw.h
+@@ -55,6 +55,8 @@ public:
+         SkTScopedComPtr<IDWriteFactory> fFactory;
+         SkTScopedComPtr<IDWriteFontFileLoader> fDWriteFontFileLoader;
+         SkTScopedComPtr<IDWriteFontCollectionLoader> fDWriteFontCollectionLoader;
++
++        uint64_t fNcGroupId = 0;
+     };
+ 
+     static constexpr SkTypeface::FactoryId FactoryId = SkSetFourByteTag('d','w','r','t');
+diff --git a/engine/src/flutter/third_party/skia/src/text/gpu/StrikeCache.cpp b/src/text/gpu/StrikeCache.cpp
+index 91cf032..4576357 100644
+--- a/engine/src/flutter/third_party/skia/src/text/gpu/StrikeCache.cpp
++++ b/engine/src/flutter/third_party/skia/src/text/gpu/StrikeCache.cpp
+@@ -40,6 +40,27 @@ void StrikeCache::freeAll() {
+     this->internalPurge(fTotalMemoryUsed);
+ }
+ 
++int StrikeCache::purgeWithFilter(bool (*should_purge)(uint32_t)) {
++    if (should_purge == nullptr) {
++        int count = 0;
++        for (TextStrikeBase* s = fHead; s != nullptr; s = s->fNext) count++;
++        this->internalPurge(fTotalMemoryUsed);
++        return count;
++    }
++    int removed = 0;
++    TextStrikeBase* strike = fHead;
++    while (strike != nullptr) {
++        TextStrikeBase* next = strike->fNext;
++        if (should_purge(strike->fStrikeSpec.typeface().uniqueID())) {
++            this->internalRemoveStrike(strike);
++            removed++;
++        }
++        strike = next;
++    }
++    this->validate();
++    return removed;
++}
++
+ size_t StrikeCache::internalPurge(size_t minBytesNeeded) {
+     size_t bytesNeeded = 0;
+     if (fTotalMemoryUsed > fCacheSizeLimit) {
+diff --git a/engine/src/flutter/third_party/skia/src/text/gpu/StrikeCache.h b/src/text/gpu/StrikeCache.h
+index 7c72f5c..62b3454 100644
+--- a/engine/src/flutter/third_party/skia/src/text/gpu/StrikeCache.h
++++ b/engine/src/flutter/third_party/skia/src/text/gpu/StrikeCache.h
+@@ -79,6 +79,10 @@ public:
+ 
+     void freeAll();
+ 
++    // Null filter purges every GPU text strike; otherwise only strikes whose
++    // typeface ID matches the filter are evicted.
++    int purgeWithFilter(bool (*should_purge)(uint32_t));
++
+ private:
+     friend class TextStrikeBase;
+ 

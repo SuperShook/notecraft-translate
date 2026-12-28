@@ -1,0 +1,3191 @@
+// Notecraft · 分页纸上的墨层：笔迹落在**页坐标系**里
+//
+// 连续流那套墨层（reader/ink/ink_layer.dart）的坐标契约是「笔迹点 = 窗格局部
+// 坐标，paneRects = 舞台坐标下的窗格矩形」。分页舞台看着像同一件事（每张纸都
+// 是一个矩形），其实是另一件事：
+//
+//   * 窗格是**稳定的**：连续流里 pane 1 永远是那一块网页，墨挂在它上面就对了。
+//   * 纸是**流动的**：pane 1 今天是第 3 页、翻一下就变成第 4 页。只按窗格记，
+//     第三页写的字会跟着跑到第四页上去。
+//
+// 所以分页这一层在窗格之上多记一个**页号**，并且把点存成**纸张坐标**（point，
+// 原点在纸左上角）而不是屏幕像素：纸张坐标不随缩放与平移变，只有「显示时乘
+// 倍率」这一步跟它们有关。换页、缩放、平移因此都不需要任何补偿。
+//
+// 三条与连续流刻意的差异，都是上面那条决定的：
+//   1. 落笔点除以显示倍率存（纸张坐标），画的时候再乘回去 —— 否则 200% 缩放下
+//      写的字，缩回 100% 会缩水一半。
+//   2. 每一笔打上 page，画的时候只画本页的那些。
+//   3. 橡皮擦的扫掠也带 page，只能擦到本页的墨。
+//
+// 另外两件事也归这一层自己，不指望宿主：
+//   4. 墨迹夹在纸内。落笔与每个采样点入栈前就夹进纸张矩形（数据合法），画面上
+//      再套一层与纸同圆角的裁剪（视觉不越界）。只做一半迟早露馅：只裁剪的话，
+//      纸外的点仍存着，缩放 / 换排版后又会从别处冒出来；只夹数据的话，笔宽与
+//      抗锯齿还有半个像素压在圆角外。
+//   5. 橡皮擦是**圆形笔刷**，不是框选。圆心跟着指针，半径内的墨整条擦掉。
+//      分页舞台上没有「拖出矩形」那一档（EraserMode.block 到这里退化成本笔刷）。
+//
+// 撤销栈不在这里：整条栈还是宿主那一个 [InkController]，分页只是「另一种落点」。
+
+import 'dart:async';
+import 'dart:ui' as ui;
+
+import 'package:flutter/gestures.dart'
+    show
+        DragStartBehavior,
+        DragEndDetails,
+        DragStartDetails,
+        DragUpdateDetails,
+        PanGestureRecognizer,
+        PointerCancelEvent,
+        PointerDeviceKind,
+        PointerDownEvent,
+        PointerExitEvent,
+        PointerHoverEvent,
+        PointerMoveEvent,
+        PointerUpEvent;
+import 'dart:math' as math;
+
+import 'package:flutter/material.dart';
+import 'package:clipper2/clipper2.dart';
+import 'package:perfect_freehand/perfect_freehand.dart';
+
+import '../../app/log.dart';
+import '../ink/ink_layer.dart';
+import '../tools/ink_model.dart';
+
+// ── 分页舞台上「这一支工具由哪一层接指针」──────────────────────────────────
+//
+// 分页纸上有两层互相盖着的指针层：文字选择层（拖选出选区）与墨层（落笔画墨）。
+// 同一时刻**只能有一层**接指针：两层都接 = 谁先到谁赢，两层都不接 = 纸是死的。
+//
+// 判据只在这一处，因为它是双向的：说「选择层接」等于说「墨层让开」，分成两个
+// 函数写就必然有一天一个改了另一个没改。返回值用**具名字段**而不是两个布尔，
+// 调用方读 `.selection` / `.ink`，没有中间那个 bool 可以顺手取反 ——
+// 这里曾经在宿主里被写成 `active: !_selectable`，默认工具是「指针」，
+// 于是分页舞台的文字选择一次都没进过场，而单测全绿（测试直接构造组件，
+// 没有经过宿主这个判据）。
+
+/// 两层覆盖层的指针归属。
+class PagedPointerRouting {
+  const PagedPointerRouting({required this.selection, required this.ink});
+
+  /// 文字选择层接指针（拖选、按点命中）。
+  final bool selection;
+
+  /// 墨层接指针。**不含**笔模式开关：那个是 [InkController.enabled] 的事。
+  final bool ink;
+}
+
+/// 这一支工具归哪一层。全项目唯一的判据 —— 宿主与墨层都读它。
+PagedPointerRouting pagedPointerRouting(InkTool tool) {
+  // 橡皮擦不产墨（[InkTool.drawsInk] 为 false）但确实要吃指针，单独拎出来；
+  // 其余「不产墨」的工具（指针、文本高亮、下划线、插入类）都归选择层。
+  final bool selection = tool != InkTool.eraser && !tool.drawsInk;
+  return PagedPointerRouting(selection: selection, ink: !selection);
+}
+
+// ── 纸的形状与橡皮笔刷的尺寸 ────────────────────────────────────────────────
+
+/// 纸的圆角，与纸张自己那一层（engines/page_canvas.dart 的 `NRadius.r6`）同值。
+///
+/// 墨层的裁剪必须与纸**同一个圆角**：切方了会在纸的四个圆角外留下一小块墨，
+/// 切小了墨会盖住纸的圆角描边。所以这个数与画布那边是硬耦合的 —— 改一边就得
+/// 改另一边，这里写死并注明出处，免得有人以为是随手取的 6。
+const BorderRadius kPagedPaperClip = BorderRadius.all(Radius.circular(6));
+
+/// 橡皮笔刷的默认半径（**纸张点**，不是显示像素）—— 与纸上的坐标同一口径，
+/// 缩放时不需要任何补偿。
+const double kPagedEraserRadius = 12.0;
+
+/// 把一个**纸张坐标**的点夹进 [paper] 矩形。
+///
+/// [paper] 不是一张量得出来的纸（零 / 负 / 非有限）时**原样返回**：宁可让墨稍微
+/// 越界，也不能把一整张纸的点全挤到同一个角落 —— 那看起来是「画了但什么都没有」，
+/// 比越界更难查。这条判据单独成一个纯函数，是为了能直接测它（不必去构造一个
+/// 量不到纸的糟糕布局）。
+/// 这个点是不是在纸**范围内**。
+///
+/// 与 [pagedClampToPaper] 的区别是「问」而不是「改」：越界的点不该被夹回边界
+/// 继续画（那会在纸边拖出一条假的直线），而应该让这一笔到此为止 ——
+/// 用户的要求是「笔迹超过页面范围时断绝输入，只有超链接笔可以豁免」。
+///
+/// 量不到纸时返回 true（放行）：那种情况下没有可信的边界，拒绝一切输入会让
+/// 「画了但什么都没有」，比越界更难查。
+bool pagedInsidePaper(ui.Offset p, ui.Size paper) {
+  if (!paper.width.isFinite ||
+      !paper.height.isFinite ||
+      paper.width <= 0 ||
+      paper.height <= 0) {
+    return true;
+  }
+  const double kSlack = 0.5;
+  return p.dx >= -kSlack &&
+      p.dy >= -kSlack &&
+      p.dx <= paper.width + kSlack &&
+      p.dy <= paper.height + kSlack;
+}
+
+/// 越界时要**切断**当前笔迹的工具。
+///
+/// 超链接笔（[InkTool.link]）豁免：它是「连到纸外一个目标」的动作，本来就该允许
+/// 拖出去（用户原话「只有后续的超链接笔可以豁免」）。其余产墨工具越界即断。
+bool pagedBreaksOnLeavingPaper(InkTool tool) => tool != InkTool.link;
+
+ui.Offset pagedClampToPaper(ui.Offset p, ui.Size paper) {
+  if (!paper.width.isFinite ||
+      !paper.height.isFinite ||
+      paper.width <= 0 ||
+      paper.height <= 0) {
+    return p;
+  }
+  return ui.Offset(
+    p.dx.clamp(0.0, paper.width).toDouble(),
+    p.dy.clamp(0.0, paper.height).toDouble(),
+  );
+}
+
+/// 橡皮笔刷半径的全局可调口。
+///
+/// 为什么不是 [InkController] 上的字段：那一个类不属于本层（连续流、PDF、宿主
+/// 都在读它），分页笔刷的尺寸是分页舞台自己的事。为什么是全局而不是纯私有状态：
+/// 宿主以后接「橡皮大小」的 UI 时，只需要写 [radius] 这一个值，不必改
+/// [PagedInkLayer] 的调用点。改成 [ValueNotifier] 是为了让开着的那几层**自动
+/// 重画**，否则宿主改完半径得等下一次悬停才看得见新尺寸。
+/// 橡皮的形状档位。
+///
+/// 只有两档：用户能感知的差别就是「圆」还是「方圆」，再多的档位在设置面板里
+/// 只会变成一排看不懂的图标；长宽比由 [PagedEraserSettings.aspect] 单独调，
+/// 那是连续量，不该混进枚举。
+enum EraserShape { round, square }
+
+class PagedEraserSettings {
+  PagedEraserSettings._();
+
+  /// 长宽比的合法区间：0 会把笔刷压成一条线（擦不掉也画不出来，用户只会以为
+  /// 「橡皮坏了」），过大等于「一碰擦掉半页」，两头都不是能用的手感。
+  static const double minAspect = 0.25;
+  static const double maxAspect = 4.0;
+
+  /// 方形橡皮的圆角 = 短边 × 这个比例（「圆角=小」）。
+  ///
+  /// 不留尖角：屏幕上那个半透明光标一旦有直角，看着就像选择框而不是笔刷，
+  /// 用户会以为自己在框选（这正是以前那个 bug 的来源）。
+  static const double squareCornerRatio = 0.15;
+
+  /// 半径（纸张点）= **半宽**。写非法值（NaN / 0 / 负数）时回落到默认值。
+  static final ValueNotifier<double> radius =
+      ValueNotifier<double>(kPagedEraserRadius);
+
+  /// 形状。默认圆 = 改动前的老行为。
+  static final ValueNotifier<EraserShape> shape =
+      ValueNotifier<EraserShape>(EraserShape.round);
+
+  /// 长宽比（高 / 宽）。默认 1.0；只有 [EraserShape.square] 会用到它。
+  static final ValueNotifier<double> aspect = ValueNotifier<double>(1.0);
+
+  /// 三个设置合并后的**唯一**通知源。
+  ///
+  /// 合并放在这里而不是每个调用点各写一遍 `Listenable.merge`：调用点每 build
+  /// 造一个新的 merge 对象，监听者会被反复注销再注册；而且以前只挂了 [radius]，
+  /// 改形状/比例时那几层根本不会重画（用户改完设置却看不到光圈变样）。
+  static final Listenable changes =
+      Listenable.merge(<Listenable>[radius, shape, aspect]);
+
+  /// 改半径并夹到合法范围。返回夹完之后真正生效的值。
+  static double setRadius(double v) {
+    radius.value = (v.isFinite && v > 0) ? v : kPagedEraserRadius;
+    return radius.value;
+  }
+
+  /// 改形状。返回改完之后真正生效的值。
+  static EraserShape setShape(EraserShape v) {
+    shape.value = v;
+    return shape.value;
+  }
+
+  /// 改长宽比并夹到 [minAspect]..[maxAspect]。返回夹完之后真正生效的值。
+  static double setAspect(double v) {
+    aspect.value =
+        v.isFinite ? v.clamp(minAspect, maxAspect).toDouble() : 1.0;
+    return aspect.value;
+  }
+
+  /// 生效的长宽比（读的时候再夹一次：宿主可以直接写 [aspect]，绕过 setAspect）。
+  static double get effectiveAspect {
+    final double a = aspect.value;
+    return a.isFinite ? a.clamp(minAspect, maxAspect).toDouble() : 1.0;
+  }
+
+  /// 在 [center] 处生成一个笔刷形状 —— **全仓唯一的形状/比例判据**。
+  ///
+  /// 为什么必须有这个工厂：擦除遮罩（画布裁剪）、橡皮光标、（宿主的）命中判定
+  /// 读的是同一片区域。只要有一处自己拼 `Rect/圆心+半径`，那条路就会悄悄
+  /// 变回圆 —— 表现是「改方形后擦的是圆」或「光圈是方的但擦出来是圆的」。
+  ///
+  /// [halfW] 是给"生效半径"留的覆盖口：调用方可能被 widget 参数覆盖了半径
+  /// （[PagedInkLayer.eraserRadius]），尺寸必须跟着那个数走，否则光标与擦除
+  /// 范围不再相等。形状与比例仍然只有这一处判据。
+  static EraseCircle blotAt(Offset center, {double? halfW}) {
+    final double r = halfW ?? radius.value;
+    final double w = (r.isFinite && r > 0) ? r : kPagedEraserRadius;
+    if (shape.value == EraserShape.round) {
+      // 半高 = 圆角 = 半宽 ⟹ 圆角矩形退化成圆，与改动前逐像素一致。
+      return EraseCircle(center, w);
+    }
+    final double h = w * effectiveAspect;
+    final double small = (w < h ? w : h) * squareCornerRatio;
+    return EraseCircle(center, w, halfH: h, corner: small);
+  }
+}
+
+/// [EraseCircle] → 画得出来的圆角矩形。
+///
+/// 圆（半高 == 圆角 == 半宽）时四角半径 = 半边长，四条边的圆弧互相接上，
+/// 与 [Path.addOval] 是同一个形状 —— 这是"圆时与改动前完全等价"的落点。
+/// [scale] 只用于光标（屏幕像素）；裁剪走 canvas.scale，传 1。
+RRect pagedBlotRRect(EraseCircle blot, {double scale = 1}) {
+  final double k = (scale.isFinite && scale > 0) ? scale : 1.0;
+  final double hw = blot.halfW * k;
+  final double hh = blot.halfH * k;
+  final double maxC = (hw < hh ? hw : hh);
+  final double raw = blot.corner * k;
+  final double c = raw.isFinite ? raw.clamp(0.0, maxC > 0 ? maxC : 0.0).toDouble() : 0.0;
+  return RRect.fromRectAndRadius(
+    Rect.fromCenter(center: blot.center * k, width: hw * 2, height: hh * 2),
+    Radius.circular(c),
+  );
+}
+/// 实时擦除的插值步长（纸张点）：0.4×短半轴，再夹到 0.75..8。
+///
+/// **≤0.5×短半轴是连续性判据，不是手感偏好**：步长超过半个笔刷，相邻两个形状
+/// 之间就会留下一段没擦到的墨 —— 用户看到的就是「擦除一蹦一蹦的」。
+/// 上下限只为了成本：下限让极小笔刷不至于插出成百个形状（一次拖动会变成上千
+/// 步撤销），上限让大笔刷的步数与手速同量级。下限不能突破那条判据，所以最后
+/// 与 0.5×短半轴取小 —— 判据压过成本。
+///
+/// 做成顶层函数是为了能直接单测「步长 ≤ 0.5×短半轴」这条不变量，不必合成手势。
+double pagedEraseStepFor(EraseCircle blot) {
+  final double shortSide = blot.halfW < blot.halfH ? blot.halfW : blot.halfH;
+  if (!shortSide.isFinite || shortSide <= 0) return 1.0;
+  final double soft = (shortSide * 0.4).clamp(0.75, 8.0).toDouble();
+  final double hard = shortSide * 0.5;
+  return soft < hard ? soft : hard;
+}
+
+/// **笔的粗细设置**（与 [PagedEraserSettings] 同一套做法）。
+///
+/// 值 = 笔的基础宽度（纸张点），落笔时写进 [Stroke.width] —— 所以**改粗细只
+/// 影响以后画的笔迹**，已经画好的不会回溯变粗（那会破坏用户已排好的版面）。
+/// 笔尖光标的直径直接读它 ⟹「光标多大 = 笔多粗」。
+class PagedPenSettings {
+  PagedPenSettings._();
+
+  static const double minWidth = 0.6;
+  static const double maxWidth = 16.0;
+
+  /// 笔的宽度（纸张点）。默认 [kInkFreehandWidth]。
+  static final ValueNotifier<double> width =
+      ValueNotifier<double>(kInkFreehandWidth);
+
+  /// 改宽度并夹到合法范围。返回夹完之后真正生效的值。
+  static double setWidth(double v) {
+    final double clamped = v.clamp(minWidth, maxWidth);
+    width.value = clamped.isFinite ? clamped : kInkFreehandWidth;
+    return width.value;
+  }
+}
+
+/// 一页纸上的墨层。
+///
+/// 外壳把它塞进**这张纸自己的** Stack 里（与标记层、选择层同一层），所以它的
+/// 局部坐标就是纸的显示像素 —— 换算成纸张坐标只需要除以 [scale]。
+class PagedInkLayer extends StatefulWidget {
+  const PagedInkLayer({
+    super.key,
+    required this.controller,
+    required this.pageIndex,
+    required this.pane,
+    required this.scale,
+    this.bookKey = '',
+    required this.inkColor,
+    required this.accent,
+    this.paperSize,
+    this.eraserRadius,
+  }) : assert(pane >= 1, '窗格号 1 基（与 Stroke.pane / EraserSweep.pane 同口径）');
+
+  /// 全局唯一的那一份。撤销 / 重做 / 工具 / 颜色都读它 —— 分页不另开一条栈。
+  final InkController controller;
+
+  /// 这张纸是第几页（0 基）。落笔时写进 [Stroke.page]，画的时候按它过滤。
+  final int pageIndex;
+
+  /// 这张纸在**哪一格**（1 基，与 [Stroke.pane] / [EraserSweep.pane] 同口径）。
+  ///
+  /// 为什么以前写死 1 是错的：双书时左右两格是**不同的书**，但页码会重合；
+  /// 书键 + 页号虽然暂时分得开，可「同一本书拆成左右两格看同一页」时两格的
+  /// 墨其实挂在同一个 (bookKey, page) 上 —— 只按书与页过滤，左格写的字会
+  /// 同时浮到右格，橡皮在右格一擦也会擦掉左格。窗格号才是「这一格」的身份，
+  /// 所以它必须由挂载处给，不接受默认值（默认值就是漏改的那一处）。
+  final int pane;
+
+  /// 这张纸属于哪本书（笔记书键）。落笔盖章、绘制过滤、橡皮范围都用它 ——
+  /// 早先只有页号，双书里 A 书第 3 页的墨会画到 B 书第 3 页上（用户实测）。
+  final String bookKey;
+
+  /// 这张纸的显示倍率：纸张坐标 × 它 = 本层局部像素。
+  ///
+  /// 与纸自己、「纸上矩形换算到舞台」读的是同一个数（外壳的 `_pagedScaleFor`）：
+  /// 三处各算一遍，缩放之后必然有一处对不上。
+  final double scale;
+
+  /// 普通墨色。荧光笔色从 controller 上取（那是全局设置）。
+  final ui.Color inkColor;
+
+  /// 橡皮擦与草稿的提示色。
+  final ui.Color accent;
+
+  /// 纸张尺寸（**纸张点**，与墨迹点同一口径）。null = 用本层实测尺寸 ÷ [scale]。
+  ///
+  /// 本层在纸上永远是「与纸严格重合」的一格（外壳把它 Positioned.fill 到纸的
+  /// Stack 上），所以实测就够了，宿主不必传。留这个参数是给「本层比纸大一圈」
+  /// 的将来（比如加出血边）：那时实测会把墨夹在错的矩形里。
+  final ui.Size? paperSize;
+
+  /// 橡皮笔刷半径（纸张点）。null = 读 [PagedEraserSettings.radius]。
+  final double? eraserRadius;
+
+  @override
+  State<PagedInkLayer> createState() => _PagedInkLayerState();
+}
+
+/// 正在画 / 正在擦的草稿，**纸张坐标**。它不进撤销栈 —— 抬笔才成了编辑。
+class PagedInkDraft {
+  PagedInkDraft({
+    required this.tool,
+    required this.points,
+    required this.isEraser,
+    required this.eraserMode,
+    this.pointer,
+  });
+
+  /// 发起这条草稿的 **pointer id**。
+  ///
+  /// Windows 给同一支笔同时发 `stylus` 与合成的 `mouse`，同一次落笔会有两个
+  /// pan 手势在跑。谁先结束谁就把草稿提交并置空，另一个还在 update —— 笔迹于是
+  /// 断在半途，下一笔又接不上（用户报的「第一笔完整、第二笔只有一半、第三笔没
+  /// 显示」正是这种交错）。草稿记住发起者，别的指针的 update/end 一律不理。
+  final int? pointer;
+
+  final InkTool tool;
+  final List<ui.Offset> points;
+  final bool isEraser;
+  final EraserMode eraserMode;
+
+  /// 每个点的压力（0..1），与 [points] 等长。落笔那一刻就定下这一笔「有没有压感」：
+  /// 鼠标进来是 1.0，于是整条笔迹的压力全等于 1，绘制走「无压感」那一条老路。
+  final List<double> pressures = <double>[];
+}
+
+
+
+/// 墨层的拖动识别器：**比滚动更早接受**。
+///
+/// 用户报的「用笔时界面总是乱跑」，根因不是谁抢了指针，而是**判定阈值不对**：
+/// `PanGestureRecognizer` 的 slop 是 `kPanSlop = 36`，而竖向滚动
+/// （`VerticalDragGestureRecognizer`）的 slop 是 `kTouchSlop = 18` —— 竖着画一笔时
+/// 滚动**总是先到达自己的阈值**，于是笔迹只画到一半，纸被滚走半页。
+///
+/// 这里把 slop 压到 4：落笔 4 像素就认下来，滚动再也不会先赢。与此同时**不关**
+/// 滚动容器（那是我上一版的偷懒做法：拿笔就没法翻动了），用户仍然可以滚轮、
+/// 导轨、方向键翻页；手指/鼠标不拿笔时拖动照常滚动。
+class _PagedInkPanRecognizer extends PanGestureRecognizer {
+  /// **零距离：落笔即接管（用户裁定「画笔不需要初始距离判断」）。**
+  ///
+  /// 早先 4px（防触屏滚动误判的量级）：鼠标短笔画常在 4px 内抬笔 ⟹ 竞技场
+  /// 没人 declare ⟹ tap 胜出 ⟹ 「鼠标写不了字」；0.5px 仍会吞掉纯落点的
+  /// 第一帧。用户点名要零距离 —— 任何 down 都立即 declare，墨层即刻独占
+  /// 手势，后续 move 全归笔迹；「点一下」也走 onStart（单点在 onStart
+  /// 就进草稿，抬笔提交，不依赖位移）。
+  ///
+  /// 判据取的是**总位移**而不是某一轴的位移：斜着画也照样先赢，否则斜向笔迹
+  /// 会先被竖向滚动吃掉。
+  /// 接管手势所需的最小位移（纸张前、本层像素）。
+  ///
+  /// 笔 = 0：落笔即接管（用户裁定「画笔不需要初始距离判断」，鼠标短笔画
+  /// 也常在几像素内抬笔）。
+  /// 橡皮 = 2：**纯点击要让给界面**（用户实测：笔切到橡皮状态后点不动任何
+  /// 东西 —— 零门槛识别器把所有按下都吃掉了）。擦除本来就需要移动，
+  /// 2px 的门槛不影响擦，却让「点一下」回到 UI。
+  final double minDistance;
+
+  _PagedInkPanRecognizer({this.minDistance = 0});
+
+  @override
+  bool hasSufficientGlobalDistanceToAccept(
+    PointerDeviceKind pointerDeviceKind,
+    double? deviceTouchSlop,
+  ) =>
+      minDistance <= 0 || globalDistanceMoved.abs() >= minDistance;
+}
+
+/// 有压感的手写笔迹：**逐段**画，每段宽度按两端压力的平均插值。
+///
+/// 为什么逐段而不是整条一个宽度：整条取平均会把一笔的轻重抹平，压感就白接了。
+/// 段数 = 点数 - 1，与采样同密度；数位板 60-120Hz 采样下每段只有几像素，
+/// 接缝看不出来（圆头圆角也帮忙遮住了）。
+///
+/// 只在 `tool == pen` 且 `pressures` 与 `points` 等长时调用 —— 其它情况一律走
+/// [paintInkStroke] 那条共享的老路，保证「没有压感」的观感逐像素不变。
+void paintPagedPressureStroke(
+  Canvas canvas,
+  Stroke s, {
+  required Color inkColor,
+}) {
+  final List<Offset> pts = s.points;
+  if (pts.isEmpty) return;
+  // **单点与草稿单轨**（用户裁定「渲染什么样落到纸上就什么样，不搞双轨」）：
+  // 草稿和定稿都走 [paintPagedSmoothStroke] 的同一个单点分支 —— 提交侧
+  // 把 Stroke 的 (points, pressures, nominal) 原样传进去，两边画出来必然
+  // 一样，不存在「口径对齐」这种缝合。旧双轨（两边各画一个圆、各读各的
+  // 压力）正是「落笔后变小」的根源，已删。
+  if (pts.length == 1) {
+    paintPagedSmoothStroke(
+      canvas,
+      smooth: false,
+      points: pts,
+      pressures: s.pressures ?? const <double>[1.0],
+      color: s.color ?? inkColor,
+      nominalWidth:
+          (s.width ?? kInkFreehandWidth) * kPagedPenBaseScale,
+    );
+    return;
+  }
+  // 压力表缺失或长度对不上就造一份恒 1.0 的：宽度改由笔速决定，不会退化成
+  // 「整笔一个宽度」—— 那正是「没压感」的观感。
+  final List<double>? ps = s.pressures;
+  if (ps == null || ps.length != pts.length) {
+    paintInkStroke(canvas, s, inkColor: inkColor, highlightColor: inkColor);
+    return;
+  }
+  final Color base = s.color ?? inkColor;
+  // 基础宽度取「手写基准 × [kPagedPenBaseScale]」：2.0 pt 的笔在压感曲线上
+  // 永远做不出「明显」的轻重（上限也是 2.0），必须先把绝对尺寸抬起来。
+  final double nominal =
+      (s.width ?? kInkFreehandWidth) * kPagedPenBaseScale;
+  paintPagedSmoothStroke(
+    canvas,
+    // 已提交笔迹：提交时已平滑，这里不能再按“当前强度”二次滤波。
+    smooth: false,
+    points: pts,
+    pressures: ps,
+    color: base,
+    nominalWidth: nominal,
+  );
+}
+
+/// 一条手写笔迹的最终画法：**抽稀 → 平滑 → 曲线 → 按压力分段上色**。
+///
+/// 草稿与已提交笔迹**共用这一个函数**，所以「笔还在板上时」与「抬笔之后」
+/// 的观感完全一致（用户之前报的「抬笔才看到压感」就是两条路径分家造成的）。
+///
+/// 为什么逐段而不是一整条路径：线宽要随压力变，而一条 Path 只能有一个
+/// strokeWidth。做法是把曲线切成小段、每段用两端压力的平均值设宽度 ——
+/// 接缝由 [StrokeCap.round] 盖住，看不出来。
+/// 压力表整体「薄到看不见」时的兜底（纸点单位）。
+///
+/// **为什么必须有**：perfect_freehand 的半径 = size × 压力（thinning=1.0，
+/// 见 design/CONTRACT-perfect-freehand-v1.md §3），库内**没有任何钳制** ——
+/// 数位笔驱动偶尔整笔都报 0/近 0 压力（落笔那一瞬设备没准备好），此时轮廓
+/// 是零面积多边形，drawPath 一个像素都不画：用户「写了却没有」。
+/// （proto 引擎那边同类坑见 Brush.inkVanishesAt —— 两条链同一原则：
+/// **用户写下去的墨一定看得见**，线宽略粗远好于「写了没有」。）
+///
+/// 判据：全笔**最大**直径 < 0.5pt（2 × nominalWidth × maxP）⟹ 会消失。
+/// 兜底：压力整体抬到 0.5（中等力度）—— 几何仍交给 perfect_freehand，
+/// 宽度回到「正常写字」那一档；只要有一点像样的压力就不干预（部分薄的
+/// 段落本来就是轻笔的观感，不该被整体加粗）。
+List<double> pagedVisiblePressures(
+    List<double> pressures, double nominalWidth) {
+  double maxP = 0;
+  for (final double v in pressures) {
+    if (v.isFinite && v > maxP) maxP = v;
+  }
+  if (2 * nominalWidth * maxP >= 0.5) return pressures;
+  return List<double>.filled(pressures.length, 0.5);
+}
+
+/// 抖点去重的唯一判据：相邻点相距 < 0.75pt 视为同一个点。
+///
+/// 驱动抖动让相邻点相距 0.1~1px，perfect_freehand 对**近乎重合的点**算出的轮廓
+/// 会自交，产出尖刺状多边形（用户截图里那些带锯齿的小团）。去重之后要么退化成
+/// 单点（画圆），要么剩下的点本身有意义。
+///
+/// 压力按**原下标**跟着走（只丢点、不重排），所以返回值仍然一一对应。
+(List<Offset>, List<double>) _pagedDedup(
+    List<Offset> points, List<double> pressures) {
+  final List<Offset> pts = <Offset>[];
+  final List<double> ps = <double>[];
+  for (int i = 0; i < points.length; i++) {
+    final Offset p = points[i];
+    if (pts.isNotEmpty && (p - pts.last).distance < 0.75) continue;
+    pts.add(p);
+    ps.add(i < pressures.length ? pressures[i] : 1.0);
+  }
+  return (pts, ps);
+}
+
+/// 一条笔迹的**最大压力**（非有限值与负值一律不算）。兜底 1.0。
+double _pagedMaxPressure(List<double> pressures) {
+  double maxP = 0;
+  for (final double v in pressures) {
+    if (v.isFinite && v > maxP) maxP = v;
+  }
+  return maxP <= 0 ? 1.0 : maxP;
+}
+
+/// 有一条笔迹时 perfect_freehand 的**唯一参数表**。
+///
+/// 以下六个参数**全部显式写死**，理由见 design/CONTRACT-perfect-freehand-v1.md
+/// §3/§4：
+///   ① 库默认值是可变的 static（进程级全局状态），别人写一句
+///      StrokeOptions.defaultThinning = 0.8 就会让全 app 的笔迹悄悄变样；
+///   ② 不显式给，行为会随库版本漂。
+///
+/// 绘制与擦除的布尔切除**必须**读同一份参数：各写一份的第一个后果就是轮廓
+/// 微差 —— 切出来的洞与画出来的墨对不上，边缘露出 1px 的旧墨。
+StrokeOptions pagedStrokeOptionsFor(double nominalWidth,
+        {bool isComplete = true}) =>
+    StrokeOptions(
+      // size = 直径 = 满压力时的线宽。
+      size: nominalWidth,
+      // thinning 1.0：库的半径是 size * easing(0.5 - thinning*(0.5-p))。
+      // 填 1.0 后括号内恰好 = p，于是「压力值本身就是线宽比例」。
+      thinning: 1.0,
+      // smoothing 0：它决定轮廓点最小间距（size * smoothing），间距随点密度走
+      // ⟹ 抽稀会改变形状。
+      smoothing: 0.0,
+      // streamline 0：按点数做指数平滑，平滑总量 ∝ 点数（实测 17 倍偏差）。
+      // **防抖不交给它做**，我们在采集/送库之前用 pagedSmoothByTime 做。
+      streamline: 0.0,
+      // simulatePressure false：库注释原话「If true, the input point's pressures
+      // are not used at all」—— 留着它等于真压感全丢。
+      simulatePressure: false,
+      // isComplete 显式写死（不依赖默认值）。
+      isComplete: isComplete,
+      // customTaper 必须显式给：不给时 taper 长度会退化成整笔总长
+      // （get_stroke_outline_points.dart:33/36），短笔被收成橄榄形。
+      // 这里两个方向都不开 taper，交给圆头 cap。
+      start: StrokeEndOptions.start(cap: true, taperEnabled: false),
+      end: StrokeEndOptions.end(cap: true, taperEnabled: false),
+    );
+
+/// 一条笔迹的**轮廓多边形**（纸张坐标）—— 全仓唯一来源。
+///
+/// 绘制（[paintPagedSmoothStroke]）与擦除的布尔切除（[PagedInkPainter] 里的
+/// 局部差集）都读这一处：轮廓一旦有第二份实现，切出来的洞与画出来的墨就会
+/// 分叉（表现：擦过之后边缘残留一圈旧墨，或者洞比画出来的墨大一圈）。
+///
+/// 三种形态各走一条明确的路，没有第四种：
+///   · 去重后只剩一个点 → 圆多边形（半径 = 直径 × 最大压力）；
+///   · 其余 → perfect_freehand 的轮廓（它自己按压力变宽，一次成型）。
+List<Offset> pagedStrokeOutline({
+  required List<Offset> points,
+  required List<double> pressures,
+  required double nominalWidth,
+  bool isComplete = true,
+  /// 是否在绘制时做平滑。草稿为 true；已提交笔迹为 false（提交时已烤进点列）。
+  bool smooth = true,
+}) {
+  if (points.isEmpty) return const <Offset>[];
+  final (List<Offset> pts, List<double> _) = _pagedDedup(points, pressures);
+  if (pts.isEmpty) return const <Offset>[];
+  if (pts.length == 1) {
+    // 单点：半径 = 直径 × 最大压力（与 paint 的单点分支同一个表达式）。
+    return _pagedCirclePolygon(
+        pts.first, nominalWidth * _pagedMaxPressure(pressures));
+  }
+  // **防抖在这里做**（送进几何层之前）：时间域指数滤波，与点密度无关。
+  // 强度读**设置**（工具浮窗可调），与笔宽同一个道理：渲染什么样落纸就什么样。
+  // **已提交的笔迹不再二次平滑**（smooth=false）：平滑在提交那一刻已经烤进
+  // 点列里了。早先每次 paint 都按"当前强度"滤波，于是拖平滑滑杆会把**画布上
+  // 已有的笔迹一起改形状** —— 那在数据上是假的（存的点和显示的对不上）。
+  final List<Offset> smoothed = smooth
+      ? pagedSmoothByTime(points, pressures,
+          strength: pagedSmoothStrength.value)
+      : points;
+  // 说明：pagedSmoothByTime 保持点表长度不变（只改位置），所以压力可直接按同
+  // 下标取；_indexForRatio 只是兜底，正常情况下二者等长。
+  final List<double> pressuresFor = pagedVisiblePressures(
+    pressures.length == points.length
+        ? pressures
+        : List<double>.filled(points.length, 1.0),
+    nominalWidth,
+  );
+  final List<PointVector> input = <PointVector>[
+    for (int i = 0; i < smoothed.length; i++)
+      PointVector(
+        smoothed[i].dx,
+        smoothed[i].dy,
+        pressuresFor[_indexForRatio(i, smoothed.length, pressuresFor.length)],
+      ),
+  ];
+  // **绝对不能按 list 身份缓存轮廓**：草稿复用的是同一个 points 列表，
+  // 缓存一次之后每帧都会拿到「最早那 200 点」的旧轮廓 —— 表现正是
+  // 「实时只画了前一段，其余要等抬笔（提交时是新列表）才出现」。
+  // 已提交笔迹的缓存由 _pagedStrokePictures（Picture）承担，这里不需要缓存。
+  return getStroke(
+    input,
+    options: pagedStrokeOptionsFor(nominalWidth, isComplete: isComplete),
+  );
+}
+
+/// 单点笔迹 = 一个圆（用多边形表示，供布尔运算使用）。
+///
+/// 为什么不是 drawCircle：布尔差集要的是**多边形**。32 边内接多边形与真圆的
+/// 偏差是半径的 0.5%（12pt 半径 ≈ 0.06pt），任何屏幕上都是同一个圆。
+List<Offset> _pagedCirclePolygon(Offset center, double radius) {
+  const int steps = 32;
+  if (!radius.isFinite || radius <= 0) return const <Offset>[];
+  return <Offset>[
+    for (int i = 0; i < steps; i++)
+      Offset(
+        center.dx + radius * math.cos(i * 2 * math.pi / steps),
+        center.dy + radius * math.sin(i * 2 * math.pi / steps),
+      ),
+  ];
+}
+
+void paintPagedSmoothStroke(
+  Canvas canvas, {
+  required List<Offset> points,
+  required List<double> pressures,
+  required Color color,
+  required double nominalWidth,
+  bool isComplete = true,
+  /// 是否在绘制时做平滑。草稿为 true；已提交笔迹为 false（提交时已烤进点列）。
+  bool smooth = true,
+}) {
+  if (points.isEmpty) return;
+  // ① **抖点去重**（锯齿的结构性根治）：判据只有 [_pagedDedup] 一处。
+  final (List<Offset> pts, List<double> ps) = _pagedDedup(points, pressures);
+  if (pts.isEmpty) return;
+  double maxTravel = 0;
+  for (int i = 0; i < pts.length; i++) {
+    final double d = (pts[i] - pts.first).distance;
+    if (d > maxTravel) maxTravel = d;
+  }
+  final double maxP = _pagedMaxPressure(ps);
+  // ② **单点就是圆**（半径 = 名义宽 × 该笔最大压力）：草稿与提交同一条路。
+  if (pts.length == 1) {
+    canvas.drawCircle(pts.first, nominalWidth * maxP, Paint()..color = color);
+    return;
+  }
+  // ③ **短笔画用 Flutter 自己的描边**（干净抗锯齿），不走 freehand 多边形。
+  //
+  // 用户实测：「点不动就没锯齿，点一动（哪怕几像素）就有」。原因是 freehand
+  // 的轮廓在**极细**时（压力 0.2 ⟹ 线宽 1.3pt ≈ 1px）多边形顶点直接暴露。
+  // Flutter 的 stroke 渲染在任意宽度都是平滑曲线，所以短笔画（位移 < 2 倍
+  // 线宽）改走它；长笔画仍交给 freehand（压力变宽与专业轮廓是它的价值）。
+  if (maxTravel < nominalWidth * 2) {
+    final Path shortPath = Path()..moveTo(pts.first.dx, pts.first.dy);
+    for (int i = 1; i < pts.length; i++) {
+      shortPath.lineTo(pts[i].dx, pts[i].dy);
+    }
+    canvas.drawPath(
+      shortPath,
+      Paint()
+        ..color = color
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = nominalWidth * maxP
+        ..strokeCap = StrokeCap.round
+        ..strokeJoin = StrokeJoin.round,
+    );
+    return;
+  }
+  // ④ **轮廓只有一处来源**（[pagedStrokeOutline]）：擦除时的布尔切除读的就是
+  // 同一个多边形 —— 各写一份的话，切出来的洞与画出来的墨迟早分叉。
+  final List<Offset> outline = pagedStrokeOutline(
+    points: points,
+    pressures: pressures,
+    nominalWidth: nominalWidth,
+    isComplete: isComplete,
+    smooth: smooth,
+  );
+  if (outline.isEmpty) return;
+  // 轮廓是**多边形**：填成实心，而不是描边。
+  final ui.Path path = ui.Path()..moveTo(outline.first.dx, outline.first.dy);
+  for (int i = 1; i < outline.length; i++) {
+    path.lineTo(outline[i].dx, outline[i].dy);
+  }
+  path.close();
+  canvas.drawPath(path, Paint()..color = color);
+}
+
+/// 一个擦除形状是否画得出来（NaN / 半径非正一律丢掉）。
+bool _blotUsable(EraseCircle e) =>
+    e.halfW.isFinite && e.halfH.isFinite && e.halfW > 0 && e.halfH > 0;
+
+/// 这条笔迹画出来是不是**一个填充多边形**（与 [paintPagedPressureStroke] 同一条判据）。
+///
+/// 只有它是的笔迹才走 clipper2 差集后填多边形；荧光笔 / 套索那类走画布裁剪 ——
+/// 它们的线宽、透明度、混合都在 [paintInkStroke] 里，重拼一份就是第二套墨。
+bool _fillsPolygon(Stroke s) =>
+    s.tool == InkTool.pen &&
+    s.pressures != null &&
+    s.pressures!.length == s.points.length;
+
+/// 擦除形状 → 多边形（顺时针，纸张坐标）。
+///
+/// **擦除形状的唯一离散化**：与 [pagedBlotRRect] 是同一个圆角矩形（直边精确、
+/// 四角按圆弧离散）。每角 [arcSteps] 段 ⟹ 圆是 32 边形，内接多边形与真圆的最大
+/// 偏差是半径的 0.5%（12pt 半径 ≈ 0.06pt），远小于一个像素：切口边缘看不出来。
+List<Offset> pagedBlotPolygon(EraseCircle blot, {int arcSteps = 8}) {
+  final double hw = blot.halfW;
+  final double hh = blot.halfH;
+  if (!hw.isFinite || !hh.isFinite || hw <= 0 || hh <= 0) {
+    return const <Offset>[];
+  }
+  final double rc = blot.corner.clamp(0.0, math.min(hw, hh)).toDouble();
+  final double ix = hw - rc;
+  final double iy = hh - rc;
+  final double cx = blot.center.dx;
+  final double cy = blot.center.dy;
+  final int steps = arcSteps < 1 ? 1 : arcSteps;
+  final List<Offset> out = <Offset>[];
+  // 右上 → 右下 → 左下 → 左上；每个角从「上一条直边」扫到下一条直边。
+  const List<List<double>> corners = <List<double>>[
+    <double>[1, -1],
+    <double>[1, 1],
+    <double>[-1, 1],
+    <double>[-1, -1],
+  ];
+  for (int c = 0; c < 4; c++) {
+    final double ccx = cx + corners[c][0] * ix;
+    final double ccy = cy + corners[c][1] * iy;
+    final double a0 = -math.pi / 2 + c * math.pi / 2;
+    for (int s = 0; s <= steps; s++) {
+      final double a = a0 + (math.pi / 2) * s / steps;
+      out.add(Offset(ccx + rc * math.cos(a), ccy + rc * math.sin(a)));
+    }
+  }
+  return out;
+}
+
+/// 擦除形状 → clipper2 的整数多边形（×100 = 0.01 纸张点）。
+Path64 pagedBlotPath64(EraseCircle blot, {int arcSteps = 8}) => <Point64>[
+      for (final Offset o in pagedBlotPolygon(blot, arcSteps: arcSteps))
+        Point64((o.dx * 100).round(), (o.dy * 100).round()),
+    ];
+
+/// 「外框 − 一组擦除形状」的 evenOdd 洞 —— **唯一实现**。
+///
+/// 外框算 1 层、每个形状再算 1 层 ⟹ 形状内部是洞。两处擦除都用它：
+///   · 荧光笔/套索那类（它们画出来的样子是 [paintInkStroke] 定的，改不了，
+///     只能给画布加一道裁剪）；
+///   · 笔迹**拖动中**的那一帧（见 [PagedInkPainter._drawLiveErase]）。
+/// 它与布尔结果的「外环 + 孔」是同一件事的两种算法（一个裁剪求差、一个求差
+/// 再填）⟹ 切口的形状必须来自同一个 [pagedBlotRRect]，否则两条路会分叉。
+ui.Path pagedHolePath(ui.Rect box, List<EraseCircle> blots) {
+  final ui.Path hole = ui.Path()..fillType = ui.PathFillType.evenOdd;
+  hole.addRect(box);
+  for (final EraseCircle e in blots) {
+    hole.addRRect(pagedBlotRRect(e));
+  }
+  return hole;
+}
+
+/// 「外框 − **一组互不重叠**的擦除形状」拆成若干道裁剪，逐道 clipPath ——
+/// **拖动期与荧光笔那两条路共用的唯一实现**。
+///
+/// 为什么不能只用 [pagedHolePath] 一次：evenOdd 是**异或**不是并集。一次拖动
+/// 里相邻两刀必然重叠（采样步长 = 0.4×短半轴），重叠处的绕数是 2（偶）⟹
+/// 那一片又变回墨 —— 用户看到的就是「被擦的笔迹变成斑点状，松手后才正常」。
+///
+/// 为什么不干脆求并集（Path.combine）：实测 46 个形状的并集 4.3ms、100 个
+/// 21.8ms，而拖动期每帧都在变，缓存命不中（预算 2ms）。
+///
+/// 这里用的是「组内不重叠 ⟹ evenOdd 就等于并集」：按外接矩形把形状贪心分到
+/// 第一组不冲突的组里，组内形状互不重叠（bbox 不交 ⟹ 形状必不交），一次
+/// evenOdd 裁剪就是对的；组与组之间靠 clipPath **相交**叠加，于是整体恰好是
+/// 「外框 − 全部形状的并集」。实测 100 个形状 5 组、每帧 184µs。
+///
+/// 形状数量与组数都不设上限：组的数量就是重叠深度（拖动扫过去通常 4~6 组），
+/// 与擦了多少刀无关 —— 长拖动不会退化。
+List<ui.Path> pagedCutClips(ui.Rect box, List<EraseCircle> blots) {
+  if (blots.isEmpty) return <ui.Path>[];
+  final List<List<EraseCircle>> groups = <List<EraseCircle>>[];
+  for (final EraseCircle e in blots) {
+    final Rect b = e.bounds;
+    List<EraseCircle>? target;
+    for (final List<EraseCircle> g in groups) {
+      bool clash = false;
+      for (final EraseCircle o in g) {
+        if (o.bounds.overlaps(b)) {
+          clash = true;
+          break;
+        }
+      }
+      if (!clash) {
+        target = g;
+        break;
+      }
+    }
+    if (target == null) {
+      groups.add(<EraseCircle>[e]);
+    } else {
+      target.add(e);
+    }
+  }
+  return <ui.Path>[
+    for (final List<EraseCircle> g in groups) pagedHolePath(box, g),
+  ];
+}
+
+/// 轮廓多边形 → clipper2 的整数多边形（×100 = 0.01 纸张点）。
+Path64 _pagedPath64Of(List<Offset> poly) => <Point64>[
+      for (final Offset o in poly)
+        Point64((o.dx * 100).round(), (o.dy * 100).round()),
+    ];
+
+/// 最近一次单笔切割的耗时（微秒）。测试读数，生产路径没有读者。
+///
+/// 为什么要这个数：擦除的代价全部压在「一次布尔差集」上，而它是**可以量出来**
+/// 的 —— 有数字才谈得上「拖橡皮不卡」，不靠推理。
+int pagedLastCutUs = 0;
+
+/// 拖动中**一帧擦除**的耗时（微秒），与 [pagedLastCutUs] 配对：
+/// 一个量「拖动中的裁剪」，一个量「抬笔后的布尔」。生产路径没有读者。
+int pagedLastEraseUs = 0;
+
+/// 拖动中每帧的耗时预算（微秒）。超了就打一行 ERASE-OVERRUN ——
+/// 拖动中每帧都打会把日志刷掉（60 行/秒），所以只记**越界**的那几帧。
+const int pagedEraseBudgetUs = 2000;
+
+/// **笔迹 → ui.Picture 缓存**（Skia display list，业界通行做法）。
+///
+/// 笔迹不可变 ⟹ 一条笔迹只需录一次，之后每帧 drawPicture 交给 GPU，
+/// 代价与笔迹长度无关。这是「长笔迹不卡」的关键：缓存中间结果（轮廓）
+/// 不行 —— 长笔迹提交那一刻仍要算一整遍。
+/// 键是**绘制签名**（[_PagedStrokeSig]），不是对象身份 —— 理由见文件末
+/// [_PagedStrokeSig] 的注释：擦除会换掉 Stroke 对象，身份键必然失效。
+/// 探针：本帧重录 / 命中 / 画了多少条笔迹。只用于定位"擦除后闪烁"。
+int _paintRecCount = 0;
+int _paintHitCount = 0;
+int _paintStrokeCount = 0;
+int _paintFrameCount = 0;
+_PagedStrokeSig? _lastHitSig;
+final DateTime _paintProbeStart = DateTime.now();
+
+final Map<_PagedStrokeSig, ui.Picture> _pagedStrokePictures =
+    <_PagedStrokeSig, ui.Picture>{};
+
+/// 缓存容量：插入顺序淘汰最旧的一条（**不整表清空** —— 清空会让下一帧重录
+/// 全页笔迹，那是一次半秒级停顿，用户实测「切完光标卡半秒」）。
+const int _kStrokePictureCap = 1024;
+
+/// **轮廓记忆**：同一份几何只生成一次轮廓。
+///
+/// 为什么必须有它：擦一刀就换一个新 Stroke 对象（[FreehandStroke.withErasedMerged]），
+/// 而点列内容一个字节都没变 ⟹ 轮廓必然一样。拖动一次橡皮几十个采样点，每个采样点
+/// 都重算一遍整条轮廓（1000 点实测 2.8~5.6ms、2000 点 10~20ms），这就是「擦的时候
+/// 很卡」的一半成本。
+///
+/// 键是**几何摘要**（[_pagedStrokeGeomHashOf] 按对象身份记忆，一条笔迹只算一次），
+/// 不是对象身份 —— 理由与 [_PagedStrokeSig] 同一条：擦除会换掉对象。
+final Map<int, List<Offset>> _pagedOutlines = <int, List<Offset>>{};
+
+/// 轮廓记忆容量（插入顺序淘汰最旧的一条）。
+///
+/// 比 Picture 缓存小得多：这里存的是**点列**（2000 点 ≈ 64KB），128 条是
+/// 8MB 级；一次拖动只用到被擦的那几条，128 条足够覆盖一页。
+const int _kOutlineCap = 128;
+
+/// 真正算过几次整条轮廓（测试读数：一次拖动应该只涨一次）。
+int pagedOutlineBuilds = 0;
+
+/// 归零 [pagedOutlineBuilds]（测试用；生产不调）。
+void pagedResetOutlineBuilds() => pagedOutlineBuilds = 0;
+
+/// 已提交笔迹的轮廓（擦除 / 布尔切割的**唯一入口**）。
+///
+/// 只给**已提交**笔迹用：草稿的点列是原地追加的可变 List，按内容记忆会把
+/// 「最早那 200 点」的旧轮廓缓存下来（[pagedStrokeOutline] 里那段注释）。
+List<Offset> pagedStrokeOutlineOf(FreehandStroke s, double nominalWidth) {
+  final int key = Object.hash(s.tool.index, nominalWidth, s.points.length,
+      s.pressures?.length ?? -1, _pagedStrokeGeomHashOf(s));
+  final List<Offset>? hit = _pagedOutlines[key];
+  if (hit != null) return hit;
+  final List<Offset> built = pagedStrokeOutline(
+    points: s.points,
+    pressures: s.pressures ?? const <double>[],
+    nominalWidth: nominalWidth,
+    isComplete: true,
+    smooth: false,
+  );
+  pagedOutlineBuilds++;
+  while (_pagedOutlines.length >= _kOutlineCap) {
+    _pagedOutlines.remove(_pagedOutlines.keys.first);
+  }
+  _pagedOutlines[key] = built;
+  return built;
+}
+
+/// Picture 录制次数（只增；排查与测试读数，生产路径没有读者）。
+///
+/// 为什么要有这个数：擦除时每条被擦笔迹都会被换成**新的 Stroke 对象**
+/// （FreehandStroke.withErased 新建一条），缓存若按对象身份命中就永不命中 ——
+/// 于是每帧把整条长笔迹重录一遍。这个计数器是「卡在哪里」的唯一量化依据，
+/// 测试数它，不靠推理。
+int pagedStrokeRecordCount = 0;
+
+/// 归零 [pagedStrokeRecordCount]（测试用；生产不调）。
+void pagedResetStrokeRecordCount() => pagedStrokeRecordCount = 0;
+
+/// 一条笔迹**画出来长什么样**的全部判据，装成一把缓存键。
+///
+/// 为什么不用对象身份：擦除把被擦笔迹换成 FreehandStroke.withErased 造出的
+/// **新对象**（连点列都重新包了一层不可变副本），身份键于是每移动一次就失效，
+/// 表现为「整条长笔迹每帧重录」。几何一样的两条笔迹画出来必然逐像素一样，
+/// 所以按几何签名共用一张 Picture 是正确的。
+///
+/// 刻意**不用 erased 的列表身份**、只用它的内容摘要（[masks]）：擦一次会换掉
+/// 整条笔迹的对象（连点列都重新包一层），按列表身份比就等于每次擦都算变。
+/// 刻意**含 inkColor/highlightColor**：它们也决定像素 —— 早先按身份缓存时这是
+/// 个漏，切主题后已缓存的笔迹还留着旧颜色。
+final class _PagedStrokeSig {
+  const _PagedStrokeSig({
+    required this.tool,
+    required this.width,
+    required this.color,
+    required this.page,
+    required this.bookKey,
+    required this.pointCount,
+    required this.pressureCount,
+    required this.geomHash,
+    required this.masks,
+    required this.ink,
+    required this.highlight,
+  });
+
+  factory _PagedStrokeSig.of(Stroke s, int ink, int highlight) =>
+      _PagedStrokeSig(
+        tool: s.tool.index,
+        // 宽度/颜色参与像素：NaN 归一成 null（NaN != NaN 会让键永不命中）。
+        width: (s.width != null && s.width!.isFinite) ? s.width : null,
+        color: s.color?.toARGB32(),
+        page: s.page ?? -1,
+        bookKey: s.bookKey,
+        pointCount: s.points.length,
+        pressureCount: s.pressures?.length ?? -1,
+        geomHash: _pagedStrokeGeomHashOf(s),
+        masks: _pagedEraseSigOf(s),
+        ink: ink,
+        highlight: highlight,
+      );
+
+  final int tool;
+  final double? width;
+  final int? color;
+  final int page;
+  final String bookKey;
+  final int pointCount;
+  final int pressureCount;
+  final int geomHash;
+
+  /// 擦除形状的摘要（[FreehandStroke.erased]，0 = 没被擦过）。
+  ///
+  /// **必须进签名**：擦一次换掉的是这一条笔迹画出来的像素，签名不含它就等于
+  /// 「擦了不重录」—— 屏幕上一切照旧，直到碰巧因为别的原因重录。
+  final int masks;
+
+  final int ink;
+  final int highlight;
+
+  /// 探针用：把标签展开成一行可比对的文本。
+  String dump() =>
+      'tool=$tool w=$width c=$color page=$page book=$bookKey n=$pointCount '
+      'pn=$pressureCount gh=$geomHash m=$masks ink=$ink hl=$highlight';
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is _PagedStrokeSig &&
+          other.tool == tool &&
+          other.width == width &&
+          other.color == color &&
+          other.page == page &&
+          other.bookKey == bookKey &&
+          other.pointCount == pointCount &&
+          other.pressureCount == pressureCount &&
+          other.geomHash == geomHash &&
+          other.masks == masks &&
+          other.ink == ink &&
+          other.highlight == highlight);
+
+  @override
+  int get hashCode => Object.hash(tool, width, color, page, bookKey,
+      pointCount, pressureCount, geomHash, masks, ink, highlight);
+}
+
+/// 点列 + 压力的内容哈希（按对象身份记忆，一条笔迹只算一次）。
+///
+/// 为什么要记忆：干净笔迹（没被擦过）同一个对象会一直画下去，第一次之后零成本
+/// —— 用户最在意的「画长笔迹别卡」这条路一个字节都没多花。
+/// 被擦过的笔迹每步都是新对象，于是每帧重算一次 O(n) 整数哈希：2000 点约
+/// 十微秒级，换掉的是整条轮廓重算 + 整条重录（实测 0.4ms 以上、且随点数涨）。
+/// Expando 按身份存、对象回收即消失，不需要自己淘汰。
+final Expando<int> _pagedStrokeGeomHash = Expando<int>('pagedInkGeomHash');
+
+int _pagedStrokeGeomHashOf(Stroke s) {
+  final int? memo = _pagedStrokeGeomHash[s];
+  if (memo != null) return memo;
+  // FNV-1a 折叠（64 位整数自然回绕）：逐点混入，不做采样 —— 采样会让两条
+  // 只在未采样处不同的笔迹撞键，那是「画错笔迹」级别的错。
+  int h = 0x811C9DC5;
+  for (final ui.Offset o in s.points) {
+    h = (h ^ o.dx.hashCode) * 0x01000193;
+    h = (h ^ o.dy.hashCode) * 0x01000193;
+  }
+  // **刻意不含 erased**：形状进的是同一把签名里的 [masks] 摘要，不进几何哈希 ——
+  // 几何哈希按对象身份记忆，一条干净笔迹只算一次；形状折进来就得每次擦都重算。
+
+  final List<double>? ps = s.pressures;
+  if (ps != null) {
+    // 压力决定逐段宽度 ⟹ 必须进键，否则「同点列不同压力」会共用一张图。
+    for (final double v in ps) {
+      h = (h ^ v.hashCode) * 0x01000193;
+    }
+  }
+  return _pagedStrokeGeomHash[s] = h;
+}
+
+/// 擦除形状的内容摘要（0 = 没被擦过）。
+///
+/// 每个分量都必须进：少一个就会漏掉「原地挪一点」「只改圆角」这种看得见的改动，
+/// 表现是擦了不重录（屏幕上没变化）。
+int _pagedEraseSigOf(Stroke s) {
+  if (s is! FreehandStroke || s.erased.isEmpty) return 0;
+  int h = 0x811C9DC5 ^ s.erased.length;
+  for (final EraseCircle e in s.erased) {
+    h = (h ^ e.center.dx.hashCode) * 0x01000193;
+    h = (h ^ e.center.dy.hashCode) * 0x01000193;
+    h = (h ^ e.halfW.hashCode) * 0x01000193;
+    h = (h ^ e.halfH.hashCode) * 0x01000193;
+    h = (h ^ e.corner.hashCode) * 0x01000193;
+  }
+  return h;
+}
+
+int _drawProbeCount = 0;
+int _drawProbePts = 0;
+double _drawProbeLastX = 0;
+double _drawProbeLastY = 0;
+
+/// hover 计数（每秒重置）：区分「画布没刷新」与「没有 hover」。
+int pagedHoverProbe = 0;
+DateTime _drawProbeSince = DateTime.now();
+
+/// 探针：画的时候手里的点是不是最新的（每秒一行）。
+ui.Size pagedLastPaintSize = ui.Size.zero;
+
+void _drawProbe(PagedInkDraft d, ui.Size size) {
+  _drawProbeCount++;
+  _drawProbePts = d.points.length;
+  if (d.points.isNotEmpty) {
+    _drawProbeLastX = d.points.last.dx;
+    _drawProbeLastY = d.points.last.dy;
+  }
+  final DateTime now = DateTime.now();
+  final int ms = now.difference(_drawProbeSince).inMilliseconds;
+  if (ms < 1000) return;
+  Log.instance.info('perf',
+      'DRAW ${ms}ms n=$_drawProbeCount pts=$_drawProbePts '
+      'lastX=${_drawProbeLastX.toStringAsFixed(0)} '
+      'lastY=${_drawProbeLastY.toStringAsFixed(0)} hover=$pagedHoverProbe '
+      'size=${size.width.toStringAsFixed(0)}x${size.height.toStringAsFixed(0)}');
+  _drawProbeCount = 0;
+  _drawProbeSince = now;
+}
+// ── 笔迹平滑（防抖 + 曲线插值）──────────────────────────────────────────────
+//
+// 用户的原话：「这个字迹一直在抖动，你是否加了防抖算法或者说顺滑系数？参考
+// 专业软件 ps，krita 那种的」。答案是：之前**什么滤波都没做** ——
+// 原始采样点直接 drawLine，于是两头一起抖：
+//   · 笔自身有几十个单位的定位抖动；
+//   · 采样稀疏（实测一笔 300ms 只有 32 个点），折线转角肉眼可见。
+//
+// 专业软件那套这里分两步落地，两步做的事不同、不能互相替代：
+//   1 **输入滤波**（本段的 [smoothPagedPoints]）：先对原始点做低通，把高频抖动
+//     压掉。PS/Krita 的「防抖（stabilizer）」就是这一层，强度可调。
+//   2 **曲线插值**（[pagedStrokePath]）：折线换成 Catmull-Rom 三次曲线，转角
+//     变成圆弧。Krita 叫「启用笔迹平滑」，本质同一条。
+//
+// 只做 1 会「抖但软」，只做 2 会「平滑但仍然起伏」——两个都要。
+
+/// 防抖强度（0 = 关闭，1 = 最强）——**这是我们自己的滤波参数，不是库的 streamline**。
+///
+/// 依据 `design/CONTRACT-perfect-freehand-v1.md` §8：`streamline` 是「每个点向上一个
+/// 平滑点混合固定比例」，平滑总量 ∝ 点数 —— 采样率一变形状就变（实测 0.04px →
+/// 0.67px，17 倍），而且有滞后、末端会跳。所以它被写死为 0，防抖改由我们在
+/// **采集期**做一次（见 [pagedSmoothByTime]）。
+///
+/// 0.55 是权衡后的取值：太低（<0.3）压不住笔的抖动；太高（>0.75）会「粘笔」——
+/// 笔尖已经拐弯了线还在后面追，写汉字时收笔会糊成一团。
+const double kPagedSmoothStrength = 0.55;
+
+/// 平滑强度的**唯一来源**（工具浮窗可调；只影响之后画的笔迹）。
+///
+/// 为什么放在墨层而不是宿主：宿主不能反向被墨层 import（会成环），而墨层必须
+/// 在采集/绘制时读它。所以它和 `PagedPenSettings.width` 一样住在墨层，宿主只读写。
+final ValueNotifier<double> pagedSmoothStrength =
+    ValueNotifier<double>(kPagedSmoothStrength);
+
+const double kPagedSmoothStrengthMin = 0.0;
+const double kPagedSmoothStrengthMax = 1.0;
+
+/// 改平滑强度并夹到 0..1。返回夹完之后真正生效的值。
+double setPagedSmoothStrength(double v) {
+  pagedSmoothStrength.value = v.isFinite
+      ? v.clamp(kPagedSmoothStrengthMin, kPagedSmoothStrengthMax).toDouble()
+      : kPagedSmoothStrength;
+  return pagedSmoothStrength.value;
+}
+
+/// 防抖的时间常数（毫秒）。
+///
+/// **用时间而不是点数**：`CONTRACT §8.3` 要求滤波与点密度无关。按时间常数衰减
+/// 满足 exp(-a)·exp(-b) = exp(-(a+b))，采样率翻倍时两个半步≈原来的一步。
+/// 12 ms ≈ 60Hz 下一帧的量级：压得住手抖，又不至于让墨明显落后于笔尖。
+const double kPagedSmoothTauMs = 12.0;
+
+// ── 防抖：时间域滤波（与点密度无关）────────────────────────────────────────
+
+/// 时间域指数滤波。**这是我们的防抖实现，不是 perfect_freehand 的 streamline。**
+///
+/// 为什么必须是时间域（CONTRACT §8.3 / §8.4）：
+///   按「每点混合固定比例」做（= streamline 那一族），平滑总量 ∝ 点数；同一次手抖，
+///   200 点与抽稀成 40 点，强度差 5 倍。CONTRACT 给的判据是「采样率翻倍，形状必须
+///   不变」，那一族过不了（实测 17 倍偏差）。
+///
+/// 这里按 **dt / tau** 衰减：采样率翻倍时，两次半步的合成 ≈ 原来的一步，形状与
+/// 点密度无关。
+///
+/// [points] 与 [pressures] 平行；压力跟着点走（滤波只改位置，不改压力）。
+/// 首点不动（起笔必须准），末点不动（收笔落在笔尖停的地方）。
+List<Offset> pagedSmoothByTime(
+  List<Offset> points,
+  List<double> pressures, {
+  double tauMs = kPagedSmoothTauMs,
+  double strength = kPagedSmoothStrength,
+  double assumedDtMs = 8.0,
+}) {
+  if (points.length < 3 || strength <= 0 || tauMs <= 0) return points;
+  // 我们没有逐点时间戳（Stroke 里只存坐标与压力），所以按实测中位采样间隔
+  // 8ms 估算 dt —— 日志实测 p50 = 8ms（125Hz）。
+  //
+  // 这不是「密度相关」：dt 是**估算的物理时间**，不随点数变化。将来若把时间戳
+  // 存进 Stroke（InkPoint 已有 t 字段），改成真实 dt 即可，算法不变。
+  final double dt = assumedDtMs <= 0 ? 8.0 : assumedDtMs;
+  final double a = 1 - math.exp(-dt / tauMs);
+  final double mix = a * strength.clamp(0.0, 1.0);
+  final List<Offset> out = <Offset>[points.first];
+  Offset last = points.first;
+  for (int i = 1; i < points.length - 1; i++) {
+    last = Offset(
+      last.dx + (points[i].dx - last.dx) * mix,
+      last.dy + (points[i].dy - last.dy) * mix,
+    );
+    out.add(last);
+  }
+  out.add(points.last);
+  return out;
+}
+
+/// PointerDown 时要不要丢掉旧草稿。
+///
+/// **只在同一设备又按下时丢**：那是「上一笔没收尾就重按」，留着新笔画会接在旧
+/// 尾巴上。
+///
+/// stylus 与 mouse **不能算重按**：Windows 会给同一支笔同时发 `stylus` 与合成的
+/// `mouse`（Windows Ink 指针提升）。无条件清草稿的话，笔尖一落第二下就把刚建立
+/// 的那一笔清掉了 —— 用户看到「下笔一刹那有显示，很快就没了」，而且草稿没了之后
+/// _onPanUpdate 直接 return，后续笔画完全不响应。
+bool pagedShouldDropDraftOnDown(
+  PointerDeviceKind? previous,
+  PointerDeviceKind incoming,
+) {
+  if (previous == null) return false;
+  if (previous == incoming) return true;
+  final bool promoted = (previous == PointerDeviceKind.stylus &&
+          incoming == PointerDeviceKind.mouse) ||
+      (previous == PointerDeviceKind.mouse &&
+          incoming == PointerDeviceKind.stylus);
+  return !promoted;
+}
+
+/// 两个不同长度的平行表之间取下标（按比例映射，避免越界）。
+int _indexForRatio(int i, int fromLen, int toLen) {
+  if (toLen <= 0) return 0;
+  if (fromLen <= 1) return 0;
+  final double t = i / (fromLen - 1);
+  return (t * (toLen - 1)).round().clamp(0, toLen - 1);
+}
+/// 分页手写的**绝对基准缩放**。
+///
+/// [kInkFreehandWidth] = 2.0 pt 是连续流那边的基准（那些页面小、贴近 CSS 像素）。
+/// 分页这边的纸是 420×630 并被缩放到整屏，同样的 2 pt 在屏幕上偏细、压感区间
+/// 也就拉不开。×[1.6] 后基准是 3.2 pt，配合 [pagedPressureWidthFactor] 的
+/// 0.15–1.0 区间，一笔之内从 0.48 pt 到 3.2 pt —— 轻重一眼能看出来。
+///
+/// 只影响**分页**这一条路；连续流与 PDF 的墨不受影响（它们不走这个函数）。
+const double kPagedPenBaseScale = 1.6;
+
+/// 「这就是一个点」的位移上限（纸张点，**固定值、不乘压力**）。
+///
+/// 为什么固定：驱动抖动是绝对像素（1~5px），与压力无关；旧判据乘压力后
+/// 在轻压笔（0.2）时阈值只剩 0.6pt，抖动全部漏过 ⟹ 胶囊轮廓 + 锯齿
+///（用户截图：鼠标正圆、数位笔又小又锯）。取 3pt ≈ 一次落笔的手抖幅度。
+const double kPagedDotTravel = 3.0;
+
+/// 压力 → 线宽倍率。1.0 = 不用压感时的宽度。
+///
+/// **为什么下限压到 0.15**：笔的基础线宽只有 [kInkFreehandWidth] = 2.0 pt，
+/// 而上一版是 0.45–1.0 —— 实际线宽 0.9–2.0 pt，两端只差 1 个像素。用户的原话
+/// 是「有一点点粗细变化，但很不明显」，那是这条曲线的必然结果，不是他看错了。
+/// 现在给 0.15–1.0（6.7 倍）：实际线宽 0.3–2.0 pt，轻按是发丝、重按是正常
+/// 笔宽，一笔之内就能看出轻重。
+///
+/// 端点行为（这两条别改，各有理由）：
+///   · **p = 1.0 → 倍率正好 1.0**：鼠标 / 触屏的压力恒为 1.0，所以它们的
+///     观感与接入压感之前**逐像素一致**。若让 p=1 时倍率 > 1，所有鼠标用户的
+///     线会整体变粗 —— 那是悄悄改别人的观感。
+///   · **p → 0 → 0.15（不归零）**：轻按不能画出断笔。
+///
+/// 想换手感只改这两个常数，别在绘制处再乘一次。
+double pagedPressureWidthFactor(double pressure) {
+  final double p = (pressure.isFinite && pressure > 0)
+      ? pressure.clamp(0.0, 1.0)
+      : 1.0;
+  return 0.15 + 0.85 * p;
+}
+
+/// 从指针事件里取压力。
+///
+/// 鼠标恒为 1.0（Windows 上鼠标的 pressure 常常是 0 或 0.5 这种无意义值，
+/// 直接采信会让鼠标画的线忽粗忽细）；触摸屏同理按 1.0。只有数位笔才采信它自己的
+/// 压力值。
+/// 强制采信压力（环境变量 `NC_PRESSURE=1`）。
+///
+/// 为什么要有这个开关：Windows 上关了「Windows Ink」的笔，系统把它当**鼠标**
+/// 上报，`kind` 是 mouse、`pressure` 也没有意义 —— 那种情况下按鼠标处理才是对的。
+/// 但用户想验证「我的板子到底给不给压力」时，需要一条不看设备类型的路。
+bool forcePagedPressure = false;
+
+/// **手指与笔功能分离**（用户命名的开关）。
+///
+/// false（默认）= 触摸当鼠标：手指点击 / 拖拽 / 文本操作全走指针那套，
+/// 不会留笔迹；true = 触摸独立：单指触摸可当笔画（手指画画），
+/// 双指捏合等仍由阅读器的缩放手势处理（墨层只在单指时接管 —— 第二指
+/// 落下时捏合识别器与墨层 pan 在竞技场竞争，捏合先成立，墨层收到 cancel）。
+bool pagedTouchIsTouch = false;
+
+/// 自绘光标的**唯一**种类（系统光标是否隐藏、画圆点还是圆环，全看它）。
+///
+/// 为什么做成一个函数：此前宿主层与墨层各写一套判据，结果两套不一致 ——
+/// 一处隐藏系统光标、另一处没隐藏，屏幕上就同时出现两个光标；一处切了、
+/// 另一处没切，就是“切橡皮光标不出现/卡住”。判据只准写一处。
+enum PagedCursorKind {
+  /// 不画任何自绘光标（系统光标照常显示）。
+  none,
+
+  /// 笔：半透明笔尖圆点。
+  dot,
+
+  /// 橡皮：半透明圆环，半径 = 擦除半径。
+  ring,
+}
+
+/// 由工具与「笔尾橡皮」状态推出光标种类 —— **唯一实现**。
+PagedCursorKind pagedCursorKind({
+  required InkTool tool,
+  required bool deviceEraser,
+}) {
+  if (deviceEraser || tool == InkTool.eraser) return PagedCursorKind.ring;
+  if (tool == InkTool.pen) return PagedCursorKind.dot;
+  return PagedCursorKind.none;
+}
+
+/// 笔接触是否正在进行（stylus / invertedStylus 按着）。
+///
+/// Windows 笔在接触过程中会额外合成一串 mouse 事件。那些 mouse down 会进手势
+/// 竞技场，而 PanGestureRecognizer 一次只跟一个指针 —— 它一旦跟上了那个迟迟
+/// 不收尾的合成 mouse，后续 stylus down 就进不了场：没有 panStart、没有 move
+/// 更新，表现就是「不许录入」（日志实证 panEnd ptr=14 owner=null）。
+/// 笔按着时把 mouse 摘掉，合成流就不再捣乱。
+bool pagedPenContactActive = false;
+
+/// **最后一次指针的全局坐标**（宿主的舞台 MouseRegion 写入）。
+///
+/// 为什么放在全局而不是墨层自己记：墨层在鼠标/选择模式下整棵在 IgnorePointer
+/// 里，hover 一个都收不到；而 opaque:false 的 MouseRegion 也只有孩子被命中时
+/// 才进命中链 —— 两条路都拿不到位置。宿主舞台层一定有孩子被命中，所以由它
+/// 记全局坐标，墨层需要时自己换算成纸坐标。
+ui.Offset? pagedLastGlobalPointer;
+
+/// 上面那个坐标的写入时刻（两个来源取新者用）。
+DateTime pagedLastGlobalPointerAt = DateTime.fromMillisecondsSinceEpoch(0);
+
+/// 光标位置变更信号：**专门用来触发重绘**。
+///
+/// 为什么必须有它：墨层的重绘只由 `_bump()` 驱动，而 `_bump()` 只在墨层自己收到
+/// 事件时调用。舞台层收到 hover 时只更新了坐标变量 —— 画面不会重画，于是
+/// 「指针一直在动、圈却停在原地」（用户实测）。舞台层每次 hover 递增这里，
+/// painter 监听它：位置一变就重画。
+final ValueNotifier<int> pagedCursorTick = ValueNotifier<int>(0);
+
+void pagedNoteCursorMoved() => pagedCursorTick.value++;
+
+/// 墨层的手势识别器该收哪些设备（见 [pagedTouchIsTouch] 的注释）。
+Set<PointerDeviceKind> pagedInkDevices() => pagedPenContactActive
+    ? const <PointerDeviceKind>{
+        PointerDeviceKind.stylus,
+        PointerDeviceKind.invertedStylus,
+      }
+    : pagedTouchIsTouch
+    ? const <PointerDeviceKind>{
+        PointerDeviceKind.mouse,
+        PointerDeviceKind.stylus,
+        PointerDeviceKind.invertedStylus,
+        PointerDeviceKind.touch,
+      }
+    : const <PointerDeviceKind>{
+        PointerDeviceKind.mouse,
+        PointerDeviceKind.stylus,
+        PointerDeviceKind.invertedStylus,
+      };
+
+/// 把一次指针事件的压力**归一化到 0..1**。
+///
+/// 关键在「归一化」而不是「夹取」：数位板报的 often 是设备原始量程，不是 0..1。
+/// 实测这台 XP-Pen 报的是 `pressure=91..1024`、`pressureMin=0`、`pressureMax=1024`
+/// —— 早先代码直接 `clamp(0,1)`，于是**每一个值都被夹成 1.0**，压感看起来
+/// 完全没生效（用户报的「依旧没压感」就是这么来的，数据一直都在）。
+///
+/// 所以必须按设备自己的量程折算：
+///   normalized = (p - min) / (max - min)
+/// 量程退化（max <= min，鼠标常见）时返回 1.0。
+double pagedNormalizedPressure(PointerEvent e) {
+  final double p = e.pressure;
+  final double lo = e.pressureMin;
+  final double hi = e.pressureMax;
+  if (!p.isFinite) return 1.0;
+  // 量程无效（鼠标、触屏这类不报压感的设备）⇒ 恒 1.0，与加压感之前一致。
+  if (!lo.isFinite || !hi.isFinite || hi <= lo) return 1.0;
+  final double t = (p - lo) / (hi - lo);
+  if (!t.isFinite) return 1.0;
+  return t.clamp(0.0, 1.0);
+}
+
+double pagedPressureOf(PointerEvent e) {
+  // 鼠标 / 触屏不报压感：恒 1.0，观感与加压感之前逐像素一致。
+  if (e.kind == PointerDeviceKind.mouse ||
+      e.kind == PointerDeviceKind.touch ||
+      e.kind == PointerDeviceKind.trackpad) {
+    return 1.0;
+  }
+  return pagedNormalizedPressure(e);
+}
+
+class _PagedInkLayerState extends State<PagedInkLayer> {
+  PagedInkDraft? _draft;
+
+  /// 草稿是**原地改点**的（每帧新建 List 太亏），对象身份不变，
+  /// 绘制层只能靠这个计数知道该重画了。
+  int _draftTick = 0;
+
+  /// 草稿变化信号。**只触发 CustomPaint 重绘，不重建 widget 树**。
+  ///
+  /// 为什么不用 setState：手写时每个 PointerMove 都会走到这里（实测中位间隔
+  /// 8ms ≈ 125Hz），而 setState 会重建整棵子树（ClipRRect → RawGestureDetector
+  /// → CustomPaint …）。125 次/秒的树重建是纯粹的浪费，也是延迟与卡顿的来源。
+  /// 改成 ValueNotifier + RepaintBoundary 后，每帧只重跑 paint()。
+  final ValueNotifier<int> _repaint = ValueNotifier<int>(0);
+
+  /// 标记草稿变了：值加一即触发重绘。
+  void _bump() {
+    _draftTick++;
+    _repaint.value = _draftTick;
+  }
+
+  /// 橡皮的圆环位置（纸张坐标）。null = 不画圆环。
+  ///
+  /// 鼠标用 [MouseRegion.onHover] 喂它；拖动时由 pan 回调顺手更新 ——
+  /// 按下之后 onHover 就不再来了，只靠 hover 的话「按住拖动」时圆环会定住。
+  ui.Offset? _cursor;
+
+  /// 纸张尺寸（纸张点）。由 [LayoutBuilder] 每次布局刷新 —— 它只是把「上一帧
+  /// 已经量到的尺寸」记下来给手势回调读，所以不在 build 里 setState。
+  ui.Size _paper = ui.Size.zero;
+
+  /// 最近一次指针事件报上来的压力（0..1）。
+  ///
+  /// 为什么要这样一个「旁听值」：GestureDetector 的 onPanStart/onPanUpdate 给的
+  /// 是 DragStartDetails / DragUpdateDetails，**里面没有 pressure** —— 压感只在
+  /// 原始 PointerEvent 上。所以手势仍归 GestureDetector（它要参与竞技场，否则
+  /// 拖笔时纸会跟着滚），压力由一个完全旁听的 Listener 记下来。
+  ///
+  /// 代价是一个事件的滞后（Listener 与手势回调在同一次派发里，顺序差一层），
+  /// 60Hz 下约十几毫秒，笔迹上看不出来。
+  double _lastPressure = 1.0;
+
+  /// 当前草稿是被哪种设备画起来的（stylus / mouse / touch）。
+  ///
+  /// 用来区分「同一支笔的提升事件」与「真的换了输入设备」—— 见 _onPointerDown
+  /// 里那段注释（无条件清草稿会把刚建立的那一笔清掉）。
+  PointerDeviceKind? _draftKind;
+
+  /// 最近一次 PointerDown 的设备类型（panStart 要用它给草稿记来源）。
+  PointerDeviceKind? _lastDownKind;
+
+  /// 最近一次 PointerDown 的指针 id（panStart 用它认领草稿）。
+  int? _lastDownPointer;
+
+  void _setDraftKind(PointerDeviceKind? k) => _draftKind = k;
+
+  /// 上一次写进日志的压力（只为减少日志量）。
+  double _lastLoggedPressure = -1;
+
+
+  double get _k =>
+      (widget.scale.isFinite && widget.scale > 0) ? widget.scale : 1.0;
+
+  /// 生效的橡皮半径（纸张点）。参数优先，其次是全局设置。
+  double get _eraserRadius {
+    final double r = widget.eraserRadius ?? PagedEraserSettings.radius.value;
+    return (r.isFinite && r > 0) ? r : kPagedEraserRadius;
+  }
+
+  /// 交给下层（InkController）的遮罩形状：尺寸用**生效半径**，形状/比例仍是
+  /// [PagedEraserSettings.blotAt] 那一处判据。
+  EraseCircle _eraserBlotAt(ui.Offset center) =>
+      PagedEraserSettings.blotAt(center, halfW: _eraserRadius);
+
+  /// 把一个**纸张坐标**的点夹进纸张矩形。
+  ///
+  /// 上界是纸张尺寸（point），不是它的显示像素 —— 局部像素除以 [_k] 之后才
+  /// 是纸张坐标，这一步一旦弄反，缩放比越大能画出去的越远。
+  /// 量不到纸（还没布局 / 约束无界）时**不夹，原样放行**：那会儿夹等于把一整张
+  /// 纸的点全挤到同一个角落，用户看到的是「画了但什么都没有」—— 比不夹更糟。
+  /// 这也是为什么 [_build] 在量不到纸时会把 `_paper` 清成 zero 而不是留着旧值。
+  ui.Offset _clampToPaper(ui.Offset p) => pagedClampToPaper(p, _paper);
+
+  /// 当前工具要不要吃指针。
+  ///
+  /// 判据与连续流同源（[InkController.enabled] 由宿主按工具派生），但「让开」
+  /// 这一半必须与选择层**互补**：选择层在 `!_tool.drawsInk` 时进场，这里就得在
+  /// 那同一时刻退场。两层都接指针 = 谁先到谁赢，两层都不接 = 纸是死的。
+  ///
+  /// 判据读 [pagedPointerRouting]，与宿主是同一份 —— 两层各写一套判据迟早
+  /// 会同时接指针或同时让开。
+  /// **判据只有一个**：[pagedPointerRouting]。宿主用它决定谁接指针，这里用它
+  /// 决定要不要让开 —— 两边读同一个函数，不存在第二套判据。
+  ///
+  /// 橡皮擦不再单列一条：它不产墨（`drawsInk == false`），但 `pagedPointerRouting`
+  /// 里它是 `ink: true`（它确实要吃指针），所以走下面这行就自然成立。早先这里
+  /// 额外写了一条 `if (t == InkTool.eraser) return false` —— 那正是第二套判据的
+  /// 雏形，两处迟早各说一套。
+  ///
+  /// 产墨 / 橡皮工具要让开的唯一情形是「笔模式关着」（[InkController.enabled]）：
+  /// 那是宿主的显式开关，不是工具属性。
+  /// 当前按着屏幕的指针集合（区分「同一次接触的重复 down」与「新接触」，
+  /// 见 onPointerDown 的注释）。
+  /// 草稿最后一次被更新的时刻（判断「同一次接触的重复 down」，见 onPointerDown）。
+  DateTime _draftTouchedAt = DateTime.fromMillisecondsSinceEpoch(0);
+
+  @override
+  void initState() {
+    super.initState();
+    // **切换笔/橡皮的那一帧就把光标摆出来**：系统光标在切换瞬间被隐藏，而
+    // 自绘圈要靠下一次 hover 才知道位置 —— 笔停着不动就会「光标消失」
+    // （用户实测，且首次必定出现）。监听 controller，切换时用最后已知位置
+    // 预热并重画，不必等 hover、也不必等 widget 重建。
+    widget.controller.addListener(_warmCursor);
+    // **卡死取证器**：每 200ms 查一次「笔还按着，但已 400ms 没有指针事件」。
+    // 触发时把当时所有可能阻断输入的判据一起打出来（快照，不是推断）：
+    // 三个计数谁先停、draft.pointer 与 _lastDownPointer 是否相等、接触标志、
+    // passThrough、工具、点数。
+    _stallTimer = Timer.periodic(const Duration(milliseconds: 200), (_) {
+      if (!pagedPenContactActive || _stallReported) return;
+      final int since =
+          DateTime.now().difference(_lastAnyPointerAt).inMilliseconds;
+      if (since < 400) return;
+      _stallReported = true;
+      final PagedInkDraft? d = _draft;
+      Log.instance.info('perf',
+          'STALL sinceMs=$since evMove=$_evMove evPanUpd=$_evPanUpdate ' +
+              'evAppend=$_evAppend evDown=$_evDown evUp=$_evUp ' +
+              'hasDraft=${d != null} draftPtr=${d?.pointer} ' +
+              'lastDownPtr=$_lastDownPointer pts=${d?.points.length} ' +
+              'penContact=$pagedPenContactActive passThrough=$_passThrough ' +
+              'tool=${widget.controller.effectiveTool.name} ' +
+              'enabled=${widget.controller.enabled}');
+    });
+  }
+
+  // ── 卡死取证计数 ────────────────────────────────────────────────────
+  Timer? _stallTimer;
+  DateTime _lastAnyPointerAt = DateTime.now();
+  bool _stallReported = false;
+  int _evMove = 0;
+  int _evPanUpdate = 0;
+  int _evAppend = 0;
+  int _evDown = 0;
+  int _evUp = 0;
+
+  /// 幽灵抬笔自愈：move 说「还按着」，但我们手上已经没有草稿了。
+  ///
+  /// 这说明系统提前发过 up（草稿当场被提交/清空），而笔并未真正离开。
+  /// 处理：立刻重建草稿并把当前点喂进去 —— 笔迹从断点继续，不再等下一笔。
+  /// 同时也留一行证据（GHOST-UP），下次可以直接看到发生了几次。
+  void _ghostUpRecover(PointerMoveEvent e) {
+    if (e.buttons == 0) return;
+    if (e.kind != PointerDeviceKind.stylus &&
+        e.kind != PointerDeviceKind.invertedStylus) {
+      return;
+    }
+    if (_draft != null) return;
+    final ui.Offset paper = _clampToPaper(e.localPosition / _k);
+    final InkTool tool = widget.controller.effectiveTool;
+    Log.instance.info('ink',
+        'GHOST-UP kind=${e.kind.name} buttons=${e.buttons} at=$paper');
+    _draft = PagedInkDraft(
+      tool: tool,
+      points: <ui.Offset>[paper],
+      isEraser: tool == InkTool.eraser,
+      eraserMode: widget.controller.eraserMode,
+      pointer: e.pointer,
+    )..pressures.add(_lastPressure);
+    _lastDownPointer = e.pointer;
+    _lastDownKind = e.kind;
+    _draftTouchedAt = DateTime.now();
+    pagedPenContactActive = true;
+    _cursor = paper;
+    _bump();
+  }
+
+  // ── 原始路径 vs 落纸路径 ───────────────────────────────────────────
+  int _rawMove = 0;
+  int _rejNull = 0;
+  int _rejPtr = 0;
+  int _rejPaper = 0;
+  int _rejShape = 0;
+  ui.Offset? _lastRawPaper;
+  DateTime _rawPathSince = DateTime.now();
+
+  void _evHitMove() {
+    _evMove++;
+    _lastAnyPointerAt = DateTime.now();
+    _stallReported = false;
+  }
+
+  void _evHitPan() {
+    _evPanUpdate++;
+    _lastAnyPointerAt = DateTime.now();
+  }
+
+  void _evHitAppend() => _evAppend++;
+
+  void _evHitDown() {
+    _evDown++;
+    _lastAnyPointerAt = DateTime.now();
+    _stallReported = false;
+  }
+
+  void _evHitUp() {
+    _evUp++;
+    _lastAnyPointerAt = DateTime.now();
+    _stallReported = false;
+  }
+
+  @override
+  void dispose() {
+    widget.controller.removeListener(_warmCursor);
+    // 取证定时器必须撤销：widget 测试里留着 pending timer 会直接判失败。
+    _stallTimer?.cancel();
+    _stallTimer = null;
+    super.dispose();
+  }
+
+  // ── 光标切换取证（卡住时必须有依据）─────────────────────────────────
+  DateTime? _cursorSwitchAt;
+  int _cursorHoverAfterSwitch = 0;
+
+  ui.Offset? _cursorWarmAt;
+  ui.Offset? _cursorFirstHoverAt;
+
+  /// 光标位置：**两个 hover 来源取新者**（墨层自己的 + 舞台层的）。
+  ///
+  /// 为什么需要：只有 hover 会更新位置，而墨层的 hover 在某些工具/命中状态下
+  /// 收不到（它在 IgnorePointer 里）。舞台层一定有孩子被命中，两者互为备份，
+  /// 取“更晚写入”的那一个，就不会出现“一边在动、圈却停着”。
+  ui.Offset? _liveCursor() {
+    final ui.Offset? local = _cursor;
+    final ui.Offset? g = pagedLastGlobalPointer;
+    if (g != null && pagedLastGlobalPointerAt.isAfter(_lastPointerPaperAt)) {
+      final RenderBox? box = context.findRenderObject() as RenderBox?;
+      if (box != null && box.hasSize) {
+        final ui.Offset inBox = box.globalToLocal(g);
+        // **判越界要用「纸」的范围，不能用图层范围**：墨层按契约铺满整个舞台
+        // （那样指针坐标就是舞台坐标，paneRects 不用二次换算），所以图层边界
+        // 永远框不住“离开阅读区”。舞台层在侧栏上也持续发 hover ⟹ 必须拿纸
+        // 尺寸判：纸外就不画（用户实测：鼠标移到侧栏，圈还留在阅读区里）。
+        if (_paper.width > 0 && _paper.height > 0) {
+          final ui.Offset paperPt = inBox / _k;
+          if (paperPt.dx < 0 ||
+              paperPt.dy < 0 ||
+              paperPt.dx > _paper.width ||
+              paperPt.dy > _paper.height) {
+            return null;
+          }
+          return paperPt;
+        }
+        return _clampToPaper(inBox / _k);
+      }
+    }
+    return local;
+  }
+
+  void _noteCursorMove(String source, ui.Offset paper) {
+    final DateTime? at = _cursorSwitchAt;
+    if (at == null || _cursorHoverAfterSwitch >= 3) return;
+    _cursorHoverAfterSwitch++;
+    final int dt = DateTime.now().difference(at).inMilliseconds;
+    if (source == 'warm') _cursorWarmAt = paper;
+    if (source == 'hover' && _cursorFirstHoverAt == null) {
+      _cursorFirstHoverAt = paper;
+    }
+    final ui.Offset? w = _cursorWarmAt;
+    final double? d = w == null ? null : (paper - w).distance;
+    // **数值**，不是对象：X/Y 与「相对预热位置的偏移」都要有。
+    Log.instance.info('perf',
+        'CURSOR-MOVE dt=${dt}ms src=$source ' +
+            'x=${paper.dx.toStringAsFixed(1)} y=${paper.dy.toStringAsFixed(1)} ' +
+            'dWarm=${d == null ? 'na' : d.toStringAsFixed(1)}');
+  }
+
+  void _warmCursor() {
+    final InkTool et = widget.controller.effectiveTool;
+    if (et != InkTool.pen && et != InkTool.eraser) return;
+    _cursorSwitchAt = DateTime.now();
+    _cursorHoverAfterSwitch = 0;
+    // **只在「还没有位置」时预热**：早先无条件执行，于是每次 controller 通知
+    //（切换、擦除提交…）都把光标拽回那个**旧的**最后位置 —— 圈出现后被反复
+    // 拽回去，看起来就是「卡在原地半秒才跟上鼠标」。有位置之后交给 hover。
+    if (_cursor != null) return;
+    // **优先用宿主记录的全局坐标**：它由「触发切换的那个笔事件」刷新，
+    // 就是当前真实位置；而 _lastPointerPaper 可能还停在上一次鼠标 hover 的地方
+    // —— 用它会先出现在错的位置、等下一次 hover 才跳回，看起来就是卡半秒。
+    ui.Offset? last;
+    final ui.Offset? g = pagedLastGlobalPointer;
+    final RenderBox? box = context.findRenderObject() as RenderBox?;
+    if (g != null && box != null && box.hasSize) {
+      last = _clampToPaper(box.globalToLocal(g) / _k);
+    }
+    last ??= _lastPointerPaper;
+    if (last == null) return;
+    if (_cursor != last) _cursor = last;
+    _noteCursorMove('warm', last);
+    _bump();
+  }
+
+  /// 上一次收到的指针位置（纸张坐标）。
+  ///
+  /// 切换笔/橡皮时系统光标会立刻隐藏，而自绘圈靠 hover 事件定位 —— 若笔此刻
+  /// 停着不动就没有新 hover，圈会一直不出现（用户实测：首次切换必定「光标
+  /// 消失」）。记住最后位置，切换时用它预热光标。
+  ui.Offset? _lastPointerPaper;
+
+  /// 局部 hover 的写入时刻（与舞台层的全局坐标比新）。
+  DateTime _lastPointerPaperAt = DateTime.fromMillisecondsSinceEpoch(0);
+
+  bool get _passThrough {
+    final InkTool t = widget.controller.effectiveTool;
+    if (!pagedPointerRouting(t).ink) return true;
+    // 橡皮擦不看笔模式开关：擦是用户主动挑的事（连续流那边也是这个口径）。
+    if (t == InkTool.eraser) return false;
+    return !widget.controller.enabled;
+  }
+
+  void _onPanStart(DragStartDetails d) {
+    final InkTool tool = widget.controller.effectiveTool;
+    Log.instance.debug('ink', 'panStart tool=${tool.name} at=${d.localPosition}');
+    // 落笔点先夹再存：存储即合法，画的时候不必再判一次。
+    final ui.Offset paper = _clampToPaper(d.localPosition / _k);
+    if (widget.controller.effectiveTool == InkTool.eraser ||
+        widget.controller.effectiveTool == InkTool.pen) {
+      // 同上：圆环 / 笔尖圆点走 widget 状态。
+      _cursor = paper;
+      _bump();
+    }
+    final int pid = _lastDownPointer ?? -1;
+    final PagedInkDraft? live = _draft;
+    // 同一支笔的第二个手势（合成的 mouse）不另起草稿：沿用已有的那一条。
+    if (live != null && live.pointer != pid) {
+      Log.instance.debug('ink',
+          'panStart 忽略 ptr=$pid owner=${live.pointer}');
+      return;
+    }
+    Log.instance.debug('ink',
+        'panStart kind=${_lastDownKind?.name} ptr=$pid live=${live != null}');
+    // 草稿已在 down 时建立（见 Listener.onPointerDown 的注释）—— pan 接管
+    // **沿用那一份，不覆盖**：落笔点与压力就是用户真实按下的那一下。
+    if (live != null && live.pointer == pid) {
+      Log.instance.debug('ink', 'panStart 沿用 down 草稿');
+      _setDraftKind(_lastDownKind);
+      return;
+    }
+    _setDraftKind(_lastDownKind);
+    // 笔尾橡皮与工具无关：那一端报的是 invertedStylus —— 这一笔按橡皮处理，
+    // 宿主的当前工具不动（所以抬笔也不用恢复）。
+    final InkTool draftTool = widget.controller.effectiveTool;
+    _draft = PagedInkDraft(
+      tool: draftTool,
+      points: <ui.Offset>[paper],
+      isEraser: draftTool == InkTool.eraser,
+      eraserMode: widget.controller.eraserMode,
+      pointer: pid,
+    )..pressures.add(_lastPressure);
+    _bump();
+  }
+
+
+  /// **把纸面上的一个点喂进当前草稿**（唯一实现）。
+  ///
+  /// 由**旁听层**（Listener.onPointerMove）驱动：日志实证，笔画中途
+  /// 手势识别器会停止派发更新（raw 仍每秒 248 次、四个拒绝计数全 0、
+  /// 点数却冻住），也就是竞技场把这一笔弄丢了。旁听层与竞技场无关，
+  /// 事件一定到；手势路径保留作为兜底，重复点由 0.01 点的精确去重挡掉。
+  void _feedPoint(ui.Offset paper, int pointer) {
+    final PagedInkDraft? d = _draft;
+    if (d == null || d.pointer != pointer) return;
+    if (d.tool.isTwoPointShape) return;
+    if (d.points.isNotEmpty) {
+      if ((paper - d.points.last).distance < 0.01) return;
+    }
+    d.points.add(paper);
+    d.pressures.add(_lastPressure);
+    _evHitAppend();
+    _draftTouchedAt = DateTime.now();
+    _bump();
+  }
+
+  void _onPanUpdate(DragUpdateDetails d) {
+    _evHitPan();
+    final PagedInkDraft? draft = _draft;
+    // 只让**发起这条草稿的指针**更新它。
+    if (draft == null || draft.pointer != _lastDownPointer) {
+      if (draft == null) {
+        _rejNull++;
+      } else {
+        _rejPtr++;
+      }
+      // **橡皮例外**：橡皮不需要草稿（用户裁定「根本没必要那么复杂」）。
+      // 擦除是即时几何操作 —— 驱动在拖动中会反复重发 down（日志实证：连续
+      // invertedStylus down 每 0.3~0.6s 一个、pointer id 各不相同），
+      // 草稿被反复重建 ⟹ 卡顿 + 漏墨全来自它。橡皮的 move 直接按当前位置擦。
+      if (widget.controller.effectiveTool == InkTool.eraser) {
+        _feedEraser(_clampToPaper(d.localPosition / _k));
+      }
+      return;
+    }
+    final ui.Offset rawPaper = d.localPosition / _k;
+    // **越界即断**（超链接笔豁免）：不把点夹回边界继续画 —— 夹回去会在纸边
+    // 拖出一条用户没画过的直线。断法是把这一笔当场收尾（与抬手同一条路）。
+    if (pagedBreaksOnLeavingPaper(draft.tool) &&
+        !pagedInsidePaper(rawPaper, _paper)) {
+      _rejPaper++;
+      Log.instance.info('ink',
+          'BREAK-PAPER at=$rawPaper paper=$_paper pts=${draft.points.length}');
+      _draft = null;
+      _bump();
+      _settle(draft);
+      return;
+    }
+    final ui.Offset paper = _clampToPaper(rawPaper);
+    _draftTouchedAt = DateTime.now();
+    // **橡皮实时擦除**（用户裁定：不要等抬笔才擦）：每移动一小段就按当前
+    // 扫掠轨迹擦一次，手感与主流绘画软件一致。
+    if (draft.isEraser) {
+      // 与旁听层（onPointerMove）走**同一条**插值路径：擦除连续与否只准有一处
+      // 判据（[_feedEraser]）。两条各写一遍时，改了一条另一条就悄悄退化。
+      _feedEraser(paper);
+    }
+    if (draft.isEraser || draft.tool == InkTool.pen) {
+      // 圆环 / 笔尖圆点是 **widget 层状态**（painter 的 cursor 参数），
+      // 必须走 setState 才能传下去。
+      //
+      // **笔也要更新**（用户实测：落笔后圆点定在下笔位置不动、抬笔才跳回来）
+      // —— 拖动期间没有 hover 事件，位置只能在这里跟。
+      _cursor = paper;
+      _bump();
+    }
+    if (draft.tool.isTwoPointShape) {
+      _rejShape++;
+      // 两点形状只关心终点：起点在落笔那一刻就定了。
+      if (draft.points.length < 2) {
+        draft.points.add(paper);
+        draft.pressures.add(_lastPressure);
+      } else {
+        draft.points[1] = paper;
+        if (draft.pressures.length > 1) draft.pressures[1] = _lastPressure;
+      }
+    } else {
+      // 与旁听层共用同一条追加路径（0.01 点精确去重，重复调用不会重复加点）。
+      _feedPoint(paper, draft.pointer ?? _lastDownPointer ?? -1);
+    }
+    _bump();
+  }
+
+  void _onPanEnd() {
+    final PagedInkDraft? draft = _draft;
+    Log.instance.debug('ink',
+        'panEnd ptr=$_lastDownPointer owner=${draft?.pointer} '
+        'pts=${draft?.points.length}');
+    // 只有**发起这条草稿的指针**能收尾；合成 mouse 的那次结束不能提交半条。
+    if (draft == null || draft.pointer != _lastDownPointer) return;
+    _draft = null;
+    _bump();
+    _settle(draft);
+  }
+
+  void _onPanCancel() {
+    Log.instance.debug('ink',
+        'panCancel ptr=$_lastDownPointer owner=${_draft?.pointer}');
+    if (_draft == null || _draft!.pointer != _lastDownPointer) return;
+    // **单点不在 cancel 里丢**：竞技场把纯点击判给 tap 时 pan 收 onCancel，
+    // 草稿还只有落笔那一个点 —— 它正是「戳一下」的笔迹，交给 Listener 的
+    // onPointerUp 兜底提交（见那里的注释）；这里清掉就等于把点扔了。
+    if (_draft!.points.length == 1 && !_draft!.isEraser) return;
+    _draft = null;
+    _bump();
+  }
+
+  /// 上一次实时擦除的落点（用于节流，见 _onPanUpdate 的注释）。
+  ///
+  /// null ⟺ **没有正在进行的擦除拖动**。这同一个判据被两处读：
+  ///   · [_feedEraser] 的第一刀 = 一段新拖动 ⟹ 开一个新的撤销组；
+  ///   · painter 的 [PagedInkPainter.liveEraseSource] ⟹ 拖动中不跑布尔。
+  ui.Offset? _lastEraseAt;
+
+  /// **这次橡皮拖动已经改过的笔迹**（对象身份，见 [PagedInkPainter.liveStrokes]）。
+  ///
+  /// 只装 [InkController.eraseMaskAlong] 返回的那几条：拖动期它们走实时裁剪，
+  /// 其余被擦过的笔迹命中缓存。换一次拖动就清空 —— 判据必须只覆盖「本次」，
+  /// 否则上一轮擦过的笔迹会被认为还在变，缓存永远命不中。
+  final Set<Stroke> _dragHot = Set<Stroke>.identity();
+
+  /// 橡皮一次接触结束（橡皮没有草稿，收尾只能在指针 up/cancel 里做）。
+  ///
+  /// 两件事：整段拖动合成**一步撤销**；让 painter 回到布尔那条路（否则屏幕上
+  /// 永远停着拖动中那一版裁剪图，静止的每一帧都在付裁剪的钱）。
+  void _endEraserDrag() {
+    _lastEraseAt = null;
+    widget.controller.endEraseGroup();
+    // 先在**重画之前**清：这一帧就该按布尔结果画（那一版已经进 Picture 缓存，
+    // 静止时零成本）；留着 hot 表等于让屏幕停在拖动中的裁剪版上。
+    _dragHot.clear();
+    _bump();
+  }
+
+  /// 实时擦除一次：与抬笔那条路走同一个模型口径（同样的档位、同样的半径）。
+  /// **沿轨迹擦到当前位置**（唯一实现，旁听层与手势层共用）。
+  ///
+  /// 为什么要插值：早先按「移动超过半个笔刷才擦一次」节流，两个采样点之间的墨
+  /// 就漏掉，用户看到的是「擦除一蹦一蹦」。这里按 0.4×短半轴把两点之间补满，
+  /// 覆盖连续，成本仍是每个采样点一个形状。
+  void _feedEraser(ui.Offset paper) {
+    final ui.Offset? last = _lastEraseAt;
+    // **新的一次擦除拖动从这里开始**（判据：还没落过刀）：整段拖动合成一步
+    // 撤销，否则一次拖动几十刀 = 几十步（用户实测：撤一次没反应，再撤整条没了）。
+    // 放在这里而不是按下那一刻，是为了让所有入口（按下、幽灵抬笔自愈、
+    // 手势兜底）都走同一条路。
+    if (last == null) {
+      widget.controller.beginEraseGroup();
+      _dragHot.clear();
+    }
+    final EraseCircle probe = PagedEraserSettings.blotAt(paper, halfW: _eraserRadius);
+    final double step = pagedEraseStepFor(probe);
+    final List<ui.Offset> path = <ui.Offset>[];
+    if (last == null) {
+      path.add(paper);
+    } else {
+      final double dist = (paper - last).distance;
+      if (dist >= step) {
+        final int n = (dist / step).floor();
+        for (int i = 1; i <= n; i++) {
+          path.add(ui.Offset.lerp(last, paper, i / (n + 1))!);
+        }
+        path.add(paper);
+      }
+    }
+    if (path.isEmpty) return;
+    _lastEraseAt = paper;
+    _liveErase(path);
+  }
+  void _liveErase(List<ui.Offset> points) {
+    // **单点也要擦。** 判据写成 < 2 时，实时擦除每次都直接返回 ——
+    // 这正是「所有橡皮都不擦」的最后一环：Listener 传进来的是**单点扫掠**
+    // （每次移动一个采样点），被这一行全数丢掉了。单点 = 笔刷圆压在该点，
+    // 语义与拖动完全一致。
+    final InkController c = widget.controller;
+    final EraserSweep sweep = EraserSweep(
+      pane: widget.pane,
+      page: widget.pageIndex,
+      bookKey: widget.bookKey,
+      points: points,
+    );
+    // 预览阶段**一律按笔迹挂擦除形状**，永远不整条删（用户口径）：
+    //   「碰到哪里就让哪里的墨迹消失，每个笔迹单独判定，这样擦除就不会消失整个笔迹」。
+    // 早先这里按 eraserMode 分流：非 block 档走 eraseAlong = 命中就整条删，于是
+    // 慢一点扫过去，旁边只是「靠近」的笔迹也整条没了 —— 用户报的「其他笔迹消失」。
+    // 真正落纸的切割仍然只在抬笔那一刻做一次（见 _settle）。
+    // blotAt 由本层提供：InkController 不认识分页设置（反向依赖会把两层缠死），
+    // 但它需要"同一个形状工厂"，否则遮罩与光标会各画一套。
+    _dragHot.addAll(
+        c.eraseMaskAlong(sweep, tolerance: _eraserRadius, blotAt: _eraserBlotAt));
+  }
+
+  void _settle(PagedInkDraft draft) {
+    final InkController c = widget.controller;
+    if (draft.isEraser) {
+      // 分页舞台上橡皮擦**是圆形笔刷**：整条拖动轨迹交给「按笔划擦」那一档，
+      // tolerance = 笔刷半径。eraserTargets 的 stroke 判据是
+      // 「扫掠路径到笔迹路径的最近距离 ≤ tolerance」，把它读成圆就是：
+      // 圆心沿轨迹走一圈，凡被这个圆扫过的墨整条消失。这正是用户要的手感。
+      //
+      // 为什么不用 block：block 的判据是「目标包围盒完全落在扫过的矩形里」，
+      // 它存在的意义就是鼠标拖出一个矩形去框选 —— 那正是用户抱怨的那件事。
+      // 分页这层不再有矩形框选：block 到这里退化成本笔刷（连续流那边的老行为
+      // 不动，那边仍按 controller.eraserMode 走）。
+      //
+      // 为什么 through 原样保留：它的语义是「压到包围盒也擦，且不分工具类别」，
+      // 那是用户显式选的穿透擦，不是框选；压掉它会悄悄改变 user 的选择。
+      //
+      // 半径为什么直接当 tolerance：笔刷圆扫过 = 轨迹到笔迹的距离 ≤ 半径，
+      // 与 eraserTargets 的 stroke 判据是同一个式子，不需要新分支。
+      // **接触即擦**：点一下也要擦得掉（用户实测「橡皮擦不掉东西」）。
+      // 早先这里要求至少两个点，于是轻点/短擦什么都不发生。
+      // 界面点击不受影响 —— 工具栏与笔记栏不在墨层覆盖范围内，事件本来就到不了这里。
+      if (draft.points.isEmpty) return;
+      // **抬笔把这一趟的轨迹补齐**（用户口径：预览只判定「碰到哪里的墨消失」，
+      // 每笔迹单独判定；落纸也走同一条路，不整条删）。
+      //
+      // 为什么必须重放整条路径、而不是只补最后一个点（实测踩过）：拖动期一次
+      // 更新都没投影时（一次 moveTo 到底、或手势被竞技场丢掉），只有落笔点被
+      // 喂过，而落笔点往往离墨很远 —— 只补尾点就永远擦不到中间那一段
+      // （测试 14/15：笔迹在 x=200，两个端点都在 12pt 之外，erased=[]）。
+      // [_feedEraser] 内部按 0.4×半轴插值，所以重放整条点列就等于「圆笔刷扫过
+      // 这条路径」，与拖动中同一个实现（唯一判据）。
+      // 也不用 erasePartialAlong：它重建几何（切点），一抬笔整条笔迹就被重算成
+      // 折线，形状变了（用户实测「擦完变形了」）。
+      _lastEraseAt = null;
+      for (final ui.Offset paper in draft.points) {
+        _feedEraser(paper);
+      }
+      // **抬笔补一帧**：拖动中画的是裁剪版（[PagedInkPainter._drawLiveErase]），
+      // 抬笔后要让它按布尔结果重画一次并进 Picture 缓存 —— 否则静止的每一帧
+      // 都还在付裁剪那份钱，而且屏幕上永远停着拖动中那一版。
+      // 同时**结束这一次拖动**：整段拖动是一步撤销。
+      c.endEraseGroup();
+      _dragHot.clear();
+      _bump();
+      return;
+    }
+    if (draft.tool.isTwoPointShape) {
+      final ui.Offset start = draft.points.first;
+      final ui.Offset end = draft.points.length > 1 ? draft.points[1] : start;
+      // 点一下不留一个零面积框：那既看不见，又白占一步撤销。
+      if (start == end) return;
+      c.commit(ShapeStroke(
+        tool: draft.tool,
+        pane: widget.pane,
+        page: widget.pageIndex,
+        bookKey: widget.bookKey,
+        start: start,
+        end: end,
+      ));
+      return;
+    }
+    // **单点 = 一个墨点**（与主流软件一致：戳一下是一条真实笔迹）。
+    //
+    // 老行为是 length < 2 直接 return —— 「点一下」什么都不留（所谓防误触，
+    // 实际把正常操作也防没了，用户实测「要么不记录、要么特别小」）。
+    // 正解不是造第二点：[paintInkPolyline] 本就有单点分支
+    // （drawPoints + 圆帽）—— 存 [p] 一个点，画出来就是直径=笔宽的圆。
+    final List<ui.Offset> pts = draft.points;
+    if (pts.isEmpty) return;
+    // **提交前量一遍几何**（证据，不是推断）：屏幕上「断成几段」最直接的可能是
+    // 点列里存在一次**大跳变**（某点来自别的位置/坐标系）。一跳即实锤。
+    {
+      double maxSeg = 0;
+      int maxAt = -1;
+      for (int i = 1; i < pts.length; i++) {
+        final double seg = (pts[i] - pts[i - 1]).distance;
+        if (seg > maxSeg) {
+          maxSeg = seg;
+          maxAt = i;
+        }
+      }
+      // **只在异常时记**：maxSeg 超过 24 个纸张点＝点列里有一次明显跳变
+      //（正常手写相邻点间距是 1~5）。这样 release 里它只在真出问题时留一行。
+      if (maxSeg > 24) {
+        Log.instance.info('ink',
+            'SETTLE-JUMP pts=${pts.length} maxSeg=${maxSeg.toStringAsFixed(1)} '
+            'at=$maxAt');
+      }
+    }
+    // **平滑在提交这一刻烤进点列**（用户裁定：改滑杆不能影响已经画好的笔迹）。
+    // 草稿在绘制时按当前强度平滑，提交时用同一个函数、同一个强度算一次存下来，
+    // 之后绘制不再二次滤波 ⟹ 已落纸的形状固定，滑杆只对**新笔迹**生效。
+    List<ui.Offset> bakedPts = pts;
+    List<double>? bakedPressures =
+        draft.pressures.length == draft.points.length
+            ? List<double>.of(draft.pressures)
+            : null;
+    if (draft.tool == InkTool.pen &&
+        pts.length >= 3 &&
+        bakedPressures != null) {
+      bakedPts = pagedSmoothByTime(
+        pts,
+        bakedPressures,
+        strength: pagedSmoothStrength.value,
+      );
+    }
+    // **「点」的归一在绘制层做（见 paintPagedSmoothStroke 的 kPagedDotTravel）。**
+    // 这里**不再动数据**：草稿与提交都存真实点集，绘制时按固定位移阈值
+    // 折叠成正圆 —— 数据保真、渲染一致，也不会因为「提交时折叠」而让
+    // 草稿（多点胶囊）与提交（圆）又不一致（那正是上一版的错）。
+    Log.instance.debug('ink',
+        'commit 点=${pts.length} 压力=${draft.pressures.length} '
+        'page=${widget.pageIndex} bk=${widget.bookKey} '
+        'tool=${draft.tool.name} dev-eraser=${widget.controller.deviceEraser}');
+    // 探针：单点提交的压力值（定位「落笔缩小一圈」—— 与草稿显示对比）。
+    if (pts.length == 1) {
+      Log.instance.info('ink',
+          'DOT-COMMIT p=${draft.pressures.isNotEmpty ? draft.pressures.first.toStringAsFixed(2) : "none"} '
+          'nominal=${(kInkFreehandWidth * kPagedPenBaseScale).toStringAsFixed(1)}');
+    }
+    c.commit(FreehandStroke(
+      tool: draft.tool,
+      pane: widget.pane,
+      page: widget.pageIndex,
+      bookKey: widget.bookKey,
+      points: bakedPts,
+      // 长度必须与 points 等长，否则绘制那边会当成「没有压感」：
+      // 那比错一行数据安全（宁可整条笔迹回到老宽度，也不要画出锯齿）。
+      pressures: bakedPressures,
+      // 落笔那一刻的粗细写进笔迹：以后调设置不会把旧笔迹一起改粗。
+      width: PagedPenSettings.width.value,
+    ));
+  }
+
+  /// 鼠标悬停：只记位置。
+  ///
+  /// **笔模式也记**（用户要 Surface 那样的笔尖圆点）：系统光标被隐藏
+  ///（舞台层设 none），指针的可视就是这里画的那个圆点，位置必须实时跟上。
+  /// 橡皮同理 —— 换成橡皮那一刻就有现成的圆环位置，不必先动一下鼠标。
+  void _onHover(PointerHoverEvent e) {
+    final InkTool t = widget.controller.effectiveTool;
+    if (t != InkTool.eraser && t != InkTool.pen) return;
+    _cursor = _clampToPaper(e.localPosition / _k);
+    _bump();
+  }
+
+  /// 指针整片离开纸：圆环跟着消失，免得停在边缘上像个残留。
+  void _onExit(PointerExitEvent _) {
+    if (_cursor == null) return;
+    _cursor = null;
+    // 局部位置也一起清：否则舞台层的全局坐标一旦变旧，会回退到这个残值。
+    _lastPointerPaper = null;
+    _bump();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    // 全局设置（半径 / 形状 / 比例）变化也要重画：外层那个 ListenableBuilder
+    // 只认 controller。三者合成一个通知源，改形状时才不会漏掉重画。
+    return ListenableBuilder(
+      listenable: PagedEraserSettings.changes,
+      builder: (BuildContext context, Widget? _) {
+        return LayoutBuilder(
+          builder: (BuildContext context, BoxConstraints cons) => _build(
+            cons.hasBoundedWidth
+                ? cons.maxWidth / _k
+                : widget.paperSize?.width ?? _paper.width,
+            cons.hasBoundedHeight
+                ? cons.maxHeight / _k
+                : widget.paperSize?.height ?? _paper.height,
+          ),
+        );
+      },
+    );
+  }
+
+  Widget _build(double paperWidth, double paperHeight) {
+    // **切换到笔/橡皮时预热光标**：系统光标在切换瞬间就被隐藏，而自绘圈要等
+    // 下一次 hover 才定位 —— 笔停着不动就会出现「光标消失」（用户实测首次
+    // 必定发生）。用最后已知指针位置把圈先摆出来。
+    final InkTool et0 = widget.controller.effectiveTool;
+    if (_cursor == null && _lastPointerPaper != null &&
+        (et0 == InkTool.pen || et0 == InkTool.eraser)) {
+      _cursor = _lastPointerPaper;
+    }
+    // 纸张尺寸（point）：显式参数优先，否则用本次布局实测 ÷ 倍率。
+    final double w = (widget.paperSize?.width ?? paperWidth);
+    final double h = (widget.paperSize?.height ?? paperHeight);
+    if (w.isFinite && h.isFinite && w > 0 && h > 0) {
+      // 只记不改状态：这是给手势回调读的，记下来不会让本帧重排。
+      _paper = ui.Size(w, h);
+    } else {
+      // 量不到纸（0 / 无界 / 第一帧还没布局）：**忘掉旧值**，别拿上一帧的尺寸
+      // 去夹这一帧的点。夹错的后果比不夹严重得多 —— 一整张纸的点会被压成一个小
+      // 方块，看起来像「画了但什么都没有」。忘掉它，[_clampToPaper] 就会原样放行。
+      _paper = ui.Size.zero;
+    }
+    return ListenableBuilder(
+      listenable: widget.controller,
+      builder: (BuildContext context, Widget? child) {
+        final InkController c = widget.controller;
+        final bool eraser = c.effectiveTool == InkTool.eraser && !_passThrough;
+        // **记录 hover 的 MouseRegion 必须在 IgnorePointer 外面**：
+        // 鼠标/选择模式下 `_passThrough` 为 true，里层整棵被 IgnorePointer 掐掉，
+        // hover 事件根本到不了 —— `_lastPointerPaper` 永远是 null，切到橡皮时
+        // 没有位置可以热光标，于是「光标消失」（用户实测：笔模式好的、从鼠标
+        // 切过去必现）。这层 opaque:false 只旁听，不参与命中、不挡滚轮。
+        return MouseRegion(
+          opaque: false,
+          onHover: (PointerHoverEvent e) {
+            _lastPointerPaper = _clampToPaper(e.localPosition / _k);
+          },
+          child: IgnorePointer(
+          ignoring: _passThrough,
+          child: RepaintBoundary(
+            child: MouseRegion(
+              // **opaque 只在拿橡皮时开，其余工具必须 false（滚轮根因之二）。**
+              //
+              // MouseRegion 默认 opaque: true —— 它在 RawGestureDetector
+              // 之外、包着整个墨层。上一轮把 detector 改成 translucent 之后
+              // 命中测试仍被这层截停（opaque 的 MouseRegion hitTest 返回 true，
+              // viewer 顶层 Stack 就不再往下测 InteractiveViewer 分支），笔模式
+              // 滚轮依旧失效（用户实测 translucent 版仍滚不动）。
+              // opaque:false 时不参与命中测试 ⟹ 命中链穿透到 pdfrx 的 IV
+              // ⟹ 滚轮回到原生路径。
+              // 橡皮例外：刷圈光标需要 hover（hover 也走命中测试），拿橡皮时
+              // 保持 opaque —— 那一档下滚轮暂不可用（用户主诉求是「拿着笔滚」；
+              // 橡皮模式先切回指针再滚，权衡记录在此）。
+              opaque: eraser,
+              // 光标只在拿橡皮时用：产墨工具由指针自己表现（连续流那边也是这么
+              // 留白的），这里是唯一会被用户当成「笔刷半径」的那个圈。
+              // 橡皮 = 精确光标（它自带圆环，系统光标保留没坏处）；
+              // 笔 = 隐藏 —— 指针的可视由笔尖圆点承担（Surface / Windows
+              // Ink 那种半透明小圆）。
+              // **橡皮也隐藏系统光标**（用户裁定：只留橙色半透明圈，不要
+              // 十字）。圈由 [_paintEraserCursor] 自己画。
+              // 与宿主层、painter 共用 pagedCursorKind：有自绘光标就隐藏系统光标。
+              cursor: pagedCursorKind(
+                        tool: widget.controller.effectiveTool,
+                        deviceEraser: widget.controller.deviceEraser,
+                      ) ==
+                          PagedCursorKind.none
+                      ? MouseCursor.defer
+                      : SystemMouseCursors.none,
+              onHover: eraser ? _onHover : null,
+              onExit: _onExit,
+              // 视觉不越界：与纸同一个圆角的裁剪。**数据**那一半由
+              // [_clampToPaper] 保证 —— 只裁剪的话纸外的点仍然存着，缩放或
+              // 换排版之后又会从别处冒出来。
+              child: ClipRRect(
+                borderRadius: kPagedPaperClip,
+                // 压力只能从原始指针事件读（DragUpdateDetails 里没有）。
+                // 这层 Listener **完全旁听**：不参与竞技场、不消费事件、不挡
+                // GestureDetector —— 它只把最新压力记进 [_lastPressure]。
+                child: Listener(
+                  onPointerDown: (PointerDownEvent e) {
+                    _evHitDown();
+                    // 手指与笔分离：关的时候 touch 不进墨层（当鼠标用），
+                    // 这里直接不记 —— 后面的点击兜底 / 草稿都不会为它建立。
+                    if (e.kind == PointerDeviceKind.touch &&
+                        !pagedTouchIsTouch) {
+                      return;
+                    }
+                    // **合成 mouse down 必须在最前面就丢掉**（日志实证的卡死根因，
+                    // 08:12:17.914 / 08:12:18.197 两次 mouse down 之后 pts 冻结在
+                    // 1068 达 5 秒，直到抬笔）：
+                    // Windows 给同一支笔并行发一路 mouse。只要它走到下面的
+                    // `_lastDownPointer = e.pointer`，而 _onPanUpdate 的判据是
+                    // `draft.pointer != _lastDownPointer`，本笔后续更新就全部被丢弃
+                    // —— 光标不动、笔迹不再增长，下一笔才恢复。
+                    // 之前这个判断放在赋值之后，等于没起作用。
+                    if (e.kind == PointerDeviceKind.mouse && pagedPenContactActive) {
+                      return;
+                    }
+                    _draftTouchedAt = DateTime.now();
+                    if (e.kind == PointerDeviceKind.stylus ||
+                        e.kind == PointerDeviceKind.invertedStylus) {
+                      pagedPenContactActive = true;
+                    }
+                    _lastDownKind = e.kind;
+                    _lastDownPointer = e.pointer;
+                    _lastPressure = pagedPressureOf(e);
+                    Log.instance.debug('ink',
+                        'down kind=${e.kind.name} raw=${e.pressure} '
+                        'min=${e.pressureMin} max=${e.pressureMax} '
+                        'norm=$_lastPressure');
+                    // **down 的第一件事：清掉一切旧草稿**（用户裁定「换个角度重写」）。
+                    //
+                    // 探针实证（commit tool=pen dev-eraser=true）：漏墨的草稿是
+                    // **跨按压残留** —— 上一次按压的稿没被任何路径清掉，这次 up
+                    // 兜底把它当新笔提交。任何新 down 都意味着「上一笔已结束」
+                    //（无论它有没有正式收尾），残留草稿只可能是脏状态。
+                    // 一次清空，永绝后患 —— 旧的那套「只在同设备重按时才丢」
+                    // 精确得毫无意义：它放过的恰恰就是跨设备残留这条路。
+                    // **但重复 down 绝不能清草稿**（笔迹消失的根因，日志实证
+                    // commit 点=1）：Windows 笔在一次接触里会重复发 down（新
+                    // pointer id、间隔 0.3~0.6s）。旧写法「down 就清草稿」于是
+                    // 长笔画被反复清空重建，最后只提交了新生草稿的那 1 个点。
+                    // 判据 = 活跃指针集合：已有指针按着 → 这是同一次接触的重复
+                    // 上报，既不清也不新建；上一支确实已抬起 → 才清残留。
+                    // 判据用「草稿是否还很新」而不是活跃指针集合 —— 集合一旦漏掉
+                    // 一个 up（kind 变化 / cancel 丢失）就永远非空，之后每个 down
+                    // 都被忽略：表现是「完全画不出笔迹」（用户实测）。
+                    final bool dupDown = _draft != null &&
+                        _draft!.pointer != e.pointer &&
+                        DateTime.now().difference(_draftTouchedAt) <
+                            const Duration(milliseconds: 500);
+                    if (dupDown) {
+                      // **绝不能改 _lastDownPointer**：_onPanUpdate 的判据是
+                      // `draft.pointer != _lastDownPointer → return`。早先这里把
+                      // 它改成新 pointer id，于是从下一个 move 起全部被拒 ——
+                      // 笔迹断在半路、光标停住、后续输入全无（用户实测）。
+                      return;
+                    }
+                    if (_draft != null) {
+                      Log.instance.debug('ink',
+                          'down 清残留草稿 pts=${_draft!.points.length} '
+                          'tool=${_draft!.tool.name}');
+                      _draft = null;
+                      _setDraftKind(null);
+                      _bump();
+                    }
+                    // **橡皮短路**：橡皮态下 down 不建稿、只重置擦除节流点。
+                    if (widget.controller.effectiveTool == InkTool.eraser) {
+                      _lastEraseAt = null;
+                      return;
+                    }
+                    if (pagedShouldDropDraftOnDown(_draftKind, e.kind)) {
+                      _draft = null;
+                      _setDraftKind(null);
+                      _bump();
+                    }
+                    // **down 即建草稿（用户裁定：点必须显示，不依赖任何位移）。**
+                    //
+                    // 日志实证：纯点击（down→up 无 move）连零门槛识别器都不
+                    // 会接管 —— declare 的询问由 move 触发，没有 move 就没有
+                    // 询问 ⟹ 竞技场判 tap ⟹ 草稿从未建立 ⟹ 点消失。所以
+                    // 草稿的**诞生**放在 down（旁听层无条件收到）；pan 接管
+                    // 时沿用同一份（_onPanStart 只在草稿为空时新建，不覆盖）；
+                    // 抬笔在 onPointerUp 统一提交（panEnd 也走 _settle 同一条
+                    // 路，两边不冲突 —— 谁先到谁提交，后来者看到 _draft 已空）。
+                    final PagedInkDraft? live = _draft;
+                    final bool samePtr =
+                        live != null && live.pointer == e.pointer;
+                    final InkTool draftTool = widget.controller.effectiveTool;
+                    if (live == null || !samePtr) {
+                      _draft = PagedInkDraft(
+                        tool: draftTool,
+                        points: <ui.Offset>[
+                          _clampToPaper(e.localPosition / _k)
+                        ],
+                        isEraser: draftTool == InkTool.eraser,
+                        eraserMode: widget.controller.eraserMode,
+                        pointer: e.pointer,
+                      )..pressures.add(_lastPressure);
+                      _setDraftKind(e.kind);
+                      _bump();
+                    }
+                  },
+                  onPointerHover: (PointerHoverEvent e) {
+                    // 笔尖圆点的位置（笔模式下系统光标已隐藏，这个圆点就是
+                    // 指针的全部可视）。MouseRegion.onHover 在笔模式不可靠：
+                    // 那层 MouseRegion 是 opaque:false（为了不挡滚轮），
+                    // 命中链里未必有它；这层 Listener 一定在（down/move 都到）。
+                    // **橡皮也要跟踪 hover**（用户实测：刚切到橡皮时系统光标已隐藏，
+                    // 但自绘圆圈要等落笔才出现 —— 因为这里把非笔工具全 return 了）。
+                    // **位置无条件记录**（不管当前工具）：切换工具时要用它预热
+                    // 光标。早先这条记录在工具判断之后，鼠标模式下永远是 null
+                    // ⟹ 从鼠标切到橡皮时预热无效、光标消失（用户实测）。
+                    final ui.Offset p = _clampToPaper(e.localPosition / _k);
+                    _lastPointerPaper = p;
+                    _lastPointerPaperAt = DateTime.now();
+                    pagedHoverProbe++;
+                    final InkTool et = widget.controller.effectiveTool;
+                    if (et != InkTool.pen && et != InkTool.eraser) return;
+                    _noteCursorMove('hover', p);
+                    if (_cursor == p) return;
+                    _cursor = p;
+                    _bump();
+                  },
+                  onPointerMove: (PointerMoveEvent e) {
+                    _evHitMove();
+                    _lastPressure = pagedPressureOf(e);
+                    // **幽灵抬笔自愈**（本笔卡死的最可能机制）：系统先发了 up，
+                    // 草稿已被提交/清空，但笔其实还按着 —— 之后每个 move 都没有
+                    // 草稿可写：光标不动、笔迹不长，直到下一笔重新 down 才恢复。
+                    // 判据很硬：move 的 buttons != 0（还按着）却已经没有草稿。
+                    _ghostUpRecover(e);
+                    // **墨迹点也在这里追加**（主驱动）：raw=248/秒 一直在到、
+                    // 四个拒绝计数全 0，点数却冻结 —— 说明手势识别器中途不再派发
+                    // 更新，而旁听层一定有事件。追加挪到这里，竞技场不再参与。
+                    if (e.buttons != 0 &&
+                        (e.kind == PointerDeviceKind.stylus ||
+                            e.kind == PointerDeviceKind.invertedStylus)) {
+                      _feedPoint(_clampToPaper(e.localPosition / _k), e.pointer);
+                    }
+                    // **橡皮在这里擦，不走手势识别器**（用户实测「任何橡皮都
+                    // 擦不了」的结构根因）。擦除是纯几何操作，不需要竞技场裁决；
+                    // 而 pan 识别器在橡皮态下常常拿不到 pointer（重建/被抢），
+                    // 一旦它没 declare，整条擦除链就是死的。旁听层与竞技场无关。
+                    if (widget.controller.effectiveTool == InkTool.eraser) {
+                      final ui.Offset paper =
+                          _clampToPaper(e.localPosition / _k);
+                      // **光标每次移动都要重画**：擦不到墨时 _liveErase 不会
+                      // 触发 controller 通知，光标会定在起点、抬笔才跳过去。
+                      _cursor = paper;
+                      _bump();
+                      // 与手势层共用同一条插值路径（拖动中真正可靠的来源）。
+                      _feedEraser(paper);
+                    }
+                    // **笔实际走过的路**（用户建议的对照实验）：只要笔按着，
+                    // 每个 move 都记一笔原始位置（不做任何夹取），每秒与
+                    // 「真正落到纸上的点数」并排打一行 —— 就能看出是输入停了，
+                    // 还是输入还在、被某个分支挡掉了。
+                    if (e.buttons != 0 &&
+                        (e.kind == PointerDeviceKind.stylus ||
+                            e.kind == PointerDeviceKind.invertedStylus)) {
+                      _rawMove++;
+                      _lastRawPaper = e.localPosition / _k;
+                    }
+                    // **单点草稿：压力跟着实际按压更新（用户裁定「渲染什么样
+                    // 落纸就什么样」）。**
+                    //
+                    // 落笔那一瞬驱动只报 ~0.2，按住之后压力才升到 0.5~0.9。
+                    // 草稿只有一个点时，把它的压力**往上**更新（只升不降）：
+                    // 圆随用力变大，抬笔提交沿用同一个值 ⟹ 按住看到多大、
+                    // 落纸就多大，不再「落笔缩小一圈」。
+                    // （多点草稿不在这里动：压力由 pan 更新逐个追加。）
+                    final PagedInkDraft? live = _draft;
+                    if (live != null &&
+                        live.pointer == e.pointer &&
+                        live.points.length == 1 &&
+                        live.pressures.length == 1 &&
+                        _lastPressure.isFinite &&
+                        _lastPressure > live.pressures.first) {
+                      live.pressures[0] = _lastPressure;
+                      _bump();
+                    }
+                    // 只记「压力确实变化」的那些，避免一行一条把日志刷满。
+                    if ((_lastLoggedPressure - _lastPressure).abs() > 0.05) {
+                      _lastLoggedPressure = _lastPressure;
+                      // 热点路径（每帧都走）——日志限流：NC_LOG=1 时每条都是一次
+                      // fsync，会把画笔直接拖住。
+                      Log.instance.debug('ink',
+                          'move raw=${e.pressure} norm=$_lastPressure');
+                    }
+                  },
+                  onPointerUp: (PointerUpEvent e) {
+                    _evHitUp();
+                    Log.instance.info('ink',
+                        'UP kind=${e.kind.name} buttons=${e.buttons} '
+                        'pts=${_draft?.points.length ?? -1} '
+                        'ptr=${e.pointer} draftPtr=${_draft?.pointer}');
+                    _evHitUp();
+                    Log.instance.debug('ink', 'pointerUp kind=${e.kind.name}');
+                    if (e.kind == PointerDeviceKind.stylus ||
+                        e.kind == PointerDeviceKind.invertedStylus) {
+                      pagedPenContactActive = false;
+                    }
+                    // **点击成点的兜底入口（用户裁定：单点必须显示）。**
+                    //
+                    // 为什么需要这里：pan 手势要超过 slop（4px）才 resolve，
+                    // 纯点击零位移 ⟹ 竞技场判给 tap ⟹ 墨层 pan 收 onCancel，
+                    // _settle 永远不会被调 —— 「点一下」什么都不留（鼠标与
+                    // 数位笔同样中招；日志实证：6 次 down 无一次 panStart）。
+                    // Listener（旁听层）不管竞技场输赢都收 up，在这里补交。
+                    // **抬笔就是收尾的唯一依据**（不再要求「只有一个点」）。
+                    //
+                    // 用户实测「画一笔、再画一笔，上一笔消失」：panEnd 有时候
+                    // 根本不来（竞技场把这一笔判给别的识别器 / 合成指针时序），
+                    // 而这里只收单点 ⟹ 多点草稿永远没被提交，只以草稿形式活到
+                    // 下一笔把它顶掉。落盘与显示都只认 strokes，于是「上一笔消失」。
+                    // 抬笔是可靠的（旁听层不受竞技场输赢影响），就以它为准。
+                    // panEnd 与这里谁先到都能收：后到者看到 _draft 已空，什么都不做。
+                    final PagedInkDraft? d = _draft;
+                    if (d != null && d.pointer == e.pointer) {
+                      _draft = null;
+                      _bump();
+                      // 橡皮草稿也走 _settle（isEraser 分支知道怎么擦）。
+                      // 早前「橡皮 up 提交出墨点」的真凶是 300ms 去抖把
+                      // deviceEraser 翻回了 false ⟹ 草稿 tool=pen；arm 逻辑
+                      // 修好后草稿天然是 eraser，这里统一收尾即可。
+                      _settle(d);
+                    }
+                    // **橡皮的兜底收尾**：pan 没接管时（点一下、或竞技场把这一笔
+                    // 判给别的识别器）草稿根本不存在，_settle 不会被调 ⟹ 整段
+                    // 拖动的撤销组会永远关不上（下一段拖动被并进同一步），
+                    // painter 也会一直停在「拖动中」的裁剪画法上。
+                    // 必须放在 _settle 之后：橡皮的最后一刀是在 _settle 里打的，
+                    // 它属于**这次**拖动这一步（放在前面就会另起一步）。
+                    if (_lastEraseAt != null) _endEraserDrag();
+                    _lastPressure = 1.0;
+                  },
+                  onPointerCancel: (PointerCancelEvent e) {
+                    Log.instance.debug('ink', 'pointerCancel kind=${e.kind.name}');
+                    // 取消也是一次拖动的结束（否则撤销组挂着不放）。
+                    if (_lastEraseAt != null) _endEraserDrag();
+                    if (e.kind == PointerDeviceKind.stylus ||
+                        e.kind == PointerDeviceKind.invertedStylus) {
+                      pagedPenContactActive = false;
+                    }
+                    _lastPressure = 1.0;
+                  },
+                  child: RawGestureDetector(
+                  // **必须 translucent，不能用 opaque（PDF 滚轮的根因）。**
+                  //
+                  // pdfrx 的页覆盖层挂在 viewer 顶层 Stack 里，与
+                  // InteractiveViewer（IV）是**兄弟**而不是它的子树 —— IV 的
+                  // 滚轮 Listener（onPointerSignal → 原生平移）长在它自己那一
+                  // 分支上。Stack 的命中测试从最上层孩子开始、**命中一个就停**：
+                  // 墨层若是 opaque，命中即返回 true，IV 分支永远不会被测到
+                  // ⟹ IV 的滚轮 Listener 不在命中链上 ⟹ 笔模式下滚轮彻底失效
+                  //（日志实证：pen=true 时 controller 矩阵零变化；pen=false 时
+                  // 能滚，正是因为标记层是 translucent、命中测试落到了 IV 分支）。
+                  // translucent 的两个性质正好都要：自己仍进命中链（照样收落笔），
+                  // 但 hitTest 返回 false 让 Stack 继续往下测到 IV 分支 ——
+                  // 滚轮回到 pdfrx 原生路径，不需要任何接管代码。
+                  // （pdfrx 自家的覆盖层控件 PdfOverlayInteractionRegion 干脆整层
+                  //  IgnorePointer，其文档原话「workaround certain widgets eating
+                  //  wheel events」—— 同一个坑的官方回避法。）
+                  // EPUB 侧无风险：纸面没有 tap 处理器，穿透无副作用。
+                  behavior: HitTestBehavior.translucent,
+                  gestures: <Type, GestureRecognizerFactory>{
+                    _PagedInkPanRecognizer:
+                        GestureRecognizerFactoryWithHandlers<
+                            _PagedInkPanRecognizer>(
+                      () => _PagedInkPanRecognizer(
+                        // 橡皮也零门槛：擦除本来就要「落笔即生效」。
+                        minDistance: 0.0,
+                      ),
+                      (_PagedInkPanRecognizer r) {
+                        // down 而不是 start：落笔点就是起点（纸坐标才准）。
+                        r.dragStartBehavior = DragStartBehavior.down;
+                        r.onStart = _onPanStart;
+                        r.onUpdate = _onPanUpdate;
+                        r.onEnd = (DragEndDetails _) {
+                          _onPanEnd();
+                        };
+                        r.onCancel = _onPanCancel;
+                        // 手指与笔功能分离（见 pagedTouchIsTouch 的注释）：
+                        // 关 = 触摸不进墨层（手指当鼠标，不会留笔迹）。
+                        // supportedDevices 须在每次构造时重取 —— 开关切了
+                        // 要重建识别器才生效，构造闭包每帧重跑正好保证这点。
+                        // ignore: invalid_use_of_protected_member
+                        r.supportedDevices = pagedInkDevices();
+                      },
+                    ),
+                  },
+                  // **CustomPaint 单独进一个 ListenableBuilder**：手势链
+                  // （Listener→RawGestureDetector）在外层，controller 每次
+                  // notify（工具切换、擦除的 revision+1）只重画这一块，
+                  // **不再重建识别器** —— 识别器一换，竞技场挂在旧实例上的
+                  // down 就随 dispose 消失，于是没有 panStart、任何手势都
+                  // 不发生（用户实测「切完橡皮擦不了、手动橡皮也擦不了」）。
+                  child: ListenableBuilder(
+                    listenable: widget.controller,
+                    builder: (BuildContext ctx2, Widget? _) {
+                      final InkController c2 = widget.controller;
+                      return CustomPaint(
+                    painter: PagedInkPainter(
+                      strokes: c2.strokes,
+                      page: widget.pageIndex,
+                      pane: widget.pane,
+                      bookKey: widget.bookKey,
+                      scale: _k,
+                      inkColor: widget.inkColor,
+                      highlightColor: c2.highlightColor,
+                      accent: widget.accent,
+                      draft: _draft,
+                      draftTick: _draftTick,
+                      revision: c2.revision,
+                      eraserRadius: _eraserRadius,
+                      // 橡皮画圆环、笔画笔尖圆点 —— 位置同一个（_cursor），
+                      // 由 painter 按工具决定画成什么。
+                      cursor: (eraser ||
+                              widget.controller.effectiveTool ==
+                                  InkTool.pen)
+                          ? _cursor
+                          : null,
+                      cursorSource: _liveCursor,
+                      // 光标种类只由这一个函数决定（宿主层用的是同一个）。
+                      cursorKind: pagedCursorKind(
+                        tool: c2.effectiveTool,
+                        deviceEraser: widget.controller.deviceEraser,
+                      ),
+                      // 实时草稿：paint() 每次都从这里取当前值。
+                      draftSource: () => _draft,
+                      // 橡皮是否正按着：拖动中不跑布尔、不录 Picture（见 painter）。
+                      liveEraseSource: () => _lastEraseAt != null,
+                      // **本次拖动改了哪几条**：只有它们走实时裁剪，其余命中缓存。
+                      liveStrokes: _dragHot,
+                      // **两个重绘源**：笔迹/草稿（_repaint）与光标位置（pagedCursorTick）。
+                      // 只挂 _repaint 时，舞台层更新坐标不会重画 ⟹ 圈停在原地。
+                      // 设置变化也接在这里：光标形状/比例是 paint 时读的全局值，
+                      // 不挂上来就只有等下一次指针移动才看得见新形状。
+                      repaint: Listenable.merge(<Listenable>[
+                        _repaint,
+                        pagedCursorTick,
+                        PagedEraserSettings.changes,
+                      ]),
+                      ),
+                      child: const SizedBox.expand(),
+                    );
+                    },
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ),
+        ),
+        );
+      },
+    );
+  }
+}
+
+/// 把本页的墨画出来。原点 = 纸左上角，单位 = 纸的显示像素。
+class PagedInkPainter extends CustomPainter {
+  PagedInkPainter({
+    required this.strokes,
+    required this.page,
+    required this.pane,
+    this.bookKey = '',
+    required this.scale,
+    required this.inkColor,
+    required this.highlightColor,
+    required this.accent,
+    required this.draft,
+    required this.draftTick,
+    required this.revision,
+    this.eraserRadius = kPagedEraserRadius,
+    this.cursor,
+    this.cursorSource,
+    this.useCache = true,
+    this.liveErase = false,
+    this.liveEraseSource,
+    this.liveStrokes,
+    this.perfTap,
+    this.cursorKind = PagedCursorKind.none,
+    this.draftSource,
+    super.repaint,
+  });
+
+  final List<Stroke> strokes;
+
+  /// 只画这一页的墨（[Stroke.page] 与它不等的跳过）。
+  final int page;
+
+  /// 只画这一格的墨（[Stroke.pane] 与它不等的跳过，1 基）。
+  ///
+  /// 单靠书键 + 页号分不开「同一本书左右两格看同一页」：那种情况下两格的墨
+  /// 是同一个 (bookKey, page)，只有窗格号不同。
+  final int pane;
+
+  /// 只画这本书的墨（[Stroke.bookKey] 与它不等的跳过）。两本书页码会重合。
+  final String bookKey;
+
+  /// 纸张坐标 × 它 = 本层局部像素。
+  final double scale;
+
+  final ui.Color inkColor;
+  final ui.Color highlightColor;
+  final ui.Color accent;
+  /// 构造时那份草稿（**可能过期**：repaint 优化之后 widget 不一定重建）。
+  ///
+  /// 真正的实时草稿走 [draftSource]；这个字段只在没有来源时兜底。
+  final PagedInkDraft? draft;
+  final int draftTick;
+
+  /// 实时草稿来源。paint() 每次都问它要**当前**草稿。
+  ///
+  /// 为什么必须有它：repaint 优化之后 widget 不重建（那正是提速的关键），
+  /// 于是构造参数里的 [draft] 永远停在旧值 —— 手写时 canvas 明明重画了，
+  /// 读到的却是 `null`，屏幕上空白一片，直到抬笔把草稿变成 strokes 才显示。
+  /// 用户报的「只有笔离开数位板时才显示」就是这个。
+  final PagedInkDraft? Function()? draftSource;
+  final int revision;
+
+  /// 橡皮笔刷半径（纸张点）。擦除范围与光标圆环用的是同一个数 ——
+  /// 两个数一分开，画出来的圈就不再是「会擦掉的范围」，那是骗人的。
+  final double eraserRadius;
+
+  /// 圆环 / 笔尖圆点的圆心（纸张坐标）。构造时那份（不实时，见 [cursorSource]）。
+  final ui.Offset? cursor;
+
+  /// 光标的**实时**来源：paint 每次都问它要当前位置。
+  ///
+  /// 为什么不能只靠构造参数：光标每一帧都在动，用 setState 传下去等于每个
+  /// 指针事件重建整棵墨层子树（120~240Hz），用户实测「切橡皮后卡」。走这个
+  /// 回调 + [repaint] 通知，只重画画布、不重建 widget。
+  final ui.Offset? Function()? cursorSource;
+
+  /// 是否使用「笔迹 → Picture」缓存。
+  ///
+  /// 生产路径恒为 true（长笔迹不卡的关键）。几何测试把它关掉：那些用例用
+  /// 探针画布断言「画布上出现了哪些绘制调用」，出缓存时第一次录的是
+  /// PictureRecorder，探针看不到内层 —— 关掉缓存，它们测的仍然是几何本身。
+  /// 缓存正确性由 paged_ink_picture_cache_test 用真实光栅化钉住。
+  final bool useCache;
+
+  /// 橡皮是否正按着（**拖动中**）。
+  ///
+  /// true 时被擦笔迹改走「缓存轮廓 + evenOdd 裁剪」，不跑布尔、不录 Picture ——
+  /// 见 [PagedInkPainter._drawLiveErase]。生产路径走 [liveEraseSource]，测试直接给值。
+  final bool liveErase;
+
+  /// 拖动中的判据来源（每次 paint 都问一次；null = 用 [liveErase]）。
+  ///
+  /// 为什么不只靠构造参数：抬笔不会重建 widget 树（墨层刻意不 setState），
+  /// 判据若信构造时那份，屏幕会一直停在拖动中的那一版 —— 抬笔后的布尔也就不跑了。
+  final bool Function()? liveEraseSource;
+
+  /// **这次拖动正在改的笔迹**（对象身份；null = 没告知 ⟹ 老行为：凡被擦过都算）。
+  ///
+  /// 拖动期只有它们该走实时裁剪，**其余被擦过的笔迹照旧命中自己的 Picture
+  /// 缓存**：那张图是静止时按布尔结果录的，逐字节等于拖动前的屏幕。早先按
+  /// 「有擦除形状」一律绕过缓存，于是每帧重新裁一遍 —— 用户看到的就是「之前
+  /// 已擦好的笔迹在拖动中斑点状闪」。来源只有一处：
+  /// [InkController.eraseMaskAlong] 的返回值。
+  final Set<Stroke>? liveStrokes;
+
+  /// 帧耗时回传（度量探针用；null = 不测）。
+  final void Function(int us)? perfTap;
+
+  /// 笔模式：把 [cursor] 画成**半透明笔尖圆点**（Surface / Windows Ink 的
+  /// 笔尖指示）而不是橡皮圆环。系统光标在笔模式下已被隐藏（舞台层设
+  /// [SystemMouseCursors.none]）——系统光标里没有「半透明圆点」这一档，
+  /// 只能自绘。
+  final PagedCursorKind cursorKind;
+
+  /// 兼容旧调用点/测试：圆点 = 笔。
+  bool get penCursorDot => cursorKind == PagedCursorKind.dot;
+
+  // 草稿变化的通知走 CustomPainter 的 repaint 通道（构造里传给 super）：
+  // 它只让这一层重新 paint()，不重建 widget 树。
+
+  @override
+  /// 探针：每 30 帧打一行缓存情况。rec 每帧都 > 0 = 缓存在反复重录（闪的机制）。
+  void _paintProbeLog() {
+    _paintFrameCount++;
+    if (_paintFrameCount % 30 != 0) return;
+    final int ms = DateTime.now().difference(_paintProbeStart).inMilliseconds;
+    Log.instance.info('ink',
+        'PAINT-CACHE frames=$_paintFrameCount ms=$ms rec=$_paintRecCount '
+        'hit=$_paintHitCount cache=' + _pagedStrokePictures.length.toString() + ' cap=' + _kStrokePictureCap.toString());
+  }
+
+  void paint(Canvas canvas, ui.Size size) {
+    _paintStrokeCount = 0; // 本帧已打印的 miss 对数（每帧重置）
+    if (perfTap == null) {
+      _paintInner(canvas, size);
+      _paintProbeLog();
+      return;
+    }
+    final Stopwatch sw = Stopwatch()..start();
+    try {
+      _paintInner(canvas, size);
+    } finally {
+      perfTap!(sw.elapsedMicroseconds);
+    }
+  }
+
+  void _paintInner(Canvas canvas, ui.Size size) {
+    pagedLastPaintSize = size;
+    final double k = (scale.isFinite && scale > 0) ? scale : 1.0;
+
+    // 本页、本册的墨。**书是过滤的第一身份**：两本书页码会重合，只按页判会把
+    // A 书的墨画到 B 书同一页上（用户实测：笔迹不跟着书走）。
+    final List<Stroke> visible = <Stroke>[];
+    for (final Stroke s in strokes) {
+      if (s.page != page) continue;
+      if (s.pane != pane) continue;
+      if (s.bookKey.isNotEmpty && bookKey.isNotEmpty && s.bookKey != bookKey) {
+        continue;
+      }
+      visible.add(s);
+    }
+
+    // **同一条笔迹一帧只画一次**：visible 里若出现重复，第二次绘制会把墨重新画
+    // 在已经挖过的洞上 —— 帧间顺序略有差别就是成片闪。
+    //
+    // 这里**没有整页 saveLayer、没有 dstOut/clear**：擦除是每条笔迹自己的事
+    // （见 [_drawErasedStroke]），页面这一层永远是「一条一条画上去」。
+    // **每次 paint 都问一次**（与 [draftSource] 同一个理由）：橡皮抬笔之后
+    // 帧还得继续画，判据若信构造时那份，屏幕会一直停在「拖动中」的那一版。
+    final bool live = liveEraseSource?.call() ?? liveErase;
+    final Set<Stroke> drawnOnce = <Stroke>{};
+    for (final Stroke s in visible) {
+      if (!drawnOnce.add(s)) continue;
+      _paintStroke(canvas, s, k, live);
+    }
+
+    // **每次 paint 都问一次**：不能信构造时那份（见 [draftSource] 的注释）。
+    final PagedInkDraft? d = draftSource?.call() ?? draft;
+    if (d != null) {
+      // 草稿画在层外：它是「正在写的墨」。橡皮没有草稿，而笔的草稿不该被
+      // 上一刀的洞切掉 —— 那是「新写的一笔缺一块」。
+      canvas.save();
+      canvas.scale(k);
+      _paintDraft(canvas, d);
+      canvas.restore();
+    }
+    _paintEraserCursor(canvas, k);
+  }
+
+  /// 画一条笔迹：命中缓存就 drawPicture，否则按需录一张。
+  ///
+  /// 录进去的是**切完之后的样子**（几何 + 这条笔迹自己的擦除形状）——
+  /// 见 [_drawStrokeGeometry]。
+  void _paintStroke(Canvas canvas, Stroke s, double k, bool live) {
+    canvas.save();
+    // 纸张坐标 → 本层像素：整体乘倍率，原点就是纸左上角。
+    canvas.scale(k);
+    // **橡皮按着的时候，被擦的那几条不录 Picture**：它们的签名每帧都在变，
+    // 录了也命不中，反而每帧多付一次整条笔迹的重录成本（用户抱怨的「每个采样点
+    // 都重录一遍」）。注意判据只落在**被擦过的笔迹**上：同页别的笔迹签名没变，
+    // 缓存照用 —— 一帧里让全页都绕过缓存 = 把长笔迹的轮廓每帧重算一遍。
+    // 判据是**「这一刀动了它没有」**（[liveStrokes]），不是「它有没有擦除形状」：
+    // 后者会把早已擦好、这一帧根本没变的笔迹也拖进实时裁剪。
+    final bool volatile = live &&
+        s is FreehandStroke &&
+        s.erased.isNotEmpty &&
+        (liveStrokes?.contains(s) ?? true);
+    if (useCache && !volatile) {
+      final _PagedStrokeSig sig = _PagedStrokeSig.of(
+        s,
+        inkColor.toARGB32(),
+        highlightColor.toARGB32(),
+      );
+      final ui.Picture? hit = _pagedStrokePictures[sig];
+      if (hit != null) {
+        _paintHitCount++;
+      } else {
+        _paintRecCount++;
+        // 未命中时把"这次没认出来的标签"和"上一张认出来的标签"各打一行，
+        // 每帧只打前 2 对 —— 两行一比，变的那一个字段就是元凶。
+        if (_paintStrokeCount < 2) {
+          _paintStrokeCount++;
+          Log.instance.info('ink', 'CACHE-MISS ' + sig.dump());
+          if (_lastHitSig != null) {
+            Log.instance.info('ink', 'CACHE-LAST ' + _lastHitSig!.dump());
+          }
+        }
+      }
+      if (hit != null) _lastHitSig = sig;
+      if (hit != null) {
+        canvas.drawPicture(hit);
+        canvas.restore();
+        return;
+      }
+      // 短笔迹不值得录：录制本身比画一次贵，而且下一帧还会再画一遍。
+      if (s.points.length > 60 ||
+          (s is FreehandStroke && s.erased.isNotEmpty)) {
+        final ui.PictureRecorder rec = ui.PictureRecorder();
+        final Canvas recCanvas = Canvas(rec);
+        // **录的是「切完之后」的样子**：几何 + 这一条笔迹自己的擦除形状。
+        // 形状摘要进了签名（[_PagedStrokeSig.masks]），所以擦一次重录一次、
+        // 之后每帧命中同一张图 —— 静止时两帧逐字节相同（不闪）。
+        _drawStrokeGeometry(recCanvas, s, live);
+        final ui.Picture pic = rec.endRecording();
+        pagedStrokeRecordCount++;
+        _storeStrokePicture(sig, pic);
+        canvas.drawPicture(pic);
+        canvas.restore();
+        return;
+      }
+    }
+    // 逐条画。useCache=false 时**直接画在传入的画布上**（几何测试的探针画布要
+    // 看到 drawPath/drawCircle 这些调用；包一层 recorder 就只剩一个 drawPicture，
+    // 什么都测不到了）。
+    _drawStrokeGeometry(canvas, s, live);
+    canvas.restore();
+  }
+
+  /// 一条笔迹的几何 —— 录制与直画共用同一个口径（唯一实现）。
+  ///
+  /// 分流只有一处判据：这条笔迹**有没有擦除形状**。没有 ⟹ 原样画（像素与加
+  /// 擦除之前逐字节一致）；有 ⟹ 只切它自己（[_drawErasedStroke]）。
+  void _drawStrokeGeometry(Canvas cv, Stroke s, bool live) {
+    if (s is FreehandStroke && s.erased.isNotEmpty) {
+      _drawErasedStroke(cv, s, live);
+      return;
+    }
+    _drawUncutStroke(cv, s);
+  }
+
+  /// 没被擦过的笔迹：原样交给绘制层。
+  void _drawUncutStroke(Canvas cv, Stroke s) {
+    if (s.tool == InkTool.pen && s.pressures != null) {
+      paintPagedPressureStroke(cv, s, inkColor: inkColor);
+    } else {
+      paintInkStroke(cv, s,
+          inkColor: inkColor, highlightColor: highlightColor);
+    }
+  }
+
+  /// **被擦过的笔迹：只切它自己**（clipper2 局部布尔差集）。
+  ///
+  /// 为什么必须是这样、而不是整页 clear / dstOut：
+  ///   · 整页擦会把同一页上**别的**笔迹一起挖掉 —— 用户在洞心新写一笔，那一笔
+  ///     也跟着消失（基线实测 CUT3 atHole=0 就是这个 bug）；
+  ///   · 整页擦还要求 saveLayer + 混合模式，那一层每帧都要重新合成，洞边 alpha
+  ///     在帧之间抖 = 用户看到的「擦过的地方在闪」。
+  /// 这里动的只有这一条笔迹的画布：别的笔迹一个像素都不受影响，也没有任何
+  /// 混合模式参与。
+  ///
+  /// 代价：一次布尔差集（实测 0.3~1.1ms / 条，见 pagedLastCutUs）。它只在
+  /// **签名变化时**发生一次，结果进 [_pagedStrokePictures] 复用。
+  void _drawErasedStroke(Canvas cv, FreehandStroke s, bool liveErase) {
+    final List<EraseCircle> blots = <EraseCircle>[
+      for (final EraseCircle e in s.erased)
+        if (_blotUsable(e)) e,
+    ];
+    if (blots.isEmpty) {
+      _drawUncutStroke(cv, s);
+      return;
+    }
+    // 荧光笔 / 套索那类：线宽、透明度、混合全在 [paintInkStroke] 里。再拼一份
+    // 填充色就是第二套墨（颜色迟早分叉），所以只给画布加一道「这些形状里画不
+    // 上去」的裁剪 —— 裁剪不带混合模式，也不影响别的笔迹。
+    if (!_fillsPolygon(s)) {
+      double reach = 0;
+      for (final EraseCircle e in blots) {
+        reach = math.max(reach, math.max(e.halfW, e.halfH));
+      }
+      // 外框必须**包住这条笔迹的全部墨**（漏出去的那一截会被框切一刀）：
+      // 取「所有工具里最粗的线宽」而不是当前工具的，因为这里是「够大就行」，
+      // 多算几像素不花代价；按工具各算一套才是错的方向。
+      final ui.Rect box = s.bounds.toRect().inflate(
+          reach + math.max(s.width ?? 0, kInkHighlighterWidth) + 4);
+      // evenOdd：外框算 1 层、形状再算 1 层 ⟹ 形状内部变成「洞」。
+      cv.save();
+      for (final ui.Path cut in pagedCutClips(box, blots)) {
+        cv.clipPath(cut);
+      }
+      _drawUncutStroke(cv, s);
+      cv.restore();
+      return;
+    }
+    final double nominal =
+        (s.width ?? kInkFreehandWidth) * kPagedPenBaseScale;
+    // **轮廓的唯一来源**（[pagedStrokeOutlineOf] → [pagedStrokeOutline]）：
+    // 与画出来那条墨是同一个多边形，且同一份几何只算一次 —— 拖动一次橡皮几十刀
+    // 共用同一份轮廓（每刀重算是 1000 点 2.8ms、2000 点 20ms）。
+    final List<Offset> outline = pagedStrokeOutlineOf(s, nominal);
+    if (outline.isEmpty) {
+      _drawUncutStroke(cv, s);
+      return;
+    }
+    // **拖动中不跑布尔**：整条轮廓的差集实测 3.1~14.9ms/刀，一次拖动几十刀
+    // ⟹ 每帧十几毫秒，用户看到的就是「很卡」。拖动期改用「外框 − 形状」的裁剪
+    // （一次 drawPath，代价与点数几乎无关）；抬笔那一刻再算一次真的差集，结果
+    // 进 Picture 缓存，静止时零成本。两条路的像素一致（测试 4 钉住）。
+    if (liveErase) {
+      _drawLiveErase(cv, s, outline, blots);
+      return;
+    }
+    // **只算局部**：压不到这条笔迹的形状进不了布尔运算。离得远的形状对结果没有
+    // 任何贡献，却会让 clipper2 的扫描线多扫一遍（实测多 20 个形状 ≈ ×1.7）。
+    final ui.Rect reachBox =
+        Bounds.fromPoints(outline).toRect().inflate(nominal + 2);
+    final List<Path64> clip = <Path64>[];
+    for (final EraseCircle e in blots) {
+      if (!e.bounds.overlaps(reachBox)) continue;
+      final Path64 p = pagedBlotPath64(e);
+      if (p.length >= 3) clip.add(p);
+    }
+    if (clip.isEmpty) {
+      _fillOutline(cv, outline, s.color ?? inkColor);
+      return;
+    }
+    final Stopwatch sw = Stopwatch()..start();
+    final Paths64 cut = Clipper.difference(
+      subject: <Path64>[_pagedPath64Of(outline)],
+      clip: clip,
+      fillRule: FillRule.nonZero,
+    );
+    sw.stop();
+    pagedLastCutUs = sw.elapsedMicroseconds;
+    // 「判断依据必须在日志里」：每一刀都留一行**数值**（微秒 + 分片数 + 形状数）。
+    // 这一行只在**不进拖动**的路径上打（拖动中根本不跑布尔），音量可控。
+    Log.instance.info('ink', 'ERASE-CUT us=$pagedLastCutUs '
+        'pieces=${cut.length} blots=${blots.length} outlinePts=${outline.length}');
+    // 整条被擦光：一个像素都不画。
+    if (cut.isEmpty) return;
+    // **结果必须装成「外环 + 孔」的一条路径，用 evenOdd 填。**
+    //
+    // clipper2 的差集结果里，一个孔是**独立**的一条 Path64（面积为负）。早先逐条
+    // drawPath（默认 nonZero）等于把每个孔都当成一个独立的外环 ⟹ 孔被填成实心。
+    // 用户实测正是这个：画一个圈，橡皮在它旁边**蹭**一下（贴边蹭只吃掉环的外
+    // 半边，环仍然闭合），圈内整片变黑。
+    //
+    // evenOdd 按嵌套深度决定填不填：外环（深 0）填、孔（深 1）空、孔里的岛
+    // （深 2）又填 —— 与 nonZero 解析出来的形状逐像素一致，深度再深也不会错。
+    final ui.Path geometry = ui.Path()..fillType = ui.PathFillType.evenOdd;
+    int kept = 0;
+    for (final Path64 piece in cut) {
+      if (piece.length < 3) continue;
+      geometry.moveTo(piece.first.x / 100, piece.first.y / 100);
+      for (int i = 1; i < piece.length; i++) {
+        geometry.lineTo(piece[i].x / 100, piece[i].y / 100);
+      }
+      geometry.close();
+      kept++;
+    }
+    if (kept == 0) return;
+    cv.drawPath(geometry, Paint()..color = s.color ?? inkColor);
+  }
+
+  /// 拖动中的擦除：**不跑布尔**，把轮廓画在一层「外框 − 形状」的裁剪里。
+  ///
+  /// 为什么拖动期不用布尔：整条轮廓求差是 O(点数)，实测 1000 点 3.1ms、
+  /// 2000 点 14.9ms；一次拖动几十个采样点，每帧一次必然掉帧（用户实测「很卡」）。
+  /// 裁剪是一次 drawPath + 一条只有几十个形状的 clip，代价与点数几乎无关。
+  ///
+  /// 为什么抬笔之后仍然要布尔：静止状态下每帧都要重画这一页，布尔的结果能进
+  /// Picture 缓存（[pagedLastCutUs] 只在签名变化时涨一次）；拖动中签名每帧都变，
+  /// 缓存本来就是空的，跑布尔纯属白费。两条路画出来的像素一致 —— 由
+  /// paged_ink_erase_perf_test 的第 4 条钉住（差异只允许是边缘抗锯齿）。
+  void _drawLiveErase(
+      Canvas cv, FreehandStroke s, List<Offset> outline, List<EraseCircle> blots) {
+    final Stopwatch sw = Stopwatch()..start();
+    // 外框必须**包住这条笔迹的全部墨**（漏出去的那一截会被框切一刀）。
+    final ui.Rect box = Bounds.fromPoints(outline).toRect().inflate(2);
+    cv.save();
+    // **必须是「外框 − 全部形状的并集」**：一次拖动累积几十刀，它们互相重叠，
+    // 一道 evenOdd 会让重叠处互相抵消 ⟹ 斑点（见 [pagedCutClips]）。
+    for (final ui.Path cut in pagedCutClips(box, blots)) {
+      cv.clipPath(cut);
+    }
+    _fillOutline(cv, outline, s.color ?? inkColor);
+    cv.restore();
+    sw.stop();
+    pagedLastEraseUs = sw.elapsedMicroseconds;
+    // 只记越界的那几帧：拖动中每帧一行会把日志刷掉。
+    if (pagedLastEraseUs > pagedEraseBudgetUs) {
+      Log.instance.info('ink', 'ERASE-OVERRUN us=$pagedLastEraseUs '
+          'budgetUs=$pagedEraseBudgetUs blots=${blots.length} '
+          'outlinePts=${outline.length}');
+    }
+  }
+
+  /// 轮廓多边形 → 实心路径（与 [paintPagedSmoothStroke] 的填充同一个口径）。
+  void _fillOutline(Canvas cv, List<Offset> outline, Color color) {
+    if (outline.length < 3) return;
+    final ui.Path path = ui.Path()..moveTo(outline.first.dx, outline.first.dy);
+    for (int i = 1; i < outline.length; i++) {
+      path.lineTo(outline[i].dx, outline[i].dy);
+    }
+    path.close();
+    cv.drawPath(path, Paint()..color = color);
+  }
+
+  void _storeStrokePicture(_PagedStrokeSig sig, ui.Picture pic) {
+    // 插入顺序淘汰最旧的一条（**不整表清空** —— 清空会让下一帧重录全页笔迹，
+    // 那是一次半秒级停顿，用户实测「切完光标卡半秒」）。
+    while (_pagedStrokePictures.length >= _kStrokePictureCap) {
+      final _PagedStrokeSig oldest = _pagedStrokePictures.keys.first;
+      _pagedStrokePictures.remove(oldest)?.dispose();
+    }
+    _pagedStrokePictures[sig] = pic;
+  }
+
+  /// 橡皮的「刷圈」：**只有 1px 描边，不再填色**，中心 = 指针位置。
+  ///
+  /// 1px 是要它像光标而不像墨：线宽跟着倍率缩放会给人「擦得更粗」的错觉，
+  /// 而擦除范围是不随缩放变的纸张量。
+  ///
+  /// 为什么不填色：圈里**什么都不改**（擦除只发生在按下的那几刀，且只作用于
+  /// 被擦的那条笔迹）。填一层半透明会把圈下的字盖住，却换不来任何信息 ——
+  /// 圈本身就是「这一片会被擦掉」的全部反馈。
+  ///
+  /// 尺寸与形状**必须与擦除范围严格一致**：两边各算一遍，迟早一处漏改，
+  /// 表现就是「光圈是方的，擦出来是圆的」。所以这里也走 [PagedEraserSettings.blotAt]。
+  void _paintEraserCursor(Canvas canvas, double k) {
+    final ui.Offset? p = cursorSource?.call() ?? cursor;
+    if (p == null) return;
+    if (cursorKind == PagedCursorKind.none) return;
+    final ui.Offset screen = p * k;
+    // **笔：半透明笔尖圆点**。直径 = 当前笔宽的屏幕尺寸 —— 用户明确要
+    // 「光标随着笔刷尺寸变大」，同时它跟缩放联动，因为屏幕上覆盖多大就画多大。
+    if (cursorKind == PagedCursorKind.dot) {
+      final double r = (PagedPenSettings.width.value * kPagedPenBaseScale) * k;
+      if (!r.isFinite || r <= 0) return;
+      _paintCursorShape(canvas,
+          screen: screen, circleR: r, tint: inkColor, filled: true);
+      return;
+    }
+    // **橡皮：形状/比例与遮罩同源**（blotAt 是唯一实现）。
+    final EraseCircle blot = PagedEraserSettings.blotAt(p, halfW: eraserRadius);
+    if (!blot.halfW.isFinite ||
+        !blot.halfH.isFinite ||
+        blot.halfW <= 0 ||
+        blot.halfH <= 0) {
+      return;
+    }
+    // 圆仍用 drawCircle：与 RRect 几何等价，但圆是 Skia 的原生图元，边缘 AA
+    // 更匀（也保住改动前那一版像素级的观感）。
+    if (blot.halfH == blot.halfW && blot.corner >= blot.halfW) {
+      _paintCursorShape(canvas,
+          screen: screen, circleR: blot.halfW * k, tint: accent, filled: false);
+      return;
+    }
+    _paintCursorShape(canvas,
+        screen: screen,
+        rrect: pagedBlotRRect(blot, scale: k),
+        tint: accent,
+        filled: false);
+  }
+
+  /// 光标外形：可选的半透明填充（笔尖看得出压在哪）+ 一圈细边（深浅纸面都
+  /// 看得见，压在正文上也不抢字）。圆与方角形状只在这里分一次流。
+  void _paintCursorShape(
+    Canvas canvas, {
+    required ui.Offset screen,
+    required Color tint,
+    required bool filled,
+    double? circleR,
+    RRect? rrect,
+  }) {
+    final Paint edge = Paint()
+      ..color = tint.withValues(alpha: 0.55)
+      ..strokeWidth = 1.0
+      ..style = PaintingStyle.stroke;
+    final Paint? fill = filled
+        ? (Paint()
+          ..color = tint.withValues(alpha: 0.16)
+          ..style = PaintingStyle.fill)
+        : null;
+    if (circleR != null) {
+      if (fill != null) canvas.drawCircle(screen, circleR, fill);
+      canvas.drawCircle(screen, circleR, edge);
+      return;
+    }
+    final RRect rr = rrect!;
+    if (fill != null) canvas.drawRRect(rr, fill);
+    canvas.drawRRect(rr, edge);
+  }
+
+  void _paintDraft(Canvas canvas, PagedInkDraft d) {
+    // **paint 里抛异常 = 画面停在最后一帧成功的样子**，而 Flutter 每帧继续抛，
+    // 外部只看到「只渲染一段、后面要等抬笔」。抓成一行日志，让这件事有据可查。
+    try {
+      _paintDraftInner(canvas, d);
+    } catch (error) {
+      Log.instance.info('ink', 'PAINT-DRAFT 异常 $error');
+    }
+  }
+
+  void _paintDraftInner(Canvas canvas, PagedInkDraft d) {
+    _drawProbe(d, pagedLastPaintSize);
+    if (d.isEraser) {
+      // **橡皮不画轨迹**（用户裁定）：它现在只有一个跟随指针的圆点光标，
+      // 擦的过程不需要再叠一条半透明带 —— 那既挡字，又让人以为擦出了新墨。
+      return;
+    }
+    if (d.tool.isTwoPointShape && d.points.length > 1) {
+      paintInkStroke(
+        canvas,
+        ShapeStroke(
+          tool: d.tool,
+          pane: pane,
+          page: page,
+          start: d.points.first,
+          end: d.points[1],
+        ),
+        inkColor: inkColor,
+        highlightColor: highlightColor,
+      );
+      return;
+    }
+    // 荧光笔是「一条等宽的半透明带」，压感对它没有意义（用户也不期望），
+    // 继续用等宽折线；铅笔/手写必须走**和已提交笔迹完全同一套**的逐段宽度，
+    // 否则就是「抬笔才看到压感」——用户报的正是这个：笔尖还在板上时看到的
+    // 是草稿，草稿等宽，抬笔换成提交态的逐段宽度，才突然有了粗细。
+    //
+    // 「实施渲染」= 草稿与成品用同一个函数、同一组常数。这里**不另写一份**
+    // 宽度逻辑，直接复用 [pagedPressureWidthFactor]。
+    if (d.tool == InkTool.highlighter) {
+      paintInkPolyline(
+        canvas,
+        d.points,
+        Paint()
+          ..color = highlightColor.withValues(alpha: 0.45)
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = kInkHighlighterWidth
+          ..strokeCap = StrokeCap.round
+          ..strokeJoin = StrokeJoin.round,
+      );
+      return;
+    }
+    // 手写草稿走**和已提交笔迹同一个函数**：平滑、曲线插值、逐段压力宽度
+    // 三件事都在里面。共用一处的意义不只是「看起来一致」—— 早先草稿是另一条
+    // 等宽折线路径，于是「笔还在板上时没有压感、也没有平滑」，抬笔之后才突然
+    // 变好看（用户连着报过这两条）。
+    final List<double> ps = d.pressures;
+    // 宽度读**设置**（不是常量）：宿主调粗细后草稿立刻跟着变，
+    // 与提交时写进 Stroke.width 的是同一个数 ⟹ 渲染什么样落纸什么样。
+    final double nominal = PagedPenSettings.width.value * kPagedPenBaseScale;
+    // 压力表长度对不上（理论上不该发生）时给一份恒 1.0 的：形状仍然平滑，
+    // 只是宽度不随压力变 —— 比退回折线好。
+    final List<double> safe =
+        ps.length == d.points.length ? ps : List<double>.filled(d.points.length, 1.0);
+    // 草稿用完整点集画（用户裁定：抽稀影响观感，已撤销）。
+    // 每帧成本确实随笔画长度上涨，但那是「画长笔画时略慢」，比分步抽稀
+    // 带来的形状跳动可接受 —— 用户明确选前者。
+    paintPagedSmoothStroke(
+      canvas,
+      points: d.points,
+      pressures: safe,
+      color: inkColor,
+      nominalWidth: nominal,
+    );
+  }
+
+  @override
+  bool shouldRepaint(PagedInkPainter old) =>
+      old.revision != revision ||
+      old.draftTick != draftTick ||
+      old.draft != draft ||
+      old.page != page ||
+      old.pane != pane ||
+      old.scale != scale ||
+      old.inkColor != inkColor ||
+      old.highlightColor != highlightColor ||
+      old.accent != accent ||
+      old.eraserRadius != eraserRadius ||
+      old.cursorKind != cursorKind ||
+      old.liveErase != liveErase ||
+      old.cursor != cursor;
+}

@@ -1,0 +1,20 @@
+# 跨平台协作：仓库里统一存 LF，Windows 检出也保持 LF（避免 Mac/Windows 互相制造"整文件变更"噪音）。
+# 批处理/脚本保持 CRLF，否则 cmd 解析会出问题。
+* text=auto eol=lf
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.ps1 text eol=crlf
+
+# 二进制：禁止做行尾转换
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.ico binary
+*.ttf binary
+*.otf binary
+*.pdf binary
+*.epub binary
+*.wasm binary
+*.zip binary
+
+docs/prototypes/windows-x64-engine-243fd89-ort.zip filter=lfs diff=lfs merge=lfs -text

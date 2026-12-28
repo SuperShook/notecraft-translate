@@ -1,0 +1,30 @@
+# 分析器配置。lint 规则用 Flutter 官方推荐集（package:flutter_lints）。
+#
+# exclude 的取舍：
+#   build/**    构建产物，不该分析
+#   web/**      平台工程；web\vendor\foliate\ 是移植来的第三方 JS，不是本项目代码
+#   windows/**  平台工程（CMake / C++  Runner）
+include: package:flutter_lints/flutter.yaml
+
+analyzer:
+  exclude:
+    - build/**
+    - web/**
+    - windows/**
+
+linter:
+  rules:
+    # 本项目刻意打开的规则：
+    #
+    # avoid_print —— 打开。print 只允许出现在自检链路上
+    # （自检脚本 / selftest 输出），不允许用来调业务逻辑。
+    avoid_print: true
+    # prefer_const_constructors —— 打开。热路径上的控件树不重建常量，
+    # 会直接吃掉帧预算。
+    prefer_const_constructors: true
+    prefer_const_declarations: true
+    # unawaited_futures —— 打开。读盘 / 渲染的 Future 忘了 await 是竞态之源。
+    unawaited_futures: true
+
+# Additional information about this file can be found at
+# https://dart.dev/guides/language/analysis-options

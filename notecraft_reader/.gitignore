@@ -1,0 +1,20 @@
+# 构建产物
+app/build/
+app/.dart_tool/
+.dart_tool/
+build/
+# 日志与临时
+*.log
+_shots/
+app/fut.txt
+# 系统
+Thumbs.db
+.DS_Store
+
+# Flutter 生成物
+app/windows/flutter/ephemeral/
+app/third_party/*/build/
+
+# 临时 commit message 文件（曾误提交过一次）
+MSG.txt
+MSG*.txt

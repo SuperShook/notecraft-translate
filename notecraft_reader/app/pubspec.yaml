@@ -1,0 +1,120 @@
+name: notecraft
+description: "Notecraft · 对标 BookxNote Pro / MarginNote 的本地优先笔记软件。"
+publish_to: 'none'
+
+version: 0.4.0+1
+
+# pdfrx 3.7.0 本地补丁副本（vendor/pdfrx + vendor/pdfrx_engine）。
+# 补丁清单与每条的落点见 docs/VENDOR-PDFRX-PATCHES.md（唯一权威）。
+# 升级记录见 docs/READER-BUG-LEDGER.md 的 R76。
+dependency_overrides:
+  fluera_canvas:
+    path: third_party/fluera_canvas
+  pdfrx:
+    path: vendor/pdfrx
+  pdfrx_engine:
+    path: vendor/pdfrx_engine
+  flutter_onnxruntime:
+    path: ../../third_party/flutter_onnxruntime
+
+environment:
+  sdk: ^3.14.0
+  flutter: '>=3.50.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  fluera_canvas: ^0.10.4
+
+  # PDF 引擎。3.7.0 起要求 Dart ^3.14 / Flutter >=3.50；本地补丁见 vendor/pdfrx。
+  pdfrx: ^3.7.0
+
+  # 数据层：纯 Dart 包，和界面完全隔离（模型 / 序列化 / 存储 / 业务规则）。
+  # 注意：**当前 app\lib 下 0 处 import** —— 第一版外壳是唯一使用者，已归档。
+  # 等新外壳接持久化时再重新打开这个依赖。
+  notecraft_core:
+    path: ../packages/notecraft_core
+  file_selector: ^1.1.0
+  shared_preferences: ^2.5.6
+  # TRANSVIEW: 译文视图模块（G:/OCRPDF/flutter_ocr：翻译管线 + 译文页画笔/预览）
+  flutter_ocr:
+    path: ../../flutter_ocr
+  # 枚举系统已装字体（用户 2026-11-20：「你读取的字体列表都给我拿出来啊，
+  # word 啥样你就啥样」）。读注册表 HKLM\SOFTWARE\Microsoft\Windows NT\
+  # CurrentVersion\Fonts 的 FontSubstitutes / 字体名，比硬编码列表完整。
+  win32: ^5.5.4
+  archive: ^4.5.2
+  # 嵌入字体进程级去重：按原始字体字节的 SHA-256 复用已注册运行时族（已在 lock 中）。
+  crypto: ^3.0.8
+  # EPUB 解析要自己过 XHTML：archive 开 zip、xml 取节点、html 兜 DOM 兜底。
+  xml: ^6.6.1
+  # 钉死 0.15.6：0.15.7 起 html 的 api 有破坏性变更，epub_document.dart 里
+  # 用到的那几个顶层函数被挪走了，升上去会以 "Method not found" 失败。
+  html: 0.15.6
+  window_manager: ^0.5.2
+  desktop_drop: ^0.8.4
+  # web 版阅读器页宿主：`HtmlElementView` 要造 iframe、要收 postMessage。
+  # 只用 `dart:js_interop` + 这个包，不用已弃用的 `dart:html`。
+  web: ^1.1.0
+  # 引擎换代（见 design/DECISIONS-engine-v2.md）：EPUB 的排版交给浏览器内核
+  # （foliate-js 跑在 WebView2 里），Flutter 只做外壳与批注层。
+  #
+  # 为什么是它而不是官方 webview_flutter：官方 Windows 实现是原生子窗口
+  # （HWND），Z 序由系统管，Flutter 画不到它上面 —— 那样批注与手写就得写两套。
+  # 这个分支把 WebView2 走 CompositionController 离屏渲染、合成成 Flutter
+  # Texture，于是它跟一张图片没有区别，Flutter 想画多高画多高。
+  # 三件事已在独立 spike（H:\wvspike）逐条实测过，见 engine-v2 §C。
+  webview_flutter_windows: ^1.3.0
+  perfect_freehand: ^2.5.2+1
+  # 手写笔 event 增强：Flutter 引擎在 Windows 上不转发 tilt（PEN_MASK_TILT_X/Y
+  # 拿到了却不填进 FlutterPointerEvent），stylet 的 windows 实现直读 WM_POINTER。
+  # 只用于实验台取 tilt，正式链尚未依赖它。
+  stylet: ^0.1.4
+  # 一笔一画形状识别：lab 的图形识别（识别阈值/按住时长）用到。
+  one_dollar_unistroke_recognizer: ^1.3.5
+  syncfusion_flutter_pdfviewer: ^33.2.13
+  clipper2: ^0.0.3
+  pasteboard: ^0.6.2
+  highlight: ^0.7.0
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+# The following section is specific to Flutter packages.
+flutter:
+
+  uses-material-design: true
+
+  # 自检用的示例书。验证「打开 PDF / 打开 EPUB」这两条链路，不影响正式使用。
+  # 真实书（real-countries.pdf / real-fogg.epub）也在里面：自造样张什么都刚刚好，
+  # 真实书才会暴露「几百页的 PDF」「带内嵌字体的中文书」这类问题。
+  assets:
+    - assets/books/
+    # 阅读器页（reader.html + reader-bridge.js + foliate 内核）。
+    # web 构建会把 app/web/ 原样发布，桌面/移动端的 WebView 却拿不到那个目录 ——
+    # 所以同一批文件也要当 asset 打进包，运行时解到临时目录再映射成虚拟域名。
+    # 两份必须一致，改完 app/web/ 跑 tools/sync_web_assets.ps1 同步。
+    - assets/web/
+    - assets/web/vendor/foliate/
+    - assets/web/vendor/foliate/vendor/
+
+  # 正文字体。为什么必须自带而不是用系统字体：三端（Windows / iPad / Android）
+  # 上装的中文字体各不相同，让排版去猜系统字体，同一本书在三个设备上就是三种
+  # 行宽、三种断页位置，页码和进度对不上。自带一份，三端排出来的版面才一致。
+  #
+  # 选 Noto Sans SC 的理由：开源可商用、字形覆盖完整、笔画粗细均匀（屏幕阅读
+  # 比宋体省眼）。它是可变字体（VF），所以下面只登记一条 —— 但**必须配合
+  # `TextStyle.fontVariations` 一起用**：这份字体的 `wght` 轴默认实例是
+  # Thin(100)（min=100 / default=100 / max=900），而 Flutter 只按 fontWeight
+  # 挑字面、从不主动去动可变轴，不写 fontVariations 的话整个应用（界面 + 正文）
+  # 都会用最细的那一档渲染。字重常量在 lib/demo/tokens.dart
+  # （kFontVariations / kFontVariationsBold，noteTheme 里逐档应用）。
+  #
+  # 多语言不靠往这里加字体文件：回落链里排的是**系统字体名**，装了就命中、
+  # 没装就跳过，一个字节都不进安装包（见 tokens.dart 的 kFontFallback）。
+  # 要克制的正是这里 —— 自带字体才是体积。
+  fonts:
+    - family: NotoSansSC
+      fonts:
+        - asset: assets/fonts/NotoSansSC-VF.ttf

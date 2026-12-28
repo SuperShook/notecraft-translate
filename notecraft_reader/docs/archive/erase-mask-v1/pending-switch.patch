@@ -1,0 +1,156 @@
+diff --git a/app/lib/reader/paged/paged_ink_layer.dart b/app/lib/reader/paged/paged_ink_layer.dart
+index 0820631..243e4e5 100644
+--- a/app/lib/reader/paged/paged_ink_layer.dart
++++ b/app/lib/reader/paged/paged_ink_layer.dart
+@@ -99,6 +99,15 @@ const BorderRadius kPagedPaperClip = BorderRadius.all(Radius.circular(6));
+ /// 缩放时不需要任何补偿。
+ const double kPagedEraserRadius = 12.0;
+ 
++/// **分页橡皮的切割实现：一行开关**（回退只改这一行，别的都不用碰）。
++///
++///   · true  = 碎片独立：擦断就是数据层真的切成多条独立笔迹（用户裁定 2026-10-30）；
++///   · false = 旧遮罩路径（已封存到 docs/archive/erase-mask-v1，仅作回退）。
++///
++/// 遮罩路径在这条开关之外**没有任何调用点**：翻成 true 之后它的入口只剩
++/// `_feedEraser` 里那一支 `else`，测试里也不再走它。
++const bool kPagedEraseSplit = true;
++
+ /// 把一个**纸张坐标**的点夹进 [paper] 矩形。
+ ///
+ /// [paper] 不是一张量得出来的纸（零 / 负 / 非有限）时**原样返回**：宁可让墨稍微
+@@ -1729,6 +1738,12 @@ class _PagedInkLayerState extends State<PagedInkLayer> {
+       _cursor = paper;
+       _bump();
+     }
++    // **落笔即擦**（橡皮）：只靠拖动中的投影会漏掉两种情形 —— 按下就抬（一次
++    // update 都没有）、一次 moveTo 到底（只有终点被投影，起点那段永远擦不到）。
++    // 这里把落笔点喂进同一条实现，于是"轨迹连续覆盖"只由 [_feedEraser] 保证。
++    if (widget.controller.effectiveTool == InkTool.eraser) {
++      _feedEraser(paper);
++    }
+     final int pid = _lastDownPointer ?? -1;
+     final PagedInkDraft? live = _draft;
+     // 同一支笔的第二个手势（合成的 mouse）不另起草稿：沿用已有的那一条。
+@@ -1953,8 +1968,14 @@ class _PagedInkLayerState extends State<PagedInkLayer> {
+     // 真正落纸的切割仍然只在抬笔那一刻做一次（见 _settle）。
+     // blotAt 由本层提供：InkController 不认识分页设置（反向依赖会把两层缠死），
+     // 但它需要"同一个形状工厂"，否则遮罩与光标会各画一套。
+-    _dragHot.addAll(
+-        c.eraseMaskAlong(sweep, tolerance: _eraserRadius, blotAt: _eraserBlotAt));
++    if (kPagedEraseSplit) {
++      // **碎片独立**：每一刀都是真的几何切割 —— 命中笔迹被抠掉被覆盖的那一段，
++      // 剩下的每段成为一条独立笔迹。别的笔迹一个对象都不会被换。
++      c.eraseSplitAlong(sweep, tolerance: _eraserRadius);
++    } else {
++      _dragHot.addAll(
++          c.eraseMaskAlong(sweep, tolerance: _eraserRadius, blotAt: _eraserBlotAt));
++    }
+   }
+ 
+   void _settle(PagedInkDraft draft) {
+@@ -1979,21 +2000,18 @@ class _PagedInkLayerState extends State<PagedInkLayer> {
+       // 早先这里要求至少两个点，于是轻点/短擦什么都不发生。
+       // 界面点击不受影响 —— 工具栏与笔记栏不在墨层覆盖范围内，事件本来就到不了这里。
+       if (draft.points.isEmpty) return;
+-      // **抬笔把这一趟的轨迹补齐**（用户口径：预览只判定「碰到哪里的墨消失」，
+-      // 每笔迹单独判定；落纸也走同一条路，不整条删）。
++      // **抬笔不再重放整条路径**（用户裁定，与开关同一次落地）。
+       //
+-      // 为什么必须重放整条路径、而不是只补最后一个点（实测踩过）：拖动期一次
+-      // 更新都没投影时（一次 moveTo 到底、或手势被竞技场丢掉），只有落笔点被
+-      // 喂过，而落笔点往往离墨很远 —— 只补尾点就永远擦不到中间那一段
+-      // （测试 14/15：笔迹在 x=200，两个端点都在 12pt 之外，erased=[]）。
+-      // [_feedEraser] 内部按 0.4×半轴插值，所以重放整条点列就等于「圆笔刷扫过
+-      // 这条路径」，与拖动中同一个实现（唯一判据）。
+-      // 也不用 erasePartialAlong：它重建几何（切点），一抬笔整条笔迹就被重算成
+-      // 折线，形状变了（用户实测「擦完变形了」）。
++      // 碎片独立之后每一刀都是真的几何切割：重放整条点列等于把「刚切出来的
++      // 碎片」在新的一遍里再切一次；切口正好落在橡皮半径上，只要判据里带
++      // `<= radius` 就会把碎片端头再削一层 —— 一刀一刀削下去，笔迹数会变成
++      // 3 / 1 / 0，全看点距。命中判据已经改成严格 `<`（ink_model 的
++      // subtractSweep），同一刀重放不再改动点数与像素（ink_fragment_split_test
++      // 第 6 条钉住：pts1 == pts2 且 pixelDiff == 0）。
++      //
++      // 拖动期 [_feedEraser] 已经真切过，落笔点也在 [_onPanStart] 喂过，所以
++      // 这里只收尾：结束这一步撤销 + 让下一帧按正常路径重画。
+       _lastEraseAt = null;
+-      for (final ui.Offset paper in draft.points) {
+-        _feedEraser(paper);
+-      }
+       // **抬笔补一帧**：拖动中画的是裁剪版（[PagedInkPainter._drawLiveErase]），
+       // 抬笔后要让它按布尔结果重画一次并进 Picture 缓存 —— 否则静止的每一帧
+       // 都还在付裁剪那份钱，而且屏幕上永远停着拖动中那一版。
+diff --git a/app/test/paged_ink_brush_test.dart b/app/test/paged_ink_brush_test.dart
+index acb3ffe..555e9c8 100644
+--- a/app/test/paged_ink_brush_test.dart
++++ b/app/test/paged_ink_brush_test.dart
+@@ -15,6 +15,8 @@ import 'package:notecraft/reader/ink/ink_layer.dart';
+ import 'package:notecraft/reader/paged/paged_ink_layer.dart';
+ import 'package:notecraft/reader/tools/ink_model.dart';
+ 
++import 'support/ink_raster.dart';
++
+ /// 记录画布上出现过的矩形与圆，用来验几何。变换只考虑 canvas.scale（本层只用它）。
+ class _Probe implements Canvas {
+   final List<ui.Rect> rects = <ui.Rect>[];
+@@ -189,16 +191,16 @@ void main() {
+         (WidgetTester tester) async {
+       bigCanvas(tester);
+       final InkController c = penController();
+-      // 被扫过的：竖线 x=200，横着刷过去必然压到。
+-      c.commit(inkOn(0, <ui.Offset>[
+-        const ui.Offset(200, 400),
+-        const ui.Offset(200, 500),
+-      ]));
++      // 被扫过的：竖线 x=200（同几何，每 2pt 一点 —— 只加密，不动坐标）。
++      final FreehandStroke hit0 = inkOn(0, <ui.Offset>[
++        for (int i = 0; i <= 50; i++) ui.Offset(200, 400 + i * 2.0),
++      ]);
++      c.commit(hit0);
+       // 没扫过的：离轨迹 150 point，远在半径之外。
+-      c.commit(inkOn(0, <ui.Offset>[
+-        const ui.Offset(100, 300),
+-        const ui.Offset(350, 300),
+-      ]));
++      final FreehandStroke far0 = inkOn(0, <ui.Offset>[
++        for (int i = 0; i <= 125; i++) ui.Offset(100 + i * 2.0, 300),
++      ]);
++      c.commit(far0);
+       await tester.pumpWidget(host(c));
+ 
+       c
+@@ -211,17 +213,23 @@ void main() {
+       await g.up();
+       await tester.pumpAndSettle();
+ 
+-      // **擦除不再整条删笔迹**（用户裁定：碰到哪里的墨消失，每笔迹单独判定）：
+-      // 两条都还在，只有被刷圈扫过的那条挂了擦除形状。
+-      expect(c.strokeCount, 2, reason: '整条删掉了 ⟹ 又是「笔迹整条消失」');
+-      final FreehandStroke hit =
+-          c.strokes.firstWhere((Stroke s) => s.points.first.dx == 200)
+-              as FreehandStroke;
+-      expect(hit.erased, isNotEmpty, reason: '被扫过的那条必须真的被擦');
+-      final FreehandStroke far =
+-          c.strokes.firstWhere((Stroke s) => s.points.first.dx == 100)
+-              as FreehandStroke;
+-      expect(far.erased, isEmpty, reason: '远处那条一个形状都不许挂');
++      // **碎片独立**（用户裁定 2026-10-30）：判据不能再看条数，只能看几何与像素。
++      final int cutPts = c.strokes
++          .where((Stroke s) => s.points.first.dx == 200)
++          .fold(0, (int a, Stroke s) => a + s.points.length);
++      final Uint8List px = await rasterStrokes(c.strokes, size: 700);
++      final Stroke farNow =
++          c.strokes.firstWhere((Stroke s) => s.points.first.dx == 100);
++      // ignore: avoid_print
++      print('ERASE14 targetPts=${hit0.points.length}->$cutPts '
++          'farPts=${farNow.points.length} cutAlpha=${alphaAt(px, 700, 200, 450)} '
++          'farAlpha=${alphaAt(px, 700, 300, 300)}');
++      expect(cutPts, lessThan(hit0.points.length),
++          reason: '被扫过的那条总点数必须减少（=真的抠掉了一段）');
++      expect(alphaAt(px, 700, 200, 450), 0, reason: '切口处 alpha 必须是 0');
++      expect(alphaAt(px, 700, 300, 300), greaterThan(0), reason: '未命中的那条必须有墨');
++      expect(identical(farNow, far0), isTrue, reason: '未命中笔迹必须是同一个对象');
++      expect(farNow.points.length, far0.points.length, reason: '未命中笔迹点数不变');
+     });
+ 
+     testWidgets('15. 只擦本页（换页后另一页的墨还在）', (WidgetTester tester) async {

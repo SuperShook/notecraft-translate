@@ -1,0 +1,809 @@
+12-05 03:14:32.437 I/flutter (25883): 03:14:32.437 [INFO ] [pdf] INT-START n=2 focal=383,416
+12-05 03:14:32.946 I/flutter (25883): 03:14:32.946 [INFO ] [pdf] INT-END n=55 v=-63,29 zoom=0.329
+12-05 03:14:33.046 I/flutter (25883): 03:14:33.046 [INFO ] [pdf] FLING-POST i=1 dy_per100ms=- docY=52139.9
+12-05 03:14:33.150 I/flutter (25883): 03:14:33.150 [INFO ] [pdf] FLING-POST i=2 dy_per100ms=0.0 docY=52139.9
+12-05 03:14:33.254 I/flutter (25883): 03:14:33.254 [INFO ] [pdf] FLING-POST i=3 dy_per100ms=0.0 docY=52139.9
+12-05 03:14:33.345 I/flutter (25883): 03:14:33.345 [INFO ] [pdf] FLING-POST i=4 dy_per100ms=0.0 docY=52139.9
+12-05 03:14:33.433 I/flutter (25883): 03:14:33.433 [INFO ] [pdf] INT-START n=1 focal=591,482
+12-05 03:14:33.448 I/flutter (25883): 03:14:33.448 [INFO ] [pdf] FLING-POST i=5 dy_per100ms=0.0 docY=52139.9
+12-05 03:14:33.554 I/flutter (25883): 03:14:33.554 [INFO ] [pdf] FLING-POST i=6 dy_per100ms=570.7 docY=52710.6
+12-05 03:14:33.562 I/flutter (25883): 03:14:33.562 [INFO ] [pdf] INT-END n=7 v=2642,-2512 zoom=0.329
+12-05 03:14:33.670 I/flutter (25883): 03:14:33.670 [INFO ] [pdf] FLING-POST i=1 dy_per100ms=- docY=53484.5
+12-05 03:14:33.767 I/flutter (25883): 03:14:33.766 [INFO ] [pdf] FLING-POST i=2 dy_per100ms=610.0 docY=54094.5
+12-05 03:14:33.869 I/flutter (25883): 03:14:33.869 [INFO ] [pdf] FLING-POST i=3 dy_per100ms=431.1 docY=54525.6
+12-05 03:14:33.873 I/flutter (25883): 03:14:33.873 [INFO ] [pdf] INT-START n=1 focal=562,410
+12-05 03:14:33.921 I/flutter (25883): 03:14:33.921 [INFO ] [pdf] INT-END n=2 v=0,0 zoom=0.329
+12-05 03:14:33.961 I/flutter (25883): 03:14:33.961 [INFO ] [pdf] FLING-POST i=4 dy_per100ms=604.8 docY=55130.3
+12-05 03:14:34.020 I/flutter (25883): 03:14:34.020 [INFO ] [pdf] FLING-POST i=1 dy_per100ms=- docY=55130.3
+12-05 03:14:34.061 I/flutter (25883): 03:14:34.061 [INFO ] [pdf] FLING-POST i=5 dy_per100ms=0.0 docY=55130.3
+12-05 03:14:34.120 I/flutter (25883): 03:14:34.120 [INFO ] [pdf] FLING-POST i=2 dy_per100ms=0.0 docY=55130.3
+12-05 03:14:34.161 I/flutter (25883): 03:14:34.161 [INFO ] [pdf] FLING-POST i=6 dy_per100ms=0.0 docY=55130.3
+12-05 03:14:34.220 I/flutter (25883): 03:14:34.220 [INFO ] [pdf] FLING-POST i=3 dy_per100ms=0.0 docY=55130.3
+12-05 03:14:34.260 I/flutter (25883): 03:14:34.260 [INFO ] [pdf] INT-START n=1 focal=566,422
+12-05 03:14:34.320 I/flutter (25883): 03:14:34.320 [INFO ] [pdf] FLING-POST i=4 dy_per100ms=525.7 docY=55656.0
+12-05 03:14:34.343 I/flutter (25883): 03:14:34.343 [INFO ] [pdf] INT-END n=4 v=3374,-5245 zoom=0.329
+12-05 03:14:34.420 I/flutter (25883): 03:14:34.420 [INFO ] [pdf] FLING-POST i=5 dy_per100ms=519.0 docY=56175.0
+12-05 03:14:34.446 I/flutter (25883): 03:14:34.446 [INFO ] [pdf] FLING-POST i=1 dy_per100ms=- docY=56932.6
+12-05 03:14:34.523 I/flutter (25883): 03:14:34.523 [INFO ] [pdf] FLING-POST i=6 dy_per100ms=1705.3 docY=57880.3
+12-05 03:14:34.542 I/flutter (25883): 03:14:34.542 [INFO ] [pdf] FLING-POST i=2 dy_per100ms=1182.3 docY=58114.8
+12-05 03:14:34.656 I/flutter (25883): 03:14:34.656 [INFO ] [pdf] FLING-POST i=3 dy_per100ms=1498.1 docY=59612.9
+12-05 03:14:34.746 I/flutter (25883): 03:14:34.746 [INFO ] [pdf] FLING-POST i=4 dy_per100ms=1150.9 docY=60763.8
+12-05 03:14:34.753 I/flutter (25883): 03:14:34.753 [INFO ] [pdf] INT-START n=1 focal=614,463
+12-05 03:14:34.838 I/flutter (25883): 03:14:34.838 [INFO ] [pdf] INT-END n=3 v=4196,-5643 zoom=0.329
+12-05 03:14:34.842 I/flutter (25883): 03:14:34.842 [INFO ] [pdf] FLING-POST i=5 dy_per100ms=786.1 docY=61549.9
+12-05 03:14:34.947 I/flutter (25883): 03:14:34.947 [INFO ] [pdf] FLING-POST i=1 dy_per100ms=- docY=62925.9
+12-05 03:14:34.947 I/flutter (25883): 03:14:34.947 [INFO ] [pdf] FLING-POST i=6 dy_per100ms=1376.0 docY=62925.9
+12-05 03:14:35.040 I/flutter (25883): 03:14:35.040 [INFO ] [pdf] FLING-POST i=2 dy_per100ms=1279.8 docY=64205.6
+12-05 03:14:35.146 I/flutter (25883): 03:14:35.146 [INFO ] [pdf] FLING-POST i=3 dy_per100ms=1630.9 docY=65836.6
+12-05 03:14:35.175 I/flutter (25883): 03:14:35.175 [INFO ] [pdf] INT-START n=1 focal=628,515
+12-05 03:14:35.239 I/flutter (25883): 03:14:35.239 [INFO ] [pdf] FLING-POST i=4 dy_per100ms=850.5 docY=66687.1
+12-05 03:14:35.243 I/flutter (25883): 03:14:35.243 [INFO ] [pdf] INT-END n=5 v=3071,-6222 zoom=0.329
+12-05 03:14:35.340 I/flutter (25883): 03:14:35.340 [INFO ] [pdf] FLING-POST i=5 dy_per100ms=1659.6 docY=68346.7
+12-05 03:14:35.341 I/flutter (25883): 03:14:35.341 [INFO ] [pdf] FLING-POST i=1 dy_per100ms=- docY=68346.7
+12-05 03:14:35.446 I/flutter (25883): 03:14:35.446 [INFO ] [pdf] FLING-POST i=6 dy_per100ms=1684.9 docY=70031.7
+12-05 03:14:35.446 I/flutter (25883): 03:14:35.446 [INFO ] [pdf] FLING-POST i=2 dy_per100ms=1684.9 docY=70031.7
+12-05 03:14:36.537 I/flutter (25883): 03:14:35.551 [INFO ] [pdf] FLING-POST i=3 dy_per100ms=1562.3 docY=71593.9
+12-05 03:14:36.537 I/flutter (25883): 03:14:35.585 [INFO ] [pdf] INT-START n=1 focal=627,435
+12-05 03:14:36.537 I/flutter (25883): 03:14:35.646 [INFO ] [pdf] INT-END n=2 v=0,0 zoom=0.329
+12-05 03:14:36.537 I/flutter (25883): 03:14:35.662 [INFO ] [pdf] FLING-POST i=4 dy_per100ms=884.6 docY=72478.5
+12-05 03:14:36.537 I/flutter (25883): 03:14:35.752 [INFO ] [pdf] FLING-POST i=5 dy_per100ms=0.0 docY=72478.5
+12-05 03:14:36.537 I/flutter (25883): 03:14:35.752 [INFO ] [pdf] FLING-POST i=1 dy_per100ms=- docY=72478.5
+12-05 03:14:36.537 I/flutter (25883): 03:14:35.841 [INFO ] [pdf] FLING-POST i=6 dy_per100ms=0.0 docY=72478.5
+12-05 03:14:36.537 I/flutter (25883): 03:14:35.846 [INFO ] [pdf] FLING-POST i=2 dy_per100ms=0.0 docY=72478.5
+12-05 03:14:36.538 I/flutter (25883): 03:14:35.946 [INFO ] [pdf] FLING-POST i=3 dy_per100ms=0.0 docY=72478.5
+12-05 03:14:36.538 I/flutter (25883): 03:14:36.053 [INFO ] [pdf] FLING-POST i=4 dy_per100ms=0.0 docY=72478.5
+12-05 03:14:36.538 I/flutter (25883): 03:14:36.084 [INFO ] [pdf] INT-START n=1 focal=627,484
+12-05 03:14:36.538 I/flutter (25883): 03:14:36.158 [INFO ] [pdf] FLING-POST i=5 dy_per100ms=399.1 docY=72877.6
+12-05 03:14:36.538 I/flutter (25883): 03:14:36.163 [INFO ] [pdf] INT-END n=4 v=4319,-6734 zoom=0.329
+12-05 03:14:36.538 I/flutter (25883): 03:14:36.257 [INFO ] [pdf] FLING-POST i=6 dy_per100ms=1640.9 docY=74518.6
+12-05 03:14:36.538 I/flutter (25883): 03:14:36.262 [INFO ] [pdf] FLING-POST i=1 dy_per100ms=- docY=74518.6
+12-05 03:14:36.538 I/flutter (25883): 03:14:36.369 [INFO ] [pdf] FLING-POST i=2 dy_per100ms=2164.6 docY=76683.1
+12-05 03:14:36.538 I/flutter (25883): 03:14:36.463 [INFO ] [pdf] FLING-POST i=3 dy_per100ms=1710.6 docY=78393.8
+12-05 03:14:37.542 I/flutter (25883): 03:14:36.537 [INFO ] [pdf] INT-START n=1 focal=617,447
+12-05 03:14:37.542 I/flutter (25883): 03:14:36.562 [INFO ] [pdf] FLING-POST i=4 dy_per100ms=1103.0 docY=79496.7
+12-05 03:14:37.542 I/flutter (25883): 03:14:36.623 [INFO ] [pdf] INT-END n=3 v=4358,-5742 zoom=0.329
+12-05 03:14:37.542 I/flutter (25883): 03:14:36.663 [INFO ] [pdf] FLING-POST i=5 dy_per100ms=278.7 docY=79775.4
+12-05 03:14:37.542 I/flutter (25883): 03:14:36.739 [INFO ] [pdf] FLING-POST i=1 dy_per100ms=- docY=80897.2
+12-05 03:14:37.542 I/flutter (25883): 03:14:36.766 [INFO ] [pdf] FLING-POST i=6 dy_per100ms=1659.6 docY=81435.0
+12-05 03:14:37.542 I/flutter (25883): 03:14:36.832 [INFO ] [pdf] FLING-POST i=2 dy_per100ms=1823.5 docY=82720.7
+12-05 03:14:37.542 I/flutter (25883): 03:14:36.929 [INFO ] [pdf] FLING-POST i=3 dy_per100ms=1423.7 docY=84144.4
+12-05 03:14:37.542 I/flutter (25883): 03:14:36.967 [INFO ] [pdf] INT-START n=1 focal=605,458
+12-05 03:14:37.542 I/flutter (25883): 03:14:37.038 [INFO ] [pdf] FLING-POST i=4 dy_per100ms=1029.2 docY=85173.6
+12-05 03:14:37.542 I/flutter (25883): 03:14:37.055 [INFO ] [pdf] INT-END n=4 v=3768,-4308 zoom=0.329
+12-05 03:14:37.543 I/flutter (25883): 03:14:37.123 [INFO ] [pdf] FLING-POST i=5 dy_per100ms=626.2 docY=85799.9
+12-05 03:14:37.543 I/flutter (25883): 03:14:37.154 [INFO ] [pdf] FLING-POST i=1 dy_per100ms=- docY=86215.9
+12-05 03:14:37.543 I/flutter (25883): 03:14:37.226 [INFO ] [pdf] FLING-POST i=6 dy_per100ms=1369.1 docY=87169.0
+12-05 03:14:37.543 I/flutter (25883): 03:14:37.254 [INFO ] [pdf] FLING-POST i=2 dy_per100ms=1126.7 docY=87342.6
+12-05 03:14:37.543 I/flutter (25883): 03:14:37.361 [INFO ] [pdf] FLING-POST i=3 dy_per100ms=1172.9 docY=88515.6
+12-05 03:14:38.551 I/flutter (25883): 03:14:37.454 [INFO ] [pdf] FLING-POST i=4 dy_per100ms=731.2 docY=89246.8
+12-05 03:14:38.551 I/flutter (25883): 03:14:37.548 [INFO ] [pdf] INT-START n=1 focal=617,290
+12-05 03:14:38.551 I/flutter (25883): 03:14:37.554 [INFO ] [pdf] FLING-POST i=5 dy_per100ms=727.5 docY=89974.3
+12-05 03:14:38.551 I/flutter (25883): 03:14:37.629 [INFO ] [pdf] INT-END n=4 v=1250,6359 zoom=0.329
+12-05 03:14:38.551 I/flutter (25883): 03:14:37.654 [INFO ] [pdf] FLING-POST i=6 dy_per100ms=-1213.3 docY=88761.1
+12-05 03:14:38.551 I/flutter (25883): 03:14:37.744 [INFO ] [pdf] FLING-POST i=1 dy_per100ms=- docY=87245.5
+12-05 03:14:38.551 I/flutter (25883): 03:14:37.829 [INFO ] [pdf] FLING-POST i=2 dy_per100ms=-1134.6 docY=86110.9
+12-05 03:14:38.551 I/flutter (25883): 03:14:37.932 [INFO ] [pdf] FLING-POST i=3 dy_per100ms=-1860.5 docY=84250.4
+12-05 03:14:38.551 I/flutter (25883): 03:14:37.949 [INFO ] [pdf] INT-START n=1 focal=591,316
+12-05 03:14:38.551 I/flutter (25883): 03:14:38.009 [INFO ] [pdf] INT-END n=5 v=1220,7487 zoom=0.329
+12-05 03:14:38.551 I/flutter (25883): 03:14:38.029 [INFO ] [pdf] FLING-POST i=4 dy_per100ms=-731.3 docY=83519.1
+12-05 03:14:38.551 I/flutter (25883): 03:14:38.109 [INFO ] [pdf] FLING-POST i=1 dy_per100ms=- docY=81681.1
+12-05 03:14:38.551 I/flutter (25883): 03:14:38.129 [INFO ] [pdf] FLING-POST i=5 dy_per100ms=-1837.9 docY=81681.1
+12-05 03:14:38.551 I/flutter (25883): 03:14:38.210 [INFO ] [pdf] FLING-POST i=2 dy_per100ms=-2056.3 docY=79624.8
+12-05 03:14:38.551 I/flutter (25883): 03:14:38.237 [INFO ] [pdf] FLING-POST i=6 dy_per100ms=-2709.3 docY=78971.8
+12-05 03:14:39.554 I/flutter (25883): 03:14:38.296 [INFO ] [pdf] INT-START n=1 focal=594,324
+12-05 03:14:39.554 I/flutter (25883): 03:14:38.313 [INFO ] [pdf] FLING-POST i=3 dy_per100ms=-1611.9 docY=78012.9
+12-05 03:14:39.554 I/flutter (25883): 03:14:38.385 [INFO ] [pdf] INT-END n=4 v=660,6864 zoom=0.329
+12-05 03:14:39.554 I/flutter (25883): 03:14:38.416 [INFO ] [pdf] FLING-POST i=4 dy_per100ms=-745.9 docY=77267.0
+12-05 03:14:39.554 I/flutter (25883): 03:14:38.496 [INFO ] [pdf] FLING-POST i=1 dy_per100ms=- docY=75585.1
+12-05 03:14:39.554 I/flutter (25883): 03:14:38.509 [INFO ] [pdf] FLING-POST i=5 dy_per100ms=-1994.3 docY=75272.7
+12-05 03:14:39.554 I/flutter (25883): 03:14:38.588 [INFO ] [pdf] FLING-POST i=2 dy_per100ms=-1873.3 docY=73711.8
+12-05 03:14:39.554 I/flutter (25883): 03:14:38.611 [INFO ] [pdf] FLING-POST i=6 dy_per100ms=-1868.2 docY=73404.4
+12-05 03:14:39.554 I/flutter (25883): 03:14:38.662 [INFO ] [pdf] INT-START n=1 focal=623,302
+12-05 03:14:39.554 I/flutter (25883): 03:14:38.700 [INFO ] [pdf] FLING-POST i=3 dy_per100ms=-1250.5 docY=72461.3
+12-05 03:14:39.554 I/flutter (25883): 03:14:38.770 [INFO ] [pdf] INT-END n=5 v=1313,7892 zoom=0.329
+12-05 03:14:39.554 I/flutter (25883): 03:14:38.792 [INFO ] [pdf] FLING-POST i=4 dy_per100ms=-945.5 docY=71515.8
+12-05 03:14:39.554 I/flutter (25883): 03:14:38.867 [INFO ] [pdf] FLING-POST i=1 dy_per100ms=- docY=69965.1
+12-05 03:14:39.554 I/flutter (25883): 03:14:38.888 [INFO ] [pdf] FLING-POST i=5 dy_per100ms=-2300.9 docY=69214.9
+12-05 03:14:39.554 I/flutter (25883): 03:14:38.968 [INFO ] [pdf] FLING-POST i=2 dy_per100ms=-2563.7 docY=67401.4
+12-05 03:14:39.554 I/flutter (25883): 03:14:38.989 [INFO ] [pdf] FLING-POST i=6 dy_per100ms=-2172.1 docY=67042.8
+12-05 03:14:39.555 I/flutter (25883): 03:14:39.060 [INFO ] [pdf] INT-START n=1 focal=605,324
+12-05 03:14:39.555 I/flutter (25883): 03:14:39.080 [INFO ] [pdf] FLING-POST i=3 dy_per100ms=-1709.8 docY=65691.5
+12-05 03:14:39.555 I/flutter (25883): 03:14:39.145 [INFO ] [pdf] INT-END n=4 v=1669,7824 zoom=0.329
+12-05 03:14:39.555 I/flutter (25883): 03:14:39.181 [INFO ] [pdf] FLING-POST i=4 dy_per100ms=-969.8 docY=64721.7
+12-05 03:14:39.555 I/flutter (25883): 03:14:39.248 [INFO ] [pdf] FLING-POST i=1 dy_per100ms=- docY=63184.5
+12-05 03:14:39.555 I/flutter (25883): 03:14:39.269 [INFO ] [pdf] FLING-POST i=5 dy_per100ms=-2280.7 docY=62441.0
+12-05 03:14:39.555 I/flutter (25883): 03:14:39.354 [INFO ] [pdf] FLING-POST i=2 dy_per100ms=-2540.4 docY=60644.1
+12-05 03:14:39.555 I/flutter (25883): 03:14:39.367 [INFO ] [pdf] FLING-POST i=6 dy_per100ms=-2152.1 docY=60288.9
+12-05 03:14:40.572 I/flutter (25883): 03:14:39.451 [INFO ] [pdf] FLING-POST i=3 dy_per100ms=-2027.7 docY=58616.4
+12-05 03:14:40.572 I/flutter (25883): 03:14:39.553 [INFO ] [pdf] FLING-POST i=4 dy_per100ms=-1880.5 docY=56735.9
+12-05 03:14:40.572 I/flutter (25883): 03:14:39.654 [INFO ] [pdf] FLING-POST i=5 dy_per100ms=-1719.5 docY=55016.4
+12-05 03:14:40.572 I/flutter (25883): 03:14:39.664 [INFO ] [pdf] INT-START n=1 focal=562,510
+12-05 03:14:40.572 I/flutter (25883): 03:14:39.758 [INFO ] [pdf] FLING-POST i=6 dy_per100ms=679.0 docY=55695.4
+12-05 03:14:40.572 I/flutter (25883): 03:14:39.794 [INFO ] [pdf] INT-END n=3 v=0,0 zoom=0.329
+12-05 03:14:40.572 I/flutter (25883): 03:14:39.894 [INFO ] [pdf] FLING-POST i=1 dy_per100ms=- docY=55695.4
+12-05 03:14:40.572 I/flutter (25883): 03:14:39.994 [INFO ] [pdf] FLING-POST i=2 dy_per100ms=0.0 docY=55695.4
+12-05 03:14:40.572 I/flutter (25883): 03:14:40.095 [INFO ] [pdf] FLING-POST i=3 dy_per100ms=0.0 docY=55695.4
+12-05 03:14:40.572 I/flutter (25883): 03:14:40.099 [INFO ] [pdf] INT-START n=1 focal=574,488
+12-05 03:14:40.572 I/flutter (25883): 03:14:40.197 [INFO ] [pdf] INT-END n=5 v=4700,-2831 zoom=0.329
+12-05 03:14:40.572 I/flutter (25883): 03:14:40.197 [INFO ] [pdf] FLING-POST i=4 dy_per100ms=720.4 docY=56415.8
+12-05 03:14:40.572 I/flutter (25883): 03:14:40.301 [INFO ] [pdf] FLING-POST i=1 dy_per100ms=- docY=57090.1
+12-05 03:14:40.572 I/flutter (25883): 03:14:40.302 [INFO ] [pdf] FLING-POST i=5 dy_per100ms=674.3 docY=57090.1
+12-05 03:14:40.572 I/flutter (25883): 03:14:40.397 [INFO ] [pdf] FLING-POST i=2 dy_per100ms=700.9 docY=57791.0
+12-05 03:14:40.572 I/flutter (25883): 03:14:40.399 [INFO ] [pdf] FLING-POST i=6 dy_per100ms=700.9 docY=57791.0
+12-05 03:14:40.572 I/flutter (25883): 03:14:40.496 [INFO ] [pdf] FLING-POST i=3 dy_per100ms=598.3 docY=58389.3
+12-05 03:14:40.572 I/flutter (25883): 03:14:40.522 [INFO ] [pdf] INT-START n=1 focal=574,516
+12-05 03:14:41.604 I/flutter (25883): 03:14:40.603 [INFO ] [pdf] FLING-POST i=4 dy_per100ms=826.1 docY=59215.4
+12-05 03:14:41.604 I/flutter (25883): 03:14:40.609 [INFO ] [pdf] INT-END n=4 v=3553,-6407 zoom=0.329
+12-05 03:14:41.604 I/flutter (25883): 03:14:40.703 [INFO ] [pdf] FLING-POST i=5 dy_per100ms=1254.5 docY=60469.9
+12-05 03:14:41.604 I/flutter (25883): 03:14:40.708 [INFO ] [pdf] FLING-POST i=1 dy_per100ms=- docY=60469.9
+12-05 03:14:41.604 I/flutter (25883): 03:14:40.793 [INFO ] [pdf] FLING-POST i=6 dy_per100ms=1488.0 docY=61957.9
+12-05 03:14:41.604 I/flutter (25883): 03:14:40.813 [INFO ] [pdf] FLING-POST i=2 dy_per100ms=2052.2 docY=62522.1
+12-05 03:14:41.604 I/flutter (25883): 03:14:40.931 [INFO ] [pdf] FLING-POST i=3 dy_per100ms=1616.0 docY=64138.0
+12-05 03:14:41.604 I/flutter (25883): 03:14:40.965 [INFO ] [pdf] INT-START n=1 focal=583,502
+12-05 03:14:41.604 I/flutter (25883): 03:14:41.019 [INFO ] [pdf] FLING-POST i=4 dy_per100ms=1178.1 docY=65316.1
+12-05 03:14:41.604 I/flutter (25883): 03:14:41.022 [INFO ] [pdf] INT-END n=3 v=4328,-6406 zoom=0.329
+12-05 03:14:41.605 I/flutter (25883): 03:14:41.110 [INFO ] [pdf] FLING-POST i=5 dy_per100ms=937.2 docY=66253.3
+12-05 03:14:41.605 I/flutter (25883): 03:14:41.129 [INFO ] [pdf] FLING-POST i=1 dy_per100ms=- docY=66883.1
+12-05 03:14:41.605 I/flutter (25883): 03:14:41.211 [INFO ] [pdf] FLING-POST i=6 dy_per100ms=2097.0 docY=68350.4
+12-05 03:14:41.605 I/flutter (25883): 03:14:41.233 [INFO ] [pdf] FLING-POST i=2 dy_per100ms=1738.8 docY=68621.9
+12-05 03:14:41.605 I/flutter (25883): 03:14:41.325 [INFO ] [pdf] FLING-POST i=3 dy_per100ms=1350.7 docY=69972.6
+12-05 03:14:41.605 I/flutter (25883): 03:14:41.429 [INFO ] [pdf] FLING-POST i=4 dy_per100ms=1255.0 docY=71227.6
+12-05 03:14:41.605 I/flutter (25883): 03:14:41.437 [INFO ] [pdf] INT-START n=1 focal=594,469
+12-05 03:14:41.605 I/flutter (25883): 03:14:41.462 [INFO ] [pdf] INT-END n=2 v=0,0 zoom=0.329
+12-05 03:14:41.605 I/flutter (25883): 03:14:41.536 [INFO ] [pdf] FLING-POST i=5 dy_per100ms=552.4 docY=71780.0
+12-05 03:14:41.605 I/flutter (25883): 03:14:41.565 [INFO ] [pdf] FLING-POST i=1 dy_per100ms=- docY=71780.0
+12-05 03:14:41.622 I/flutter (25883): 03:14:41.622 [INFO ] [pdf] FLING-POST i=6 dy_per100ms=0.0 docY=71780.0
+12-05 03:14:41.660 I/flutter (25883): 03:14:41.660 [INFO ] [pdf] FLING-POST i=2 dy_per100ms=0.0 docY=71780.0
+12-05 03:14:41.761 I/flutter (25883): 03:14:41.761 [INFO ] [pdf] FLING-POST i=3 dy_per100ms=0.0 docY=71780.0
+12-05 03:14:41.863 I/flutter (25883): 03:14:41.863 [INFO ] [pdf] FLING-POST i=4 dy_per100ms=0.0 docY=71780.0
+12-05 03:14:41.890 I/flutter (25883): 03:14:41.890 [INFO ] [pdf] INT-START n=1 focal=592,500
+12-05 03:14:42.960 I/flutter (25883): 03:14:41.959 [INFO ] [pdf] INT-END n=4 v=2750,-6090 zoom=0.329
+12-05 03:14:42.960 I/flutter (25883): 03:14:41.960 [INFO ] [pdf] FLING-POST i=5 dy_per100ms=610.8 docY=72390.8
+12-05 03:14:42.960 I/flutter (25883): 03:14:42.059 [INFO ] [pdf] FLING-POST i=1 dy_per100ms=- docY=73582.0
+12-05 03:14:42.960 I/flutter (25883): 03:14:42.061 [INFO ] [pdf] FLING-POST i=6 dy_per100ms=1191.2 docY=73582.0
+12-05 03:14:42.960 I/flutter (25883): 03:14:42.160 [INFO ] [pdf] FLING-POST i=2 dy_per100ms=1943.0 docY=75525.0
+12-05 03:14:42.960 I/flutter (25883): 03:14:42.260 [INFO ] [pdf] FLING-POST i=3 dy_per100ms=1274.7 docY=76799.7
+12-05 03:14:42.960 I/flutter (25883): 03:14:42.347 [INFO ] [pdf] INT-START n=1 focal=597,467
+12-05 03:14:42.960 I/flutter (25883): 03:14:42.372 [INFO ] [pdf] FLING-POST i=4 dy_per100ms=1353.3 docY=78153.0
+12-05 03:14:42.960 I/flutter (25883): 03:14:42.380 [INFO ] [pdf] INT-END n=2 v=0,0 zoom=0.329
+12-05 03:14:42.960 I/flutter (25883): 03:14:42.459 [INFO ] [pdf] FLING-POST i=5 dy_per100ms=372.4 docY=78525.4
+12-05 03:14:42.960 I/flutter (25883): 03:14:42.479 [INFO ] [pdf] FLING-POST i=1 dy_per100ms=- docY=78525.4
+12-05 03:14:42.960 I/flutter (25883): 03:14:42.559 [INFO ] [pdf] FLING-POST i=6 dy_per100ms=0.0 docY=78525.4
+12-05 03:14:42.960 I/flutter (25883): 03:14:42.579 [INFO ] [pdf] FLING-POST i=2 dy_per100ms=0.0 docY=78525.4
+12-05 03:14:42.960 I/flutter (25883): 03:14:42.681 [INFO ] [pdf] FLING-POST i=3 dy_per100ms=0.0 docY=78525.4
+12-05 03:14:42.960 I/flutter (25883): 03:14:42.780 [INFO ] [pdf] FLING-POST i=4 dy_per100ms=0.0 docY=78525.4
+12-05 03:14:42.961 I/flutter (25883): 03:14:42.831 [INFO ] [pdf] INT-START n=1 focal=593,507
+12-05 03:14:42.961 I/flutter (25883): 03:14:42.889 [INFO ] [pdf] FLING-POST i=5 dy_per100ms=243.4 docY=78768.7
+12-05 03:14:42.961 I/flutter (25883): 03:14:42.917 [INFO ] [pdf] INT-END n=3 v=5124,-5827 zoom=0.329
+12-05 03:14:42.989 I/flutter (25883): 03:14:42.989 [INFO ] [pdf] FLING-POST i=6 dy_per100ms=1339.4 docY=80108.1
+12-05 03:14:43.032 I/flutter (25883): 03:14:43.032 [INFO ] [pdf] FLING-POST i=1 dy_per100ms=- docY=80678.9
+12-05 03:14:43.119 I/flutter (25883): 03:14:43.119 [INFO ] [pdf] FLING-POST i=2 dy_per100ms=1325.1 docY=82004.0
+12-05 03:14:43.225 I/flutter (25883): 03:14:43.225 [INFO ] [pdf] FLING-POST i=3 dy_per100ms=1692.8 docY=83696.9
+12-05 03:14:43.321 I/flutter (25883): 03:14:43.321 [INFO ] [pdf] FLING-POST i=4 dy_per100ms=1314.0 docY=85010.9
+12-05 03:14:43.418 I/flutter (25883): 03:14:43.418 [INFO ] [pdf] FLING-POST i=5 dy_per100ms=1172.0 docY=86183.0
+12-05 03:14:44.514 I/flutter (25883): 03:14:43.513 [INFO ] [pdf] INT-START n=1 focal=597,499
+12-05 03:14:44.514 I/flutter (25883): 03:14:43.522 [INFO ] [pdf] FLING-POST i=6 dy_per100ms=886.4 docY=87069.4
+12-05 03:14:44.514 I/flutter (25883): 03:14:43.579 [INFO ] [pdf] INT-END n=4 v=2715,-6823 zoom=0.329
+12-05 03:14:44.514 I/flutter (25883): 03:14:43.688 [INFO ] [pdf] FLING-POST i=1 dy_per100ms=- docY=89287.3
+12-05 03:14:44.514 I/flutter (25883): 03:14:43.788 [INFO ] [pdf] FLING-POST i=2 dy_per100ms=1861.3 docY=91148.6
+12-05 03:14:44.514 I/flutter (25883): 03:14:43.879 [INFO ] [pdf] FLING-POST i=3 dy_per100ms=1179.3 docY=92327.9
+12-05 03:14:44.514 I/flutter (25883): 03:14:43.991 [INFO ] [pdf] FLING-POST i=4 dy_per100ms=2152.7 docY=94480.6
+12-05 03:14:44.514 I/flutter (25883): 03:14:44.094 [INFO ] [pdf] FLING-POST i=5 dy_per100ms=1219.3 docY=95699.8
+12-05 03:14:44.514 I/flutter (25883): 03:14:44.188 [INFO ] [pdf] FLING-POST i=6 dy_per100ms=1548.5 docY=97248.3
+12-05 03:14:44.514 I/flutter (25883): 03:14:44.347 [INFO ] [pdf] INT-START n=1 focal=580,497
+12-05 03:14:44.514 I/flutter (25883): 03:14:44.428 [INFO ] [pdf] INT-END n=3 v=4069,-6888 zoom=0.329
+12-05 03:14:45.521 I/flutter (25883): 03:14:44.542 [INFO ] [pdf] FLING-POST i=1 dy_per100ms=- docY=101278.7
+12-05 03:14:45.521 I/flutter (25883): 03:14:44.632 [INFO ] [pdf] FLING-POST i=2 dy_per100ms=1880.2 docY=103158.9
+12-05 03:14:45.521 I/flutter (25883): 03:14:44.734 [INFO ] [pdf] FLING-POST i=3 dy_per100ms=1755.2 docY=104914.2
+12-05 03:14:45.521 I/flutter (25883): 03:14:44.841 [INFO ] [pdf] FLING-POST i=4 dy_per100ms=1613.7 docY=106527.8
+12-05 03:14:45.521 I/flutter (25883): 03:14:44.933 [INFO ] [pdf] FLING-POST i=5 dy_per100ms=1461.2 docY=107989.0
+12-05 03:14:45.521 I/flutter (25883): 03:14:45.029 [INFO ] [pdf] FLING-POST i=6 dy_per100ms=1122.9 docY=109111.9
+12-05 03:14:45.521 I/flutter (25883): 03:14:45.407 [INFO ] [pdf] INT-START n=1 focal=607,391
+12-05 03:14:46.745 I/flutter (25883): 03:14:45.743 [INFO ] [pdf] INT-END n=20 v=0,0 zoom=0.329
+12-05 03:14:46.746 I/flutter (25883): 03:14:45.843 [INFO ] [pdf] FLING-POST i=1 dy_per100ms=- docY=112722.8
+12-05 03:14:46.746 I/flutter (25883): 03:14:45.941 [INFO ] [pdf] FLING-POST i=2 dy_per100ms=0.0 docY=112722.8
+12-05 03:14:46.746 I/flutter (25883): 03:14:46.041 [INFO ] [pdf] FLING-POST i=3 dy_per100ms=0.0 docY=112722.8
+12-05 03:14:46.746 I/flutter (25883): 03:14:46.142 [INFO ] [pdf] FLING-POST i=4 dy_per100ms=0.0 docY=112722.8
+12-05 03:14:46.746 I/flutter (25883): 03:14:46.241 [INFO ] [pdf] FLING-POST i=5 dy_per100ms=0.0 docY=112722.8
+12-05 03:14:46.746 I/flutter (25883): 03:14:46.341 [INFO ] [pdf] FLING-POST i=6 dy_per100ms=0.0 docY=112722.8
+12-05 03:27:02.413 I/flutter (32273): 03:27:02.413 [INFO ] [touch] TOUCH-SUM moves=0 durMs=0 frames=0 worstFrameGapMs=0 timings=0 buildSumMs=0 buildMaxMs=0 rasterSumMs=0 rasterMaxMs=0 uiFrames=0 uiAvgMs=-1 uiMaxMs=0
+12-05 03:27:12.267 I/flutter (32273): 03:27:12.266 [INFO ] [pdf] INT-START n=2 focal=303,381
+12-05 03:27:12.623 I/flutter (32273): 03:27:12.623 [INFO ] [pdf] INT-END n=48 v=0,0 zoom=0.729
+12-05 03:27:12.624 I/flutter (32273): 03:27:12.624 [INFO ] [touch] TOUCH-SUM moves=59 durMs=449 frames=11 worstFrameGapMs=83 timings=0 buildSumMs=0 buildMaxMs=0 rasterSumMs=0 rasterMaxMs=0 uiFrames=11 uiAvgMs=0 uiMaxMs=0
+12-05 03:27:12.652 I/flutter (32273): 03:27:12.652 [INFO ] [pdf] INT-START n=1 focal=305,476
+12-05 03:27:12.657 I/flutter (32273): 03:27:12.657 [INFO ] [pdf] INT-END n=1 v=40,35 zoom=0.729
+12-05 03:27:12.658 I/flutter (32273): 03:27:12.658 [INFO ] [touch] TOUCH-SUM moves=60 durMs=-1 frames=11 worstFrameGapMs=83 timings=0 buildSumMs=0 buildMaxMs=0 rasterSumMs=0 rasterMaxMs=0 uiFrames=11 uiAvgMs=0 uiMaxMs=0
+12-05 03:27:12.720 I/flutter (32273): 03:27:12.720 [INFO ] [pdf] FLING-POST i=1 dy_per100ms=- docY=112609.9
+12-05 03:27:12.756 I/flutter (32273): 03:27:12.756 [INFO ] [pdf] FLING-POST i=1 dy_per100ms=- docY=112609.9
+12-05 03:27:12.830 I/flutter (32273): 03:27:12.830 [INFO ] [pdf] FLING-POST i=2 dy_per100ms=0.0 docY=112609.9
+12-05 03:27:12.871 I/flutter (32273): 03:27:12.871 [INFO ] [pdf] FLING-POST i=2 dy_per100ms=0.0 docY=112609.9
+12-05 03:27:12.919 I/flutter (32273): 03:27:12.918 [INFO ] [pdf] FLING-POST i=3 dy_per100ms=0.0 docY=112609.9
+12-05 03:27:12.955 I/flutter (32273): 03:27:12.955 [INFO ] [pdf] FLING-POST i=3 dy_per100ms=0.0 docY=112609.9
+12-05 03:27:13.018 I/flutter (32273): 03:27:13.018 [INFO ] [pdf] FLING-POST i=4 dy_per100ms=0.0 docY=112609.9
+12-05 03:27:13.057 I/flutter (32273): 03:27:13.057 [INFO ] [pdf] FLING-POST i=4 dy_per100ms=0.0 docY=112609.9
+12-05 03:27:13.118 I/flutter (32273): 03:27:13.118 [INFO ] [pdf] FLING-POST i=5 dy_per100ms=0.0 docY=112609.9
+12-05 03:27:13.155 I/flutter (32273): 03:27:13.155 [INFO ] [pdf] FLING-POST i=5 dy_per100ms=0.0 docY=112609.9
+12-05 03:27:13.218 I/flutter (32273): 03:27:13.218 [INFO ] [pdf] FLING-POST i=6 dy_per100ms=0.0 docY=112609.9
+12-05 03:27:13.247 I/flutter (32273): 03:27:13.246 [INFO ] [pdf] INT-START n=2 focal=309,357
+12-05 03:27:13.255 I/flutter (32273): 03:27:13.255 [INFO ] [pdf] FLING-POST i=6 dy_per100ms=-15.4 docY=112594.5
+12-05 03:27:13.778 I/flutter (32273): 03:27:13.778 [INFO ] [pdf] INT-END n=69 v=0,0 zoom=0.499
+12-05 03:27:13.778 I/flutter (32273): 03:27:13.778 [INFO ] [touch] TOUCH-SUM moves=77 durMs=615 frames=17 worstFrameGapMs=41 timings=24 buildSumMs=270 buildMaxMs=21 rasterSumMs=118 rasterMaxMs=11 uiFrames=17 uiAvgMs=0 uiMaxMs=0
+12-05 03:27:13.779 I/flutter (32273): 03:27:13.779 [INFO ] [pdf] INT-START n=1 focal=359,225
+12-05 03:27:13.833 I/flutter (32273): 03:27:13.833 [INFO ] [pdf] INT-END n=3 v=0,0 zoom=0.499
+12-05 03:27:13.834 I/flutter (32273): 03:27:13.834 [INFO ] [touch] TOUCH-SUM moves=80 durMs=-1 frames=17 worstFrameGapMs=41 timings=24 buildSumMs=270 buildMaxMs=21 rasterSumMs=118 rasterMaxMs=11 uiFrames=17 uiAvgMs=0 uiMaxMs=0
+12-05 03:27:13.882 I/flutter (32273): 03:27:13.882 [INFO ] [pdf] FLING-POST i=1 dy_per100ms=- docY=112415.7
+12-05 03:27:13.930 I/flutter (32273): 03:27:13.930 [INFO ] [pdf] FLING-POST i=1 dy_per100ms=- docY=112415.7
+12-05 03:27:13.974 I/flutter (32273): 03:27:13.974 [INFO ] [pdf] FLING-POST i=2 dy_per100ms=0.0 docY=112415.7
+12-05 03:27:14.030 I/flutter (32273): 03:27:14.030 [INFO ] [pdf] FLING-POST i=2 dy_per100ms=0.0 docY=112415.7
+12-05 03:27:14.075 I/flutter (32273): 03:27:14.074 [INFO ] [pdf] FLING-POST i=3 dy_per100ms=0.0 docY=112415.7
+12-05 03:27:14.131 I/flutter (32273): 03:27:14.131 [INFO ] [pdf] FLING-POST i=3 dy_per100ms=0.0 docY=112415.7
+12-05 03:27:14.174 I/flutter (32273): 03:27:14.174 [INFO ] [pdf] FLING-POST i=4 dy_per100ms=0.0 docY=112415.7
+12-05 03:27:14.231 I/flutter (32273): 03:27:14.231 [INFO ] [pdf] FLING-POST i=4 dy_per100ms=0.0 docY=112415.7
+12-05 03:27:14.274 I/flutter (32273): 03:27:14.274 [INFO ] [pdf] FLING-POST i=5 dy_per100ms=0.0 docY=112415.7
+12-05 03:27:14.331 I/flutter (32273): 03:27:14.331 [INFO ] [pdf] FLING-POST i=5 dy_per100ms=0.0 docY=112415.7
+12-05 03:27:14.374 I/flutter (32273): 03:27:14.374 [INFO ] [pdf] FLING-POST i=6 dy_per100ms=0.0 docY=112415.7
+12-05 03:27:14.430 I/flutter (32273): 03:27:14.430 [INFO ] [pdf] FLING-POST i=6 dy_per100ms=0.0 docY=112415.7
+12-05 03:27:14.443 I/flutter (32273): 03:27:14.443 [INFO ] [pdf] INT-START n=2 focal=299,387
+12-05 03:27:15.246 I/flutter (32273): 03:27:15.246 [INFO ] [pdf] INT-END n=92 v=0,0 zoom=0.326
+12-05 03:27:15.246 I/flutter (32273): 03:27:15.246 [INFO ] [touch] TOUCH-SUM moves=99 durMs=881 frames=22 worstFrameGapMs=48 timings=0 buildSumMs=0 buildMaxMs=0 rasterSumMs=0 rasterMaxMs=0 uiFrames=22 uiAvgMs=0 uiMaxMs=0
+12-05 03:27:15.247 I/flutter (32273): 03:27:15.247 [INFO ] [touch] TOUCH-SUM moves=99 durMs=-1 frames=22 worstFrameGapMs=48 timings=0 buildSumMs=0 buildMaxMs=0 rasterSumMs=0 rasterMaxMs=0 uiFrames=22 uiAvgMs=0 uiMaxMs=0
+12-05 03:27:15.349 I/flutter (32273): 03:27:15.349 [INFO ] [pdf] FLING-POST i=1 dy_per100ms=- docY=112174.9
+12-05 03:27:15.444 I/flutter (32273): 03:27:15.444 [INFO ] [pdf] FLING-POST i=2 dy_per100ms=-0.0 docY=112174.9
+12-05 03:27:15.543 I/flutter (32273): 03:27:15.543 [INFO ] [pdf] FLING-POST i=3 dy_per100ms=0.0 docY=112174.9
+12-05 03:27:15.643 I/flutter (32273): 03:27:15.642 [INFO ] [pdf] FLING-POST i=4 dy_per100ms=0.0 docY=112174.9
+12-05 03:27:15.744 I/flutter (32273): 03:27:15.743 [INFO ] [pdf] FLING-POST i=5 dy_per100ms=0.0 docY=112174.9
+12-05 03:27:15.842 I/flutter (32273): 03:27:15.842 [INFO ] [pdf] FLING-POST i=6 dy_per100ms=0.0 docY=112174.9
+12-05 03:27:16.039 I/flutter (32273): 03:27:16.039 [INFO ] [pdf] INT-START n=1 focal=127,450
+12-05 03:27:16.149 I/flutter (32273): 03:27:16.149 [INFO ] [pdf] INT-END n=6 v=1620,-5135 zoom=0.326
+12-05 03:27:16.150 I/flutter (32273): 03:27:16.150 [INFO ] [touch] TOUCH-SUM moves=6 durMs=115 frames=3 worstFrameGapMs=43 timings=0 buildSumMs=0 buildMaxMs=0 rasterSumMs=0 rasterMaxMs=0 uiFrames=3 uiAvgMs=0 uiMaxMs=0
+12-05 03:27:16.248 I/flutter (32273): 03:27:16.248 [INFO ] [pdf] FLING-POST i=1 dy_per100ms=- docY=114144.6
+12-05 03:27:16.372 I/flutter (32273): 03:27:16.372 [INFO ] [pdf] FLING-POST i=2 dy_per100ms=1629.8 docY=115774.4
+12-05 03:27:16.455 I/flutter (32273): 03:27:16.455 [INFO ] [pdf] FLING-POST i=3 dy_per100ms=1260.3 docY=117034.7
+12-05 03:27:16.552 I/flutter (32273): 03:27:16.552 [INFO ] [pdf] FLING-POST i=4 dy_per100ms=1130.1 docY=118164.8
+12-05 03:27:16.648 I/flutter (32273): 03:27:16.648 [INFO ] [pdf] FLING-POST i=5 dy_per100ms=841.9 docY=119006.6
+12-05 03:27:16.659 I/flutter (32273): 03:27:16.659 [INFO ] [pdf] INT-START n=1 focal=113,414
+12-05 03:27:16.770 I/flutter (32273): 03:27:16.770 [INFO ] [pdf] FLING-POST i=6 dy_per100ms=241.8 docY=119248.5
+12-05 03:27:16.837 I/flutter (32273): 03:27:16.837 [INFO ] [pdf] INT-END n=5 v=0,0 zoom=0.326
+12-05 03:27:16.837 I/flutter (32273): 03:27:16.837 [INFO ] [touch] TOUCH-SUM moves=5 durMs=140 frames=4 worstFrameGapMs=44 timings=0 buildSumMs=0 buildMaxMs=0 rasterSumMs=0 rasterMaxMs=0 uiFrames=4 uiAvgMs=0 uiMaxMs=0
+12-05 03:27:16.937 I/flutter (32273): 03:27:16.937 [INFO ] [pdf] FLING-POST i=1 dy_per100ms=- docY=119954.4
+12-05 03:27:17.037 I/flutter (32273): 03:27:17.037 [INFO ] [pdf] FLING-POST i=2 dy_per100ms=0.0 docY=119954.4
+12-05 03:27:17.137 I/flutter (32273): 03:27:17.136 [INFO ] [pdf] FLING-POST i=3 dy_per100ms=0.0 docY=119954.4
+12-05 03:27:17.238 I/flutter (32273): 03:27:17.238 [INFO ] [pdf] FLING-POST i=4 dy_per100ms=0.0 docY=119954.4
+12-05 03:27:17.342 I/flutter (32273): 03:27:17.342 [INFO ] [pdf] INT-START n=1 focal=114,429
+12-05 03:27:17.342 I/flutter (32273): 03:27:17.342 [INFO ] [pdf] FLING-POST i=5 dy_per100ms=0.0 docY=119954.4
+12-05 03:27:17.458 I/flutter (32273): 03:27:17.458 [INFO ] [pdf] FLING-POST i=6 dy_per100ms=333.9 docY=120288.3
+12-05 03:27:17.463 I/flutter (32273): 03:27:17.463 [INFO ] [pdf] INT-END n=5 v=1841,-6439 zoom=0.326
+12-05 03:27:17.463 I/flutter (32273): 03:27:17.463 [INFO ] [touch] TOUCH-SUM moves=5 durMs=124 frames=2 worstFrameGapMs=43 timings=0 buildSumMs=0 buildMaxMs=0 rasterSumMs=0 rasterMaxMs=0 uiFrames=2 uiAvgMs=0 uiMaxMs=0
+12-05 03:27:17.585 I/flutter (32273): 03:27:17.585 [INFO ] [pdf] FLING-POST i=1 dy_per100ms=- docY=122412.8
+12-05 03:27:17.676 I/flutter (32273): 03:27:17.676 [INFO ] [pdf] FLING-POST i=2 dy_per100ms=1764.1 docY=124176.8
+12-05 03:27:17.777 I/flutter (32273): 03:27:17.777 [INFO ] [pdf] FLING-POST i=3 dy_per100ms=1639.5 docY=125816.3
+12-05 03:27:17.883 I/flutter (32273): 03:27:17.883 [INFO ] [pdf] FLING-POST i=4 dy_per100ms=1499.6 docY=127316.0
+12-05 03:27:17.953 I/flutter (32273): 03:27:17.953 [INFO ] [pdf] INT-START n=1 focal=106,422
+12-05 03:27:17.963 I/flutter (32273): 03:27:17.963 [INFO ] [pdf] FLING-POST i=5 dy_per100ms=1140.9 docY=128456.8
+12-05 03:27:18.080 I/flutter (32273): 03:27:18.080 [INFO ] [pdf] FLING-POST i=6 dy_per100ms=806.6 docY=129263.4
+12-05 03:27:18.087 I/flutter (32273): 03:27:18.087 [INFO ] [pdf] INT-END n=5 v=2750,-5725 zoom=0.326
+12-05 03:27:18.087 I/flutter (32273): 03:27:18.087 [INFO ] [touch] TOUCH-SUM moves=5 durMs=115 frames=3 worstFrameGapMs=62 timings=0 buildSumMs=0 buildMaxMs=0 rasterSumMs=0 rasterMaxMs=0 uiFrames=3 uiAvgMs=0 uiMaxMs=0
+12-05 03:27:18.207 I/flutter (32273): 03:27:18.207 [INFO ] [pdf] FLING-POST i=1 dy_per100ms=- docY=131073.9
+12-05 03:27:18.306 I/flutter (32273): 03:27:18.306 [INFO ] [pdf] FLING-POST i=2 dy_per100ms=1546.0 docY=132619.9
+12-05 03:27:18.417 I/flutter (32273): 03:27:18.417 [INFO ] [pdf] FLING-POST i=3 dy_per100ms=1408.3 docY=134028.2
+12-05 03:27:18.517 I/flutter (32273): 03:27:18.517 [INFO ] [pdf] FLING-POST i=4 dy_per100ms=1262.0 docY=135290.3
+12-05 03:27:18.589 I/flutter (32273): 03:27:18.589 [INFO ] [pdf] INT-START n=1 focal=105,399
+12-05 03:27:18.613 I/flutter (32273): 03:27:18.613 [INFO ] [pdf] FLING-POST i=5 dy_per100ms=696.6 docY=135986.8
+12-05 03:27:18.663 I/flutter (32273): 03:27:18.663 [INFO ] [pdf] INT-END n=4 v=2364,-5872 zoom=0.326
+12-05 03:27:18.663 I/flutter (32273): 03:27:18.663 [INFO ] [touch] TOUCH-SUM moves=4 durMs=99 frames=2 worstFrameGapMs=39 timings=0 buildSumMs=0 buildMaxMs=0 rasterSumMs=0 rasterMaxMs=0 uiFrames=2 uiAvgMs=0 uiMaxMs=0
+12-05 03:27:18.695 I/flutter (32273): 03:27:18.694 [INFO ] [pdf] FLING-POST i=6 dy_per100ms=694.8 docY=136681.7
+12-05 03:27:18.783 I/flutter (32273): 03:27:18.783 [INFO ] [pdf] FLING-POST i=1 dy_per100ms=- docY=138127.7
+12-05 03:27:18.867 I/flutter (32273): 03:27:18.867 [INFO ] [pdf] FLING-POST i=2 dy_per100ms=1347.9 docY=139475.6
+12-05 03:27:18.973 I/flutter (32273): 03:27:18.972 [INFO ] [pdf] FLING-POST i=3 dy_per100ms=1722.8 docY=141198.4
+12-05 03:27:19.063 I/flutter (32273): 03:27:19.063 [INFO ] [pdf] FLING-POST i=4 dy_per100ms=1338.3 docY=142536.6
+12-05 03:27:19.162 I/flutter (32273): 03:27:19.162 [INFO ] [pdf] FLING-POST i=5 dy_per100ms=1010.1 docY=143546.7
+12-05 03:27:19.272 I/flutter (32273): 03:27:19.272 [INFO ] [pdf] FLING-POST i=6 dy_per100ms=1263.0 docY=144809.8
+12-05 03:27:19.276 I/flutter (32273): 03:27:19.276 [INFO ] [pdf] INT-START n=1 focal=102,400
+12-05 03:27:19.385 I/flutter (32273): 03:27:19.384 [INFO ] [pdf] INT-END n=5 v=2375,-5303 zoom=0.326
+12-05 03:27:19.385 I/flutter (32273): 03:27:19.385 [INFO ] [touch] TOUCH-SUM moves=5 durMs=116 frames=3 worstFrameGapMs=42 timings=0 buildSumMs=0 buildMaxMs=0 rasterSumMs=0 rasterMaxMs=0 uiFrames=3 uiAvgMs=0 uiMaxMs=0
+12-05 03:27:19.505 I/flutter (32273): 03:27:19.505 [INFO ] [pdf] FLING-POST i=1 dy_per100ms=- docY=147227.5
+12-05 03:27:19.603 I/flutter (32273): 03:27:19.603 [INFO ] [pdf] FLING-POST i=2 dy_per100ms=1420.8 docY=148648.3
+12-05 03:27:19.685 I/flutter (32273): 03:27:19.685 [INFO ] [pdf] FLING-POST i=3 dy_per100ms=1076.9 docY=149725.2
+12-05 03:27:19.784 I/flutter (32273): 03:27:19.784 [INFO ] [pdf] FLING-POST i=4 dy_per100ms=1177.4 docY=150902.6
+12-05 03:27:19.798 I/flutter (32273): 03:27:19.798 [INFO ] [pdf] INT-START n=1 focal=118,148
+12-05 03:27:19.887 I/flutter (32273): 03:27:19.887 [INFO ] [pdf] FLING-POST i=5 dy_per100ms=-527.9 docY=150374.7
+12-05 03:27:19.907 I/flutter (32273): 03:27:19.907 [INFO ] [pdf] INT-END n=6 v=717,3580 zoom=0.326
+12-05 03:27:19.908 I/flutter (32273): 03:27:19.908 [INFO ] [touch] TOUCH-SUM moves=6 durMs=107 frames=3 worstFrameGapMs=38 timings=0 buildSumMs=0 buildMaxMs=0 rasterSumMs=0 rasterMaxMs=0 uiFrames=3 uiAvgMs=0 uiMaxMs=0
+12-05 03:27:20.004 I/flutter (32273): 03:27:20.004 [INFO ] [pdf] FLING-POST i=6 dy_per100ms=-1037.7 docY=149337.0
+12-05 03:27:20.006 I/flutter (32273): 03:27:20.006 [INFO ] [pdf] FLING-POST i=1 dy_per100ms=- docY=149337.0
+12-05 03:27:20.113 I/flutter (32273): 03:27:20.112 [INFO ] [pdf] FLING-POST i=2 dy_per100ms=-1095.3 docY=148241.7
+12-05 03:27:20.205 I/flutter (32273): 03:27:20.205 [INFO ] [pdf] FLING-POST i=3 dy_per100ms=-684.3 docY=147557.4
+12-05 03:27:20.279 I/flutter (32273): 03:27:20.279 [INFO ] [pdf] INT-START n=1 focal=126,190
+12-05 03:27:20.315 I/flutter (32273): 03:27:20.315 [INFO ] [pdf] FLING-POST i=4 dy_per100ms=-604.3 docY=146953.1
+12-05 03:27:20.375 I/flutter (32273): 03:27:20.375 [INFO ] [pdf] INT-END n=4 v=461,4154 zoom=0.326
+12-05 03:27:20.376 I/flutter (32273): 03:27:20.376 [INFO ] [touch] TOUCH-SUM moves=4 durMs=83 frames=2 worstFrameGapMs=52 timings=0 buildSumMs=0 buildMaxMs=0 rasterSumMs=0 rasterMaxMs=0 uiFrames=2 uiAvgMs=0 uiMaxMs=0
+12-05 03:27:20.424 I/flutter (32273): 03:27:20.424 [INFO ] [pdf] FLING-POST i=5 dy_per100ms=-895.9 docY=146057.2
+12-05 03:27:20.472 I/flutter (32273): 03:27:20.472 [INFO ] [pdf] FLING-POST i=1 dy_per100ms=- docY=145446.8
+12-05 03:27:20.509 I/flutter (32273): 03:27:20.509 [INFO ] [pdf] FLING-POST i=6 dy_per100ms=-1188.4 docY=144868.8
+12-05 03:27:20.574 I/flutter (32273): 03:27:20.574 [INFO ] [pdf] FLING-POST i=2 dy_per100ms=-1291.9 docY=144154.9
+12-05 03:27:20.681 I/flutter (32273): 03:27:20.681 [INFO ] [pdf] FLING-POST i=3 dy_per100ms=-977.9 docY=143177.0
+12-05 03:27:20.773 I/flutter (32273): 03:27:20.773 [INFO ] [pdf] FLING-POST i=4 dy_per100ms=-856.5 docY=142320.4
+12-05 03:27:20.794 I/flutter (32273): 03:27:20.794 [INFO ] [pdf] INT-START n=1 focal=144,166
+12-05 03:27:20.877 I/flutter (32273): 03:27:20.877 [INFO ] [pdf] FLING-POST i=5 dy_per100ms=-682.2 docY=141638.2
+12-05 03:27:20.928 I/flutter (32273): 03:27:20.928 [INFO ] [pdf] INT-END n=8 v=1327,1347 zoom=0.326
+12-05 03:27:20.928 I/flutter (32273): 03:27:20.928 [INFO ] [touch] TOUCH-SUM moves=8 durMs=124 frames=4 worstFrameGapMs=45 timings=0 buildSumMs=0 buildMaxMs=0 rasterSumMs=0 rasterMaxMs=0 uiFrames=4 uiAvgMs=0 uiMaxMs=0
+12-05 03:27:20.975 I/flutter (32273): 03:27:20.975 [INFO ] [pdf] FLING-POST i=6 dy_per100ms=-466.2 docY=141172.0
+12-05 03:27:21.036 I/flutter (32273): 03:27:21.036 [INFO ] [pdf] FLING-POST i=1 dy_per100ms=- docY=140941.1
+12-05 03:27:21.131 I/flutter (32273): 03:27:21.131 [INFO ] [pdf] FLING-POST i=2 dy_per100ms=-233.9 docY=140707.2
+12-05 03:27:21.242 I/flutter (32273): 03:27:21.242 [INFO ] [pdf] FLING-POST i=3 dy_per100ms=-230.5 docY=140476.7
+12-05 03:27:21.290 I/flutter (32273): 03:27:21.290 [INFO ] [pdf] INT-START n=1 focal=137,183
+12-05 03:27:21.332 I/flutter (32273): 03:27:21.332 [INFO ] [pdf] FLING-POST i=4 dy_per100ms=-101.9 docY=140374.8
+12-05 03:27:21.379 I/flutter (32273): 03:27:21.379 [INFO ] [pdf] INT-END n=4 v=411,5999 zoom=0.326
+12-05 03:27:21.379 I/flutter (32273): 03:27:21.379 [INFO ] [touch] TOUCH-SUM moves=4 durMs=91 frames=3 worstFrameGapMs=40 timings=0 buildSumMs=0 buildMaxMs=0 rasterSumMs=0 rasterMaxMs=0 uiFrames=3 uiAvgMs=0 uiMaxMs=0
+12-05 03:27:21.439 I/flutter (32273): 03:27:21.439 [INFO ] [pdf] FLING-POST i=5 dy_per100ms=-1358.3 docY=139016.5
+12-05 03:27:21.501 I/flutter (32273): 03:27:21.500 [INFO ] [pdf] FLING-POST i=1 dy_per100ms=- docY=138138.1
+12-05 03:27:21.543 I/flutter (32273): 03:27:21.543 [INFO ] [pdf] FLING-POST i=6 dy_per100ms=-1704.6 docY=137311.9
+12-05 03:27:21.588 I/flutter (32273): 03:27:21.588 [INFO ] [pdf] FLING-POST i=2 dy_per100ms=-1379.4 docY=136758.7
+12-05 03:27:21.678 I/flutter (32273): 03:27:21.678 [INFO ] [pdf] FLING-POST i=3 dy_per100ms=-1518.7 docY=135240.0
+12-05 03:27:21.779 I/flutter (32273): 03:27:21.779 [INFO ] [pdf] FLING-POST i=4 dy_per100ms=-1397.4 docY=133842.6
+12-05 03:27:21.860 I/flutter (32273): 03:27:21.860 [INFO ] [pdf] INT-START n=1 focal=141,205
+12-05 03:27:21.893 I/flutter (32273): 03:27:21.893 [INFO ] [pdf] FLING-POST i=5 dy_per100ms=-929.8 docY=132912.8
+12-05 03:27:21.942 I/flutter (32273): 03:27:21.942 [INFO ] [pdf] INT-END n=3 v=0,0 zoom=0.326
+12-05 03:27:21.942 I/flutter (32273): 03:27:21.942 [INFO ] [touch] TOUCH-SUM moves=3 durMs=83 frames=2 worstFrameGapMs=38 timings=0 buildSumMs=0 buildMaxMs=0 rasterSumMs=0 rasterMaxMs=0 uiFrames=2 uiAvgMs=0 uiMaxMs=0
+12-05 03:27:21.985 I/flutter (32273): 03:27:21.985 [INFO ] [pdf] FLING-POST i=6 dy_per100ms=-626.1 docY=132286.7
+12-05 03:27:22.039 I/flutter (32273): 03:27:22.039 [INFO ] [pdf] FLING-POST i=1 dy_per100ms=- docY=132286.7
+12-05 03:27:22.139 I/flutter (32273): 03:27:22.139 [INFO ] [pdf] FLING-POST i=2 dy_per100ms=0.0 docY=132286.7
+12-05 03:27:22.239 I/flutter (32273): 03:27:22.239 [INFO ] [pdf] FLING-POST i=3 dy_per100ms=0.0 docY=132286.7
+12-05 03:27:22.345 I/flutter (32273): 03:27:22.345 [INFO ] [pdf] FLING-POST i=4 dy_per100ms=0.0 docY=132286.7
+12-05 03:27:22.348 I/flutter (32273): 03:27:22.348 [INFO ] [pdf] INT-START n=1 focal=135,205
+12-05 03:27:22.443 I/flutter (32273): 03:27:22.443 [INFO ] [pdf] FLING-POST i=5 dy_per100ms=-504.6 docY=131782.1
+12-05 03:27:22.450 I/flutter (32273): 03:27:22.450 [INFO ] [pdf] INT-END n=4 v=699,4793 zoom=0.326
+12-05 03:27:22.450 I/flutter (32273): 03:27:22.450 [INFO ] [touch] TOUCH-SUM moves=4 durMs=90 frames=2 worstFrameGapMs=51 timings=0 buildSumMs=0 buildMaxMs=0 rasterSumMs=0 rasterMaxMs=0 uiFrames=2 uiAvgMs=0 uiMaxMs=0
+12-05 03:27:22.551 I/flutter (32273): 03:27:22.551 [INFO ] [pdf] FLING-POST i=6 dy_per100ms=-1386.3 docY=130395.9
+12-05 03:27:22.551 I/flutter (32273): 03:27:22.551 [INFO ] [pdf] FLING-POST i=1 dy_per100ms=- docY=130395.9
+12-05 03:27:22.648 I/flutter (32273): 03:27:22.648 [INFO ] [pdf] FLING-POST i=2 dy_per100ms=-1081.1 docY=129314.7
+12-05 03:27:22.748 I/flutter (32273): 03:27:22.748 [INFO ] [pdf] FLING-POST i=3 dy_per100ms=-1171.1 docY=128143.6
+12-05 03:27:22.822 I/flutter (32273): 03:27:22.821 [INFO ] [pdf] INT-START n=1 focal=136,207
+12-05 03:27:22.848 I/flutter (32273): 03:27:22.848 [INFO ] [pdf] FLING-POST i=4 dy_per100ms=-721.2 docY=127422.5
+12-05 03:27:22.924 I/flutter (32273): 03:27:22.924 [INFO ] [pdf] INT-END n=4 v=1389,4265 zoom=0.326
+12-05 03:27:22.925 I/flutter (32273): 03:27:22.925 [INFO ] [touch] TOUCH-SUM moves=4 durMs=99 frames=3 worstFrameGapMs=49 timings=0 buildSumMs=0 buildMaxMs=0 rasterSumMs=0 rasterMaxMs=0 uiFrames=3 uiAvgMs=0 uiMaxMs=0
+12-05 03:27:22.948 I/flutter (32273): 03:27:22.948 [INFO ] [pdf] FLING-POST i=5 dy_per100ms=-762.4 docY=126660.1
+12-05 03:27:23.019 I/flutter (32273): 03:27:23.019 [INFO ] [pdf] FLING-POST i=1 dy_per100ms=- docY=125619.1
+12-05 03:27:23.049 I/flutter (32273): 03:27:23.049 [INFO ] [pdf] FLING-POST i=6 dy_per100ms=-1231.2 docY=125428.9
+12-05 03:27:23.119 I/flutter (32273): 03:27:23.119 [INFO ] [pdf] FLING-POST i=2 dy_per100ms=-1124.4 docY=124494.8
+12-05 03:27:23.221 I/flutter (32273): 03:27:23.221 [INFO ] [pdf] FLING-POST i=3 dy_per100ms=-847.0 docY=123647.8
+12-05 03:27:23.329 I/flutter (32273): 03:27:23.329 [INFO ] [pdf] FLING-POST i=4 dy_per100ms=-1050.4 docY=122597.4
+12-05 03:27:23.375 I/flutter (32273): 03:27:23.375 [INFO ] [pdf] INT-START n=1 focal=136,218
+12-05 03:27:23.442 I/flutter (32273): 03:27:23.442 [INFO ] [pdf] FLING-POST i=5 dy_per100ms=-599.4 docY=121998.0
+12-05 03:27:23.493 I/flutter (32273): 03:27:23.493 [INFO ] [pdf] INT-END n=6 v=1260,3177 zoom=0.326
+12-05 03:27:23.493 I/flutter (32273): 03:27:23.493 [INFO ] [touch] TOUCH-SUM moves=6 durMs=98 frames=4 worstFrameGapMs=38 timings=0 buildSumMs=0 buildMaxMs=0 rasterSumMs=0 rasterMaxMs=0 uiFrames=4 uiAvgMs=0 uiMaxMs=0
+12-05 03:27:23.522 I/flutter (32273): 03:27:23.522 [INFO ] [pdf] FLING-POST i=6 dy_per100ms=-384.3 docY=121613.8
+12-05 03:27:23.611 I/flutter (32273): 03:27:23.611 [INFO ] [pdf] FLING-POST i=1 dy_per100ms=- docY=120708.3
+12-05 03:27:23.692 I/flutter (32273): 03:27:23.692 [INFO ] [pdf] FLING-POST i=2 dy_per100ms=-669.0 docY=120039.3
+12-05 03:27:23.800 I/flutter (32273): 03:27:23.800 [INFO ] [pdf] FLING-POST i=3 dy_per100ms=-808.6 docY=119230.7
+12-05 03:27:23.890 I/flutter (32273): 03:27:23.890 [INFO ] [pdf] FLING-POST i=4 dy_per100ms=-482.1 docY=118748.6
+12-05 03:27:23.998 I/flutter (32273): 03:27:23.998 [INFO ] [pdf] FLING-POST i=5 dy_per100ms=-552.8 docY=118195.8
+12-05 03:27:24.094 I/flutter (32273): 03:27:24.094 [INFO ] [pdf] FLING-POST i=6 dy_per100ms=-369.7 docY=117826.1
+12-05 03:27:24.198 I/flutter (32273): 03:27:24.198 [INFO ] [pdf] INT-START n=1 focal=154,190
+12-05 03:27:24.320 I/flutter (32273): 03:27:24.320 [INFO ] [pdf] INT-END n=6 v=848,3972 zoom=0.326
+12-05 03:27:24.321 I/flutter (32273): 03:27:24.321 [INFO ] [touch] TOUCH-SUM moves=6 durMs=116 frames=4 worstFrameGapMs=51 timings=0 buildSumMs=0 buildMaxMs=0 rasterSumMs=0 rasterMaxMs=0 uiFrames=4 uiAvgMs=0 uiMaxMs=0
+12-05 03:27:24.434 I/flutter (32273): 03:27:24.434 [INFO ] [pdf] FLING-POST i=1 dy_per100ms=- docY=115782.1
+12-05 03:27:24.528 I/flutter (32273): 03:27:24.528 [INFO ] [pdf] FLING-POST i=2 dy_per100ms=-1038.6 docY=114743.5
+12-05 03:27:24.619 I/flutter (32273): 03:27:24.619 [INFO ] [pdf] FLING-POST i=3 dy_per100ms=-777.1 docY=113966.4
+12-05 03:27:24.718 I/flutter (32273): 03:27:24.718 [INFO ] [pdf] FLING-POST i=4 dy_per100ms=-826.4 docY=113140.0
+12-05 03:27:24.832 I/flutter (32273): 03:27:24.832 [INFO ] [pdf] FLING-POST i=5 dy_per100ms=-813.9 docY=112326.2
+12-05 03:27:24.922 I/flutter (32273): 03:27:24.922 [INFO ] [pdf] FLING-POST i=6 dy_per100ms=-490.8 docY=111835.3
+12-05 03:27:25.014 I/flutter (32273): 03:27:25.014 [INFO ] [pdf] INT-START n=1 focal=162,179
+12-05 03:27:25.154 I/flutter (32273): 03:27:25.154 [INFO ] [pdf] INT-END n=6 v=33,5163 zoom=0.326
+12-05 03:27:25.154 I/flutter (32273): 03:27:25.154 [INFO ] [touch] TOUCH-SUM moves=6 durMs=107 frames=4 worstFrameGapMs=60 timings=0 buildSumMs=0 buildMaxMs=0 rasterSumMs=0 rasterMaxMs=0 uiFrames=4 uiAvgMs=0 uiMaxMs=0
+12-05 03:27:25.266 I/flutter (32273): 03:27:25.266 [INFO ] [pdf] FLING-POST i=1 dy_per100ms=- docY=109439.8
+12-05 03:27:25.376 I/flutter (32273): 03:27:25.376 [INFO ] [pdf] FLING-POST i=2 dy_per100ms=-1387.7 docY=108052.1
+12-05 03:27:25.463 I/flutter (32273): 03:27:25.463 [INFO ] [pdf] FLING-POST i=3 dy_per100ms=-1268.4 docY=106783.7
+12-05 03:27:25.555 I/flutter (32273): 03:27:25.555 [INFO ] [pdf] FLING-POST i=4 dy_per100ms=-1138.0 docY=105645.8
+12-05 03:27:25.667 I/flutter (32273): 03:27:25.667 [INFO ] [pdf] FLING-POST i=5 dy_per100ms=-1001.9 docY=104643.8
+12-05 03:27:25.761 I/flutter (32273): 03:27:25.761 [INFO ] [pdf] FLING-POST i=6 dy_per100ms=-890.1 docY=103753.7
+12-05 03:27:25.844 I/flutter (32273): 03:27:25.844 [INFO ] [pdf] INT-START n=1 focal=160,194
+12-05 03:27:25.947 I/flutter (32273): 03:27:25.947 [INFO ] [pdf] INT-END n=5 v=397,5371 zoom=0.326
+12-05 03:27:25.947 I/flutter (32273): 03:27:25.947 [INFO ] [touch] TOUCH-SUM moves=5 durMs=91 frames=3 worstFrameGapMs=64 timings=0 buildSumMs=0 buildMaxMs=0 rasterSumMs=0 rasterMaxMs=0 uiFrames=3 uiAvgMs=0 uiMaxMs=0
+12-05 03:27:26.047 I/flutter (32273): 03:27:26.047 [INFO ] [pdf] FLING-POST i=1 dy_per100ms=- docY=101382.3
+12-05 03:27:26.173 I/flutter (32273): 03:27:26.173 [INFO ] [pdf] FLING-POST i=2 dy_per100ms=-1946.9 docY=99435.4
+12-05 03:27:26.248 I/flutter (32273): 03:27:26.248 [INFO ] [pdf] FLING-POST i=3 dy_per100ms=-1093.4 docY=98342.0
+12-05 03:27:26.353 I/flutter (32273): 03:27:26.353 [INFO ] [pdf] FLING-POST i=4 dy_per100ms=-1196.7 docY=97145.3
+12-05 03:27:26.463 I/flutter (32273): 03:27:26.463 [INFO ] [pdf] FLING-POST i=5 dy_per100ms=-1227.7 docY=95917.7
+12-05 03:27:26.553 I/flutter (32273): 03:27:26.553 [INFO ] [pdf] FLING-POST i=6 dy_per100ms=-775.9 docY=95141.8
+12-05 03:27:26.749 I/flutter (32273): 03:27:26.749 [INFO ] [pdf] INT-START n=1 focal=142,203
+12-05 03:27:26.850 I/flutter (32273): 03:27:26.850 [INFO ] [pdf] INT-END n=4 v=171,5714 zoom=0.326
+12-05 03:27:26.851 I/flutter (32273): 03:27:26.851 [INFO ] [touch] TOUCH-SUM moves=4 durMs=100 frames=3 worstFrameGapMs=45 timings=0 buildSumMs=0 buildMaxMs=0 rasterSumMs=0 rasterMaxMs=0 uiFrames=3 uiAvgMs=0 uiMaxMs=0
+12-05 03:27:26.951 I/flutter (32273): 03:27:26.951 [INFO ] [pdf] FLING-POST i=1 dy_per100ms=- docY=91773.4
+12-05 03:27:27.048 I/flutter (32273): 03:27:27.048 [INFO ] [pdf] FLING-POST i=2 dy_per100ms=-1589.0 docY=90184.4
+12-05 03:27:27.148 I/flutter (32273): 03:27:27.148 [INFO ] [pdf] FLING-POST i=3 dy_per100ms=-1436.4 docY=88748.0
+12-05 03:27:27.248 I/flutter (32273): 03:27:27.248 [INFO ] [pdf] FLING-POST i=4 dy_per100ms=-1316.3 docY=87431.6
+12-05 03:27:27.360 I/flutter (32273): 03:27:27.360 [INFO ] [pdf] FLING-POST i=5 dy_per100ms=-1362.2 docY=86069.5
+12-05 03:27:27.455 I/flutter (32273): 03:27:27.455 [INFO ] [pdf] FLING-POST i=6 dy_per100ms=-1036.5 docY=85032.9
+12-05 03:27:27.749 I/flutter (32273): 03:27:27.749 [INFO ] [pdf] INT-START n=1 focal=142,234
+12-05 03:27:27.810 I/flutter (32273): 03:27:27.810 [INFO ] [pdf] INT-END n=4 v=632,3928 zoom=0.326
+12-05 03:27:27.810 I/flutter (32273): 03:27:27.810 [INFO ] [touch] TOUCH-SUM moves=4 durMs=91 frames=2 worstFrameGapMs=43 timings=0 buildSumMs=0 buildMaxMs=0 rasterSumMs=0 rasterMaxMs=0 uiFrames=2 uiAvgMs=0 uiMaxMs=0
+12-05 03:27:27.930 I/flutter (32273): 03:27:27.930 [INFO ] [pdf] FLING-POST i=1 dy_per100ms=- docY=81298.2
+12-05 03:27:28.028 I/flutter (32273): 03:27:28.028 [INFO ] [pdf] FLING-POST i=2 dy_per100ms=-1025.9 docY=80272.3
+12-05 03:27:28.109 I/flutter (32273): 03:27:28.109 [INFO ] [pdf] FLING-POST i=3 dy_per100ms=-625.4 docY=79646.9
+12-05 03:27:28.210 I/flutter (32273): 03:27:28.210 [INFO ] [pdf] FLING-POST i=4 dy_per100ms=-955.7 docY=78691.2
+12-05 03:27:28.339 I/flutter (32273): 03:27:28.338 [INFO ] [pdf] FLING-POST i=5 dy_per100ms=-800.5 docY=77890.8
+12-05 03:27:28.423 I/flutter (32273): 03:27:28.423 [INFO ] [pdf] FLING-POST i=6 dy_per100ms=-571.3 docY=77319.5
+12-05 03:27:28.495 I/flutter (32273): 03:27:28.495 [INFO ] [pdf] INT-START n=1 focal=145,226
+12-05 03:27:28.606 I/flutter (32273): 03:27:28.606 [INFO ] [pdf] INT-END n=6 v=1106,4490 zoom=0.326
+12-05 03:27:28.606 I/flutter (32273): 03:27:28.606 [INFO ] [touch] TOUCH-SUM moves=6 durMs=82 frames=3 worstFrameGapMs=51 timings=0 buildSumMs=0 buildMaxMs=0 rasterSumMs=0 rasterMaxMs=0 uiFrames=3 uiAvgMs=0 uiMaxMs=0
+12-05 03:27:28.714 I/flutter (32273): 03:27:28.714 [INFO ] [pdf] FLING-POST i=1 dy_per100ms=- docY=74924.6
+12-05 03:27:28.803 I/flutter (32273): 03:27:28.803 [INFO ] [pdf] FLING-POST i=2 dy_per100ms=-989.2 docY=73935.4
+12-05 03:27:28.915 I/flutter (32273): 03:27:28.915 [INFO ] [pdf] FLING-POST i=3 dy_per100ms=-1244.6 docY=72690.7
+12-05 03:27:29.012 I/flutter (32273): 03:27:29.012 [INFO ] [pdf] FLING-POST i=4 dy_per100ms=-779.7 docY=71911.0
+12-05 03:27:29.112 I/flutter (32273): 03:27:29.112 [INFO ] [pdf] FLING-POST i=5 dy_per100ms=-951.3 docY=70959.6
+12-05 03:27:29.221 I/flutter (32273): 03:27:29.221 [INFO ] [pdf] FLING-POST i=6 dy_per100ms=-695.4 docY=70264.2
+12-05 03:27:29.666 I/flutter (32273): 03:27:29.666 [INFO ] [pdf] INT-START n=1 focal=136,188
+12-05 03:27:29.809 I/flutter (32273): 03:27:29.809 [INFO ] [pdf] INT-END n=7 v=1521,2600 zoom=0.326
+12-05 03:27:29.809 I/flutter (32273): 03:27:29.809 [INFO ] [touch] TOUCH-SUM moves=7 durMs=132 frames=5 worstFrameGapMs=40 timings=43 buildSumMs=432 buildMaxMs=22 rasterSumMs=146 rasterMaxMs=8 uiFrames=5 uiAvgMs=0 uiMaxMs=0
+12-05 03:27:29.908 I/flutter (32273): 03:27:29.908 [INFO ] [pdf] FLING-POST i=1 dy_per100ms=- docY=67042.0
+12-05 03:27:30.011 I/flutter (32273): 03:27:30.011 [INFO ] [pdf] FLING-POST i=2 dy_per100ms=-761.7 docY=66280.3
+12-05 03:27:30.107 I/flutter (32273): 03:27:30.107 [INFO ] [pdf] FLING-POST i=3 dy_per100ms=-455.2 docY=65825.1
+12-05 03:27:30.215 I/flutter (32273): 03:27:30.215 [INFO ] [pdf] FLING-POST i=4 dy_per100ms=-521.1 docY=65304.0
+12-05 03:27:30.320 I/flutter (32273): 03:27:30.320 [INFO ] [pdf] FLING-POST i=5 dy_per100ms=-337.2 docY=64966.8
+12-05 03:27:30.324 I/flutter (32273): 03:27:30.324 [INFO ] [pdf] INT-START n=1 focal=146,207
+12-05 03:27:30.411 I/flutter (32273): 03:27:30.411 [INFO ] [pdf] FLING-POST i=6 dy_per100ms=-399.0 docY=64567.8
+12-05 03:27:30.424 I/flutter (32273): 03:27:30.424 [INFO ] [pdf] INT-END n=4 v=0,0 zoom=0.326
+12-05 03:27:30.424 I/flutter (32273): 03:27:30.424 [INFO ] [touch] TOUCH-SUM moves=4 durMs=115 frames=2 worstFrameGapMs=53 timings=0 buildSumMs=0 buildMaxMs=0 rasterSumMs=0 rasterMaxMs=0 uiFrames=2 uiAvgMs=0 uiMaxMs=0
+12-05 03:27:30.521 I/flutter (32273): 03:27:30.521 [INFO ] [pdf] FLING-POST i=1 dy_per100ms=- docY=64170.1
+12-05 03:27:30.621 I/flutter (32273): 03:27:30.621 [INFO ] [pdf] FLING-POST i=2 dy_per100ms=0.0 docY=64170.1
+12-05 03:27:30.723 I/flutter (32273): 03:27:30.723 [INFO ] [pdf] FLING-POST i=3 dy_per100ms=0.0 docY=64170.1
+12-05 03:27:30.821 I/flutter (32273): 03:27:30.821 [INFO ] [pdf] FLING-POST i=4 dy_per100ms=0.0 docY=64170.1
+12-05 03:27:30.921 I/flutter (32273): 03:27:30.921 [INFO ] [pdf] FLING-POST i=5 dy_per100ms=0.0 docY=64170.1
+12-05 03:27:30.929 I/flutter (32273): 03:27:30.929 [INFO ] [pdf] INT-START n=1 focal=147,203
+12-05 03:27:31.021 I/flutter (32273): 03:27:31.021 [INFO ] [pdf] FLING-POST i=6 dy_per100ms=-723.1 docY=63447.0
+12-05 03:27:31.029 I/flutter (32273): 03:27:31.029 [INFO ] [pdf] INT-END n=4 v=221,5499 zoom=0.326
+12-05 03:27:31.030 I/flutter (32273): 03:27:31.030 [INFO ] [touch] TOUCH-SUM moves=4 durMs=100 frames=2 worstFrameGapMs=38 timings=0 buildSumMs=0 buildMaxMs=0 rasterSumMs=0 rasterMaxMs=0 uiFrames=2 uiAvgMs=0 uiMaxMs=0
+12-05 03:27:31.127 I/flutter (32273): 03:27:31.127 [INFO ] [pdf] FLING-POST i=1 dy_per100ms=- docY=62364.0
+12-05 03:27:31.245 I/flutter (32273): 03:27:31.245 [INFO ] [pdf] FLING-POST i=2 dy_per100ms=-1755.7 docY=60608.2
+12-05 03:27:31.337 I/flutter (32273): 03:27:31.337 [INFO ] [pdf] FLING-POST i=3 dy_per100ms=-1365.9 docY=59242.4
+12-05 03:27:31.445 I/flutter (32273): 03:27:31.445 [INFO ] [pdf] FLING-POST i=4 dy_per100ms=-1232.8 docY=58009.6
+12-05 03:27:31.515 I/flutter (32273): 03:27:31.515 [INFO ] [pdf] INT-START n=1 focal=150,212
+12-05 03:27:31.529 I/flutter (32273): 03:27:31.529 [INFO ] [pdf] FLING-POST i=5 dy_per100ms=-924.8 docY=57084.8
+12-05 03:27:31.608 I/flutter (32273): 03:27:31.608 [INFO ] [pdf] INT-END n=4 v=81,5514 zoom=0.326
+12-05 03:27:31.609 I/flutter (32273): 03:27:31.609 [INFO ] [touch] TOUCH-SUM moves=4 durMs=82 frames=3 worstFrameGapMs=39 timings=0 buildSumMs=0 buildMaxMs=0 rasterSumMs=0 rasterMaxMs=0 uiFrames=3 uiAvgMs=0 uiMaxMs=0
+12-05 03:27:31.649 I/flutter (32273): 03:27:31.649 [INFO ] [pdf] FLING-POST i=6 dy_per100ms=-617.5 docY=56467.3
+12-05 03:27:31.705 I/flutter (32273): 03:27:31.705 [INFO ] [pdf] FLING-POST i=1 dy_per100ms=- docY=55655.1
+12-05 03:27:31.806 I/flutter (32273): 03:27:31.806 [INFO ] [pdf] FLING-POST i=2 dy_per100ms=-1803.0 docY=53852.1
+12-05 03:27:31.905 I/flutter (32273): 03:27:31.905 [INFO ] [pdf] FLING-POST i=3 dy_per100ms=-1378.6 docY=52473.4
+12-05 03:27:32.016 I/flutter (32273): 03:27:32.016 [INFO ] [pdf] FLING-POST i=4 dy_per100ms=-1460.5 docY=51012.9
+12-05 03:27:32.115 I/flutter (32273): 03:27:32.115 [INFO ] [pdf] FLING-POST i=5 dy_per100ms=-1097.1 docY=49915.8
+12-05 03:27:32.210 I/flutter (32273): 03:27:32.210 [INFO ] [pdf] FLING-POST i=6 dy_per100ms=-983.2 docY=48932.6
+12-05 03:27:32.213 I/flutter (32273): 03:27:32.213 [INFO ] [pdf] INT-START n=1 focal=149,229
+12-05 03:27:32.302 I/flutter (32273): 03:27:32.302 [INFO ] [pdf] INT-END n=4 v=160,4575 zoom=0.326
+12-05 03:27:32.302 I/flutter (32273): 03:27:32.302 [INFO ] [touch] TOUCH-SUM moves=4 durMs=82 frames=3 worstFrameGapMs=37 timings=0 buildSumMs=0 buildMaxMs=0 rasterSumMs=0 rasterMaxMs=0 uiFrames=3 uiAvgMs=0 uiMaxMs=0
+12-05 03:27:32.404 I/flutter (32273): 03:27:32.404 [INFO ] [pdf] FLING-POST i=1 dy_per100ms=- docY=47212.2
+12-05 03:27:32.505 I/flutter (32273): 03:27:32.505 [INFO ] [pdf] FLING-POST i=2 dy_per100ms=-1215.0 docY=45997.2
+12-05 03:27:32.613 I/flutter (32273): 03:27:32.613 [INFO ] [pdf] FLING-POST i=3 dy_per100ms=-1098.7 docY=44898.4
+12-05 03:27:32.713 I/flutter (32273): 03:27:32.713 [INFO ] [pdf] FLING-POST i=4 dy_per100ms=-973.4 docY=43925.1
+12-05 03:27:32.799 I/flutter (32273): 03:27:32.799 [INFO ] [pdf] FLING-POST i=5 dy_per100ms=-715.7 docY=43209.4
+12-05 03:27:32.918 I/flutter (32273): 03:27:32.918 [INFO ] [pdf] FLING-POST i=6 dy_per100ms=-865.1 docY=42344.3
+12-05 03:27:33.093 I/flutter (32273): 03:27:33.093 [INFO ] [pdf] INT-START n=1 focal=150,194
+12-05 03:27:33.223 I/flutter (32273): 03:27:33.223 [INFO ] [pdf] INT-END n=6 v=356,1174 zoom=0.326
+12-05 03:27:33.223 I/flutter (32273): 03:27:33.223 [INFO ] [touch] TOUCH-SUM moves=6 durMs=132 frames=3 worstFrameGapMs=49 timings=0 buildSumMs=0 buildMaxMs=0 rasterSumMs=0 rasterMaxMs=0 uiFrames=3 uiAvgMs=0 uiMaxMs=0
+12-05 03:27:33.320 I/flutter (32273): 03:27:33.320 [INFO ] [pdf] FLING-POST i=1 dy_per100ms=- docY=40186.4
+12-05 03:27:33.420 I/flutter (32273): 03:27:33.420 [INFO ] [pdf] FLING-POST i=2 dy_per100ms=-238.7 docY=39947.8
+12-05 03:27:33.521 I/flutter (32273): 03:27:33.521 [INFO ] [pdf] FLING-POST i=3 dy_per100ms=-138.5 docY=39809.3
+12-05 03:27:33.620 I/flutter (32273): 03:27:33.620 [INFO ] [pdf] FLING-POST i=4 dy_per100ms=-111.2 docY=39698.1
+12-05 03:27:33.720 I/flutter (32273): 03:27:33.720 [INFO ] [pdf] FLING-POST i=5 dy_per100ms=-31.3 docY=39666.8
+12-05 03:27:33.821 I/flutter (32273): 03:27:33.820 [INFO ] [pdf] FLING-POST i=6 dy_per100ms=-1.4 docY=39665.4
+12-05 03:29:52.140 I/flutter ( 8979): 03:29:52.140 [INFO ] [pdf] INT-START n=2 focal=309,453
+12-05 03:29:52.752 I/flutter ( 8979): 03:29:52.752 [INFO ] [pdf] INT-END n=77 v=0,0 zoom=0.444
+12-05 03:29:52.753 I/flutter ( 8979): 03:29:52.753 [INFO ] [touch] TOUCH-SUM moves=89 durMs=656 frames=19 worstFrameGapMs=55 timings=0 buildSumMs=0 buildMaxMs=0 rasterSumMs=0 rasterMaxMs=0 uiFrames=19 uiAvgMs=0 uiMaxMs=0
+12-05 03:29:52.753 I/flutter ( 8979): 03:29:52.753 [INFO ] [pdf] INT-START n=1 focal=240,498
+12-05 03:29:52.783 I/flutter ( 8979): 03:29:52.783 [INFO ] [pdf] INT-END n=1 v=56,22 zoom=0.444
+12-05 03:29:52.783 I/flutter ( 8979): 03:29:52.783 [INFO ] [touch] TOUCH-SUM moves=90 durMs=-1 frames=19 worstFrameGapMs=55 timings=0 buildSumMs=0 buildMaxMs=0 rasterSumMs=0 rasterMaxMs=0 uiFrames=19 uiAvgMs=0 uiMaxMs=0
+12-05 03:29:52.851 I/flutter ( 8979): 03:29:52.851 [INFO ] [pdf] FLING-POST i=1 dy_per100ms=- docY=39995.9
+12-05 03:29:52.882 I/flutter ( 8979): 03:29:52.882 [INFO ] [pdf] FLING-POST i=1 dy_per100ms=- docY=39995.9
+12-05 03:29:52.962 I/flutter ( 8979): 03:29:52.962 [INFO ] [pdf] FLING-POST i=2 dy_per100ms=0.0 docY=39995.9
+12-05 03:29:52.981 I/flutter ( 8979): 03:29:52.981 [INFO ] [pdf] FLING-POST i=2 dy_per100ms=0.0 docY=39995.9
+12-05 03:29:53.049 I/flutter ( 8979): 03:29:53.049 [INFO ] [pdf] FLING-POST i=3 dy_per100ms=0.0 docY=39995.9
+12-05 03:29:53.082 I/flutter ( 8979): 03:29:53.082 [INFO ] [pdf] FLING-POST i=3 dy_per100ms=0.0 docY=39995.9
+12-05 03:29:53.150 I/flutter ( 8979): 03:29:53.150 [INFO ] [pdf] FLING-POST i=4 dy_per100ms=0.0 docY=39995.9
+12-05 03:29:53.182 I/flutter ( 8979): 03:29:53.182 [INFO ] [pdf] FLING-POST i=4 dy_per100ms=0.0 docY=39995.9
+12-05 03:29:53.249 I/flutter ( 8979): 03:29:53.249 [INFO ] [pdf] FLING-POST i=5 dy_per100ms=0.0 docY=39995.9
+12-05 03:29:53.281 I/flutter ( 8979): 03:29:53.281 [INFO ] [pdf] FLING-POST i=5 dy_per100ms=0.0 docY=39995.9
+12-05 03:29:53.349 I/flutter ( 8979): 03:29:53.349 [INFO ] [pdf] FLING-POST i=6 dy_per100ms=0.0 docY=39995.9
+12-05 03:29:53.382 I/flutter ( 8979): 03:29:53.382 [INFO ] [pdf] FLING-POST i=6 dy_per100ms=0.0 docY=39995.9
+12-05 03:29:53.810 I/flutter ( 8979): 03:29:53.810 [INFO ] [pdf] INT-START n=2 focal=292,379
+12-05 03:29:54.167 I/flutter ( 8979): 03:29:54.167 [INFO ] [pdf] INT-END n=33 v=0,0 zoom=0.283
+12-05 03:29:54.168 I/flutter ( 8979): 03:29:54.168 [INFO ] [touch] TOUCH-SUM moves=41 durMs=398 frames=9 worstFrameGapMs=50 timings=0 buildSumMs=0 buildMaxMs=0 rasterSumMs=0 rasterMaxMs=0 uiFrames=9 uiAvgMs=0 uiMaxMs=0
+12-05 03:29:54.168 I/flutter ( 8979): 03:29:54.168 [INFO ] [touch] TOUCH-SUM moves=41 durMs=-1 frames=9 worstFrameGapMs=50 timings=0 buildSumMs=0 buildMaxMs=0 rasterSumMs=0 rasterMaxMs=0 uiFrames=9 uiAvgMs=0 uiMaxMs=0
+12-05 03:29:54.281 I/flutter ( 8979): 03:29:54.281 [INFO ] [pdf] FLING-POST i=1 dy_per100ms=- docY=39554.1
+12-05 03:29:54.386 I/flutter ( 8979): 03:29:54.386 [INFO ] [pdf] FLING-POST i=2 dy_per100ms=0.0 docY=39554.1
+12-05 03:29:54.476 I/flutter ( 8979): 03:29:54.476 [INFO ] [pdf] FLING-POST i=3 dy_per100ms=0.0 docY=39554.1
+12-05 03:29:54.566 I/flutter ( 8979): 03:29:54.566 [INFO ] [pdf] FLING-POST i=4 dy_per100ms=0.0 docY=39554.1
+12-05 03:29:54.666 I/flutter ( 8979): 03:29:54.666 [INFO ] [pdf] FLING-POST i=5 dy_per100ms=0.0 docY=39554.1
+12-05 03:29:54.690 I/flutter ( 8979): 03:29:54.690 [INFO ] [pdf] INT-START n=1 focal=372,536
+12-05 03:29:54.768 I/flutter ( 8979): 03:29:54.768 [INFO ] [pdf] FLING-POST i=6 dy_per100ms=423.2 docY=39977.3
+12-05 03:29:54.810 I/flutter ( 8979): 03:29:54.810 [INFO ] [pdf] INT-END n=8 v=2371,-4037 zoom=0.283
+12-05 03:29:54.811 I/flutter ( 8979): 03:29:54.811 [INFO ] [touch] TOUCH-SUM moves=8 durMs=117 frames=3 worstFrameGapMs=39 timings=0 buildSumMs=0 buildMaxMs=0 rasterSumMs=0 rasterMaxMs=0 uiFrames=3 uiAvgMs=0 uiMaxMs=0
+12-05 03:29:54.922 I/flutter ( 8979): 03:29:54.922 [INFO ] [pdf] FLING-POST i=1 dy_per100ms=- docY=41496.0
+12-05 03:29:55.010 I/flutter ( 8979): 03:29:55.010 [INFO ] [pdf] FLING-POST i=2 dy_per100ms=0.0 docY=41496.0
+12-05 03:29:55.110 I/flutter ( 8979): 03:29:55.110 [INFO ] [pdf] FLING-POST i=3 dy_per100ms=0.0 docY=41496.0
+12-05 03:29:55.211 I/flutter ( 8979): 03:29:55.211 [INFO ] [pdf] FLING-POST i=4 dy_per100ms=0.0 docY=41496.0
+12-05 03:29:55.244 I/flutter ( 8979): 03:29:55.244 [INFO ] [pdf] INT-START n=1 focal=371,507
+12-05 03:29:55.328 I/flutter ( 8979): 03:29:55.328 [INFO ] [pdf] FLING-POST i=5 dy_per100ms=770.0 docY=42266.0
+12-05 03:29:55.341 I/flutter ( 8979): 03:29:55.341 [INFO ] [pdf] INT-END n=4 v=2745,-4915 zoom=0.283
+12-05 03:29:55.341 I/flutter ( 8979): 03:29:55.341 [INFO ] [touch] TOUCH-SUM moves=4 durMs=75 frames=3 worstFrameGapMs=37 timings=0 buildSumMs=0 buildMaxMs=0 rasterSumMs=0 rasterMaxMs=0 uiFrames=3 uiAvgMs=0 uiMaxMs=0
+12-05 03:29:55.421 I/flutter ( 8979): 03:29:55.421 [INFO ] [pdf] FLING-POST i=6 dy_per100ms=833.1 docY=43099.1
+12-05 03:29:55.443 I/flutter ( 8979): 03:29:55.443 [INFO ] [pdf] FLING-POST i=1 dy_per100ms=- docY=43654.9
+12-05 03:29:55.562 I/flutter ( 8979): 03:29:55.562 [INFO ] [pdf] FLING-POST i=2 dy_per100ms=1516.1 docY=45171.0
+12-05 03:29:55.660 I/flutter ( 8979): 03:29:55.660 [INFO ] [pdf] FLING-POST i=3 dy_per100ms=1379.9 docY=46550.9
+12-05 03:29:55.754 I/flutter ( 8979): 03:29:55.754 [INFO ] [pdf] FLING-POST i=4 dy_per100ms=1415.6 docY=47966.5
+12-05 03:29:55.829 I/flutter ( 8979): 03:29:55.829 [INFO ] [pdf] INT-START n=1 focal=366,507
+12-05 03:29:55.862 I/flutter ( 8979): 03:29:55.862 [INFO ] [pdf] FLING-POST i=5 dy_per100ms=714.7 docY=48681.2
+12-05 03:29:55.891 I/flutter ( 8979): 03:29:55.891 [INFO ] [pdf] INT-END n=4 v=1671,-4955 zoom=0.283
+12-05 03:29:55.891 I/flutter ( 8979): 03:29:55.891 [INFO ] [touch] TOUCH-SUM moves=4 durMs=74 frames=1 worstFrameGapMs=0 timings=0 buildSumMs=0 buildMaxMs=0 rasterSumMs=0 rasterMaxMs=0 uiFrames=1 uiAvgMs=0 uiMaxMs=0
+12-05 03:29:55.941 I/flutter ( 8979): 03:29:55.941 [INFO ] [pdf] FLING-POST i=6 dy_per100ms=722.9 docY=49404.1
+12-05 03:29:55.997 I/flutter ( 8979): 03:29:55.997 [INFO ] [pdf] FLING-POST i=1 dy_per100ms=- docY=50526.3
+12-05 03:29:56.096 I/flutter ( 8979): 03:29:56.096 [INFO ] [pdf] FLING-POST i=2 dy_per100ms=1529.7 docY=52055.9
+12-05 03:29:56.191 I/flutter ( 8979): 03:29:56.191 [INFO ] [pdf] FLING-POST i=3 dy_per100ms=1393.2 docY=53449.2
+12-05 03:29:56.300 I/flutter ( 8979): 03:29:56.300 [INFO ] [pdf] FLING-POST i=4 dy_per100ms=1244.9 docY=54694.1
+12-05 03:29:56.394 I/flutter ( 8979): 03:29:56.394 [INFO ] [pdf] INT-START n=1 focal=373,489
+12-05 03:29:56.426 I/flutter ( 8979): 03:29:56.426 [INFO ] [pdf] FLING-POST i=5 dy_per100ms=1090.8 docY=55784.8
+12-05 03:29:56.468 I/flutter ( 8979): 03:29:56.468 [INFO ] [pdf] INT-END n=3 v=2000,-4350 zoom=0.283
+12-05 03:29:56.468 I/flutter ( 8979): 03:29:56.468 [INFO ] [touch] TOUCH-SUM moves=3 durMs=75 frames=2 worstFrameGapMs=36 timings=0 buildSumMs=0 buildMaxMs=0 rasterSumMs=0 rasterMaxMs=0 uiFrames=2 uiAvgMs=0 uiMaxMs=0
+12-05 03:29:56.510 I/flutter ( 8979): 03:29:56.510 [INFO ] [pdf] FLING-POST i=6 dy_per100ms=903.9 docY=56688.7
+12-05 03:29:56.567 I/flutter ( 8979): 03:29:56.567 [INFO ] [pdf] FLING-POST i=1 dy_per100ms=- docY=57426.8
+12-05 03:29:56.675 I/flutter ( 8979): 03:29:56.675 [INFO ] [pdf] FLING-POST i=2 dy_per100ms=1567.2 docY=58994.0
+12-05 03:29:56.781 I/flutter ( 8979): 03:29:56.781 [INFO ] [pdf] FLING-POST i=3 dy_per100ms=1192.3 docY=60186.3
+12-05 03:29:56.870 I/flutter ( 8979): 03:29:56.870 [INFO ] [pdf] FLING-POST i=4 dy_per100ms=1050.2 docY=61236.5
+12-05 03:29:56.908 I/flutter ( 8979): 03:29:56.908 [INFO ] [pdf] INT-START n=1 focal=374,480
+12-05 03:29:56.970 I/flutter ( 8979): 03:29:56.970 [INFO ] [pdf] FLING-POST i=5 dy_per100ms=718.5 docY=61955.0
+12-05 03:29:56.976 I/flutter ( 8979): 03:29:56.976 [INFO ] [pdf] INT-END n=3 v=1830,-3506 zoom=0.283
+12-05 03:29:56.977 I/flutter ( 8979): 03:29:56.977 [INFO ] [touch] TOUCH-SUM moves=3 durMs=66 frames=2 worstFrameGapMs=26 timings=0 buildSumMs=0 buildMaxMs=0 rasterSumMs=0 rasterMaxMs=0 uiFrames=2 uiAvgMs=0 uiMaxMs=0
+12-05 03:29:57.072 I/flutter ( 8979): 03:29:57.072 [INFO ] [pdf] FLING-POST i=6 dy_per100ms=979.7 docY=62934.7
+12-05 03:29:57.099 I/flutter ( 8979): 03:29:57.099 [INFO ] [pdf] FLING-POST i=1 dy_per100ms=- docY=63112.2
+12-05 03:29:57.198 I/flutter ( 8979): 03:29:57.198 [INFO ] [pdf] FLING-POST i=2 dy_per100ms=1028.3 docY=64140.5
+12-05 03:29:57.278 I/flutter ( 8979): 03:29:57.278 [INFO ] [pdf] FLING-POST i=3 dy_per100ms=749.7 docY=64890.2
+12-05 03:29:57.388 I/flutter ( 8979): 03:29:57.388 [INFO ] [pdf] FLING-POST i=4 dy_per100ms=896.0 docY=65786.2
+12-05 03:29:57.467 I/flutter ( 8979): 03:29:57.467 [INFO ] [pdf] INT-START n=1 focal=380,472
+12-05 03:29:57.476 I/flutter ( 8979): 03:29:57.476 [INFO ] [pdf] FLING-POST i=5 dy_per100ms=646.0 docY=66432.2
+12-05 03:29:57.519 I/flutter ( 8979): 03:29:57.519 [INFO ] [pdf] INT-END n=3 v=2348,-4538 zoom=0.283
+12-05 03:29:57.520 I/flutter ( 8979): 03:29:57.520 [INFO ] [touch] TOUCH-SUM moves=3 durMs=58 frames=2 worstFrameGapMs=44 timings=0 buildSumMs=0 buildMaxMs=0 rasterSumMs=0 rasterMaxMs=0 uiFrames=2 uiAvgMs=0 uiMaxMs=0
+12-05 03:29:57.584 I/flutter ( 8979): 03:29:57.583 [INFO ] [pdf] FLING-POST i=6 dy_per100ms=1232.3 docY=67664.5
+12-05 03:29:57.637 I/flutter ( 8979): 03:29:57.637 [INFO ] [pdf] FLING-POST i=1 dy_per100ms=- docY=68410.1
+12-05 03:29:57.737 I/flutter ( 8979): 03:29:57.737 [INFO ] [pdf] FLING-POST i=2 dy_per100ms=1153.9 docY=69564.0
+12-05 03:29:57.848 I/flutter ( 8979): 03:29:57.848 [INFO ] [pdf] FLING-POST i=3 dy_per100ms=1453.3 docY=71017.2
+12-05 03:29:57.958 I/flutter ( 8979): 03:29:57.958 [INFO ] [pdf] FLING-POST i=4 dy_per100ms=1076.1 docY=72093.4
+12-05 03:29:57.964 I/flutter ( 8979): 03:29:57.964 [INFO ] [pdf] INT-START n=1 focal=378,492
+12-05 03:29:58.023 I/flutter ( 8979): 03:29:58.023 [INFO ] [pdf] FLING-POST i=5 dy_per100ms=419.0 docY=72512.3
+12-05 03:29:58.032 I/flutter ( 8979): 03:29:58.032 [INFO ] [pdf] INT-END n=4 v=2131,-3999 zoom=0.283
+12-05 03:29:58.033 I/flutter ( 8979): 03:29:58.033 [INFO ] [touch] TOUCH-SUM moves=4 durMs=83 frames=2 worstFrameGapMs=41 timings=0 buildSumMs=0 buildMaxMs=0 rasterSumMs=0 rasterMaxMs=0 uiFrames=2 uiAvgMs=0 uiMaxMs=0
+12-05 03:29:58.128 I/flutter ( 8979): 03:29:58.128 [INFO ] [pdf] FLING-POST i=6 dy_per100ms=1356.2 docY=73868.5
+12-05 03:29:58.132 I/flutter ( 8979): 03:29:58.132 [INFO ] [pdf] FLING-POST i=1 dy_per100ms=- docY=73868.5
+12-05 03:29:58.233 I/flutter ( 8979): 03:29:58.233 [INFO ] [pdf] FLING-POST i=2 dy_per100ms=1206.4 docY=75074.9
+12-05 03:29:58.343 I/flutter ( 8979): 03:29:58.343 [INFO ] [pdf] FLING-POST i=3 dy_per100ms=1245.4 docY=76320.4
+12-05 03:29:58.435 I/flutter ( 8979): 03:29:58.435 [INFO ] [pdf] FLING-POST i=4 dy_per100ms=769.1 docY=77089.4
+12-05 03:29:58.534 I/flutter ( 8979): 03:29:58.534 [INFO ] [pdf] FLING-POST i=5 dy_per100ms=797.8 docY=77887.2
+12-05 03:29:58.597 I/flutter ( 8979): 03:29:58.597 [INFO ] [pdf] INT-START n=1 focal=376,483
+12-05 03:29:58.641 I/flutter ( 8979): 03:29:58.641 [INFO ] [pdf] FLING-POST i=6 dy_per100ms=702.1 docY=78589.3
+12-05 03:29:58.648 I/flutter ( 8979): 03:29:58.648 [INFO ] [pdf] INT-END n=4 v=2450,-3982 zoom=0.283
+12-05 03:29:58.648 I/flutter ( 8979): 03:29:58.648 [INFO ] [touch] TOUCH-SUM moves=4 durMs=75 frames=2 worstFrameGapMs=32 timings=0 buildSumMs=0 buildMaxMs=0 rasterSumMs=0 rasterMaxMs=0 uiFrames=2 uiAvgMs=0 uiMaxMs=0
+12-05 03:29:58.747 I/flutter ( 8979): 03:29:58.747 [INFO ] [pdf] FLING-POST i=1 dy_per100ms=- docY=79935.1
+12-05 03:29:58.848 I/flutter ( 8979): 03:29:58.848 [INFO ] [pdf] FLING-POST i=2 dy_per100ms=1200.9 docY=81135.9
+12-05 03:29:58.950 I/flutter ( 8979): 03:29:58.950 [INFO ] [pdf] FLING-POST i=3 dy_per100ms=898.7 docY=82034.6
+12-05 03:29:59.049 I/flutter ( 8979): 03:29:59.049 [INFO ] [pdf] FLING-POST i=4 dy_per100ms=1105.1 docY=83139.7
+12-05 03:29:59.089 I/flutter ( 8979): 03:29:59.089 [INFO ] [pdf] INT-START n=1 focal=386,481
+12-05 03:29:59.149 I/flutter ( 8979): 03:29:59.149 [INFO ] [pdf] FLING-POST i=5 dy_per100ms=404.4 docY=83544.2
+12-05 03:29:59.165 I/flutter ( 8979): 03:29:59.165 [INFO ] [pdf] INT-END n=3 v=0,0 zoom=0.283
+12-05 03:29:59.165 I/flutter ( 8979): 03:29:59.165 [INFO ] [touch] TOUCH-SUM moves=3 durMs=74 frames=2 worstFrameGapMs=49 timings=0 buildSumMs=0 buildMaxMs=0 rasterSumMs=0 rasterMaxMs=0 uiFrames=2 uiAvgMs=0 uiMaxMs=0
+12-05 03:29:59.247 I/flutter ( 8979): 03:29:59.247 [INFO ] [pdf] FLING-POST i=6 dy_per100ms=527.9 docY=84072.1
+12-05 03:29:59.272 I/flutter ( 8979): 03:29:59.272 [INFO ] [pdf] FLING-POST i=1 dy_per100ms=- docY=84072.1
+12-05 03:29:59.363 I/flutter ( 8979): 03:29:59.363 [INFO ] [pdf] FLING-POST i=2 dy_per100ms=0.0 docY=84072.1
+12-05 03:29:59.465 I/flutter ( 8979): 03:29:59.464 [INFO ] [pdf] FLING-POST i=3 dy_per100ms=0.0 docY=84072.1
+12-05 03:29:59.576 I/flutter ( 8979): 03:29:59.576 [INFO ] [pdf] FLING-POST i=4 dy_per100ms=0.0 docY=84072.1
+12-05 03:29:59.585 I/flutter ( 8979): 03:29:59.585 [INFO ] [pdf] INT-START n=1 focal=384,476
+12-05 03:29:59.660 I/flutter ( 8979): 03:29:59.660 [INFO ] [pdf] INT-END n=4 v=1279,-3851 zoom=0.283
+12-05 03:29:59.660 I/flutter ( 8979): 03:29:59.660 [INFO ] [touch] TOUCH-SUM moves=4 durMs=58 frames=1 worstFrameGapMs=0 timings=0 buildSumMs=0 buildMaxMs=0 rasterSumMs=0 rasterMaxMs=0 uiFrames=1 uiAvgMs=0 uiMaxMs=0
+12-05 03:29:59.672 I/flutter ( 8979): 03:29:59.672 [INFO ] [pdf] FLING-POST i=5 dy_per100ms=479.8 docY=84551.9
+12-05 03:29:59.775 I/flutter ( 8979): 03:29:59.775 [INFO ] [pdf] FLING-POST i=1 dy_per100ms=- docY=85631.8
+12-05 03:29:59.777 I/flutter ( 8979): 03:29:59.777 [INFO ] [pdf] FLING-POST i=6 dy_per100ms=1079.9 docY=85631.8
+12-05 03:29:59.877 I/flutter ( 8979): 03:29:59.877 [INFO ] [pdf] FLING-POST i=2 dy_per100ms=1156.8 docY=86788.6
+12-05 03:29:59.968 I/flutter ( 8979): 03:29:59.968 [INFO ] [pdf] FLING-POST i=3 dy_per100ms=1027.8 docY=87816.5
+12-05 03:30:00.059 I/flutter ( 8979): 03:30:00.059 [INFO ] [pdf] FLING-POST i=4 dy_per100ms=891.5 docY=88707.9
+12-05 03:30:00.079 I/flutter ( 8979): 03:30:00.079 [INFO ] [pdf] INT-START n=1 focal=374,496
+12-05 03:30:00.159 I/flutter ( 8979): 03:30:00.159 [INFO ] [pdf] FLING-POST i=5 dy_per100ms=879.1 docY=89587.0
+12-05 03:30:00.181 I/flutter ( 8979): 03:30:00.181 [INFO ] [pdf] INT-END n=5 v=2152,-4891 zoom=0.283
+12-05 03:30:00.181 I/flutter ( 8979): 03:30:00.181 [INFO ] [touch] TOUCH-SUM moves=5 durMs=91 frames=3 worstFrameGapMs=43 timings=0 buildSumMs=0 buildMaxMs=0 rasterSumMs=0 rasterMaxMs=0 uiFrames=3 uiAvgMs=0 uiMaxMs=0
+12-05 03:30:00.261 I/flutter ( 8979): 03:30:00.261 [INFO ] [pdf] FLING-POST i=6 dy_per100ms=562.4 docY=90149.4
+12-05 03:30:00.284 I/flutter ( 8979): 03:30:00.284 [INFO ] [pdf] FLING-POST i=1 dy_per100ms=- docY=90694.6
+12-05 03:30:00.388 I/flutter ( 8979): 03:30:00.388 [INFO ] [pdf] FLING-POST i=2 dy_per100ms=1548.5 docY=92243.1
+12-05 03:30:00.492 I/flutter ( 8979): 03:30:00.492 [INFO ] [pdf] FLING-POST i=3 dy_per100ms=1605.2 docY=93848.2
+12-05 03:30:00.597 I/flutter ( 8979): 03:30:00.597 [INFO ] [pdf] FLING-POST i=4 dy_per100ms=1224.0 docY=95072.2
+12-05 03:30:00.646 I/flutter ( 8979): 03:30:00.646 [INFO ] [pdf] INT-START n=1 focal=366,482
+12-05 03:30:00.691 I/flutter ( 8979): 03:30:00.691 [INFO ] [pdf] FLING-POST i=5 dy_per100ms=372.3 docY=95444.5
+12-05 03:30:00.736 I/flutter ( 8979): 03:30:00.736 [INFO ] [pdf] INT-END n=4 v=2600,-4475 zoom=0.283
+12-05 03:30:00.737 I/flutter ( 8979): 03:30:00.737 [INFO ] [touch] TOUCH-SUM moves=4 durMs=91 frames=3 worstFrameGapMs=44 timings=0 buildSumMs=0 buildMaxMs=0 rasterSumMs=0 rasterMaxMs=0 uiFrames=3 uiAvgMs=0 uiMaxMs=0
+12-05 03:30:00.795 I/flutter ( 8979): 03:30:00.795 [INFO ] [pdf] FLING-POST i=6 dy_per100ms=1180.7 docY=96625.2
+12-05 03:30:00.842 I/flutter ( 8979): 03:30:00.842 [INFO ] [pdf] FLING-POST i=1 dy_per100ms=- docY=97122.5
+12-05 03:30:00.936 I/flutter ( 8979): 03:30:00.936 [INFO ] [pdf] FLING-POST i=2 dy_per100ms=1405.8 docY=98528.3
+12-05 03:30:01.043 I/flutter ( 8979): 03:30:01.043 [INFO ] [pdf] FLING-POST i=3 dy_per100ms=1444.7 docY=99972.9
+12-05 03:30:01.148 I/flutter ( 8979): 03:30:01.148 [INFO ] [pdf] FLING-POST i=4 dy_per100ms=1090.2 docY=101063.2
+12-05 03:30:01.238 I/flutter ( 8979): 03:30:01.238 [INFO ] [pdf] FLING-POST i=5 dy_per100ms=799.4 docY=101862.5
+12-05 03:30:01.323 I/flutter ( 8979): 03:30:01.323 [INFO ] [pdf] INT-START n=1 focal=370,464
+12-05 03:30:01.367 I/flutter ( 8979): 03:30:01.367 [INFO ] [pdf] FLING-POST i=6 dy_per100ms=933.2 docY=102795.7
+12-05 03:30:01.374 I/flutter ( 8979): 03:30:01.374 [INFO ] [pdf] INT-END n=3 v=2725,-3327 zoom=0.283
+12-05 03:30:01.374 I/flutter ( 8979): 03:30:01.374 [INFO ] [touch] TOUCH-SUM moves=3 durMs=75 frames=1 worstFrameGapMs=0 timings=0 buildSumMs=0 buildMaxMs=0 rasterSumMs=0 rasterMaxMs=0 uiFrames=1 uiAvgMs=0 uiMaxMs=0
+12-05 03:30:01.484 I/flutter ( 8979): 03:30:01.484 [INFO ] [pdf] FLING-POST i=1 dy_per100ms=- docY=104032.3
+12-05 03:30:01.582 I/flutter ( 8979): 03:30:01.582 [INFO ] [pdf] FLING-POST i=2 dy_per100ms=1136.1 docY=105168.4
+12-05 03:30:01.688 I/flutter ( 8979): 03:30:01.688 [INFO ] [pdf] FLING-POST i=3 dy_per100ms=834.2 docY=106002.6
+12-05 03:30:01.798 I/flutter ( 8979): 03:30:01.798 [INFO ] [pdf] FLING-POST i=4 dy_per100ms=699.1 docY=106701.6
+12-05 03:30:01.874 I/flutter ( 8979): 03:30:01.874 [INFO ] [pdf] FLING-POST i=5 dy_per100ms=493.1 docY=107194.7
+12-05 03:30:01.929 I/flutter ( 8979): 03:30:01.929 [INFO ] [pdf] INT-START n=1 focal=354,489
+12-05 03:30:01.974 I/flutter ( 8979): 03:30:01.974 [INFO ] [pdf] FLING-POST i=6 dy_per100ms=812.5 docY=108007.2
+12-05 03:30:01.982 I/flutter ( 8979): 03:30:01.982 [INFO ] [pdf] INT-END n=6 v=3046,-4818 zoom=0.283
+12-05 03:30:01.982 I/flutter ( 8979): 03:30:01.982 [INFO ] [touch] TOUCH-SUM moves=6 durMs=84 frames=1 worstFrameGapMs=0 timings=0 buildSumMs=0 buildMaxMs=0 rasterSumMs=0 rasterMaxMs=0 uiFrames=1 uiAvgMs=0 uiMaxMs=0
+12-05 03:30:02.081 I/flutter ( 8979): 03:30:02.081 [INFO ] [pdf] FLING-POST i=1 dy_per100ms=- docY=109491.2
+12-05 03:30:02.181 I/flutter ( 8979): 03:30:02.181 [INFO ] [pdf] FLING-POST i=2 dy_per100ms=1483.2 docY=110974.4
+12-05 03:30:03.288 I/flutter ( 8979): 03:30:02.299 [INFO ] [pdf] FLING-POST i=3 dy_per100ms=1562.0 docY=112536.4
+12-05 03:30:03.288 I/flutter ( 8979): 03:30:02.398 [INFO ] [pdf] FLING-POST i=4 dy_per100ms=1165.0 docY=113701.4
+12-05 03:30:03.288 I/flutter ( 8979): 03:30:02.483 [INFO ] [pdf] FLING-POST i=5 dy_per100ms=709.4 docY=114410.9
+12-05 03:30:03.288 I/flutter ( 8979): 03:30:02.596 [INFO ] [pdf] FLING-POST i=6 dy_per100ms=1225.7 docY=115636.6
+12-05 03:30:03.288 I/flutter ( 8979): 03:30:02.703 [INFO ] [pdf] INT-START n=1 focal=330,490
+12-05 03:30:03.288 I/flutter ( 8979): 03:30:02.788 [INFO ] [pdf] INT-END n=5 v=2455,-3878 zoom=0.283
+12-05 03:30:03.288 I/flutter ( 8979): 03:30:02.789 [INFO ] [touch] TOUCH-SUM moves=5 durMs=91 frames=3 worstFrameGapMs=53 timings=0 buildSumMs=0 buildMaxMs=0 rasterSumMs=0 rasterMaxMs=0 uiFrames=3 uiAvgMs=0 uiMaxMs=0
+12-05 03:30:03.288 I/flutter ( 8979): 03:30:02.898 [INFO ] [pdf] FLING-POST i=1 dy_per100ms=- docY=117983.9
+12-05 03:30:03.288 I/flutter ( 8979): 03:30:03.012 [INFO ] [pdf] FLING-POST i=2 dy_per100ms=1380.3 docY=119364.3
+12-05 03:30:03.288 I/flutter ( 8979): 03:30:03.109 [INFO ] [pdf] FLING-POST i=3 dy_per100ms=1036.7 docY=120401.0
+12-05 03:30:03.288 I/flutter ( 8979): 03:30:03.208 [INFO ] [pdf] FLING-POST i=4 dy_per100ms=900.0 docY=121301.0
+12-05 03:30:03.288 I/flutter ( 8979): 03:30:03.288 [INFO ] [pdf] FLING-POST i=5 dy_per100ms=646.9 docY=121947.9
+12-05 03:30:03.400 I/flutter ( 8979): 03:30:03.400 [INFO ] [pdf] FLING-POST i=6 dy_per100ms=758.6 docY=122706.5
+12-05 03:30:03.404 I/flutter ( 8979): 03:30:03.404 [INFO ] [pdf] INT-START n=1 focal=338,482
+12-05 03:30:04.508 I/flutter ( 8979): 03:30:03.508 [INFO ] [pdf] INT-END n=4 v=2294,-2925 zoom=0.283
+12-05 03:30:04.508 I/flutter ( 8979): 03:30:03.508 [INFO ] [touch] TOUCH-SUM moves=4 durMs=83 frames=3 worstFrameGapMs=55 timings=0 buildSumMs=0 buildMaxMs=0 rasterSumMs=0 rasterMaxMs=0 uiFrames=3 uiAvgMs=0 uiMaxMs=0
+12-05 03:30:04.508 I/flutter ( 8979): 03:30:03.608 [INFO ] [pdf] FLING-POST i=1 dy_per100ms=- docY=124051.8
+12-05 03:30:04.508 I/flutter ( 8979): 03:30:03.718 [INFO ] [pdf] FLING-POST i=2 dy_per100ms=1005.4 docY=125057.2
+12-05 03:30:04.508 I/flutter ( 8979): 03:30:03.809 [INFO ] [pdf] FLING-POST i=3 dy_per100ms=726.5 docY=125783.7
+12-05 03:30:04.508 I/flutter ( 8979): 03:30:03.912 [INFO ] [pdf] FLING-POST i=4 dy_per100ms=602.7 docY=126386.4
+12-05 03:30:04.508 I/flutter ( 8979): 03:30:04.012 [INFO ] [pdf] FLING-POST i=5 dy_per100ms=481.1 docY=126867.5
+12-05 03:30:04.508 I/flutter ( 8979): 03:30:04.080 [INFO ] [pdf] INT-START n=1 focal=346,486
+12-05 03:30:04.508 I/flutter ( 8979): 03:30:04.108 [INFO ] [pdf] FLING-POST i=6 dy_per100ms=263.8 docY=127131.2
+12-05 03:30:04.508 I/flutter ( 8979): 03:30:04.213 [INFO ] [pdf] INT-END n=5 v=2012,-4167 zoom=0.283
+12-05 03:30:04.508 I/flutter ( 8979): 03:30:04.213 [INFO ] [touch] TOUCH-SUM moves=5 durMs=108 frames=3 worstFrameGapMs=71 timings=0 buildSumMs=0 buildMaxMs=0 rasterSumMs=0 rasterMaxMs=0 uiFrames=3 uiAvgMs=0 uiMaxMs=0
+12-05 03:30:04.508 I/flutter ( 8979): 03:30:04.312 [INFO ] [pdf] FLING-POST i=1 dy_per100ms=- docY=128740.8
+12-05 03:30:04.508 I/flutter ( 8979): 03:30:04.418 [INFO ] [pdf] FLING-POST i=2 dy_per100ms=1300.3 docY=130041.2
+12-05 03:30:04.514 I/flutter ( 8979): 03:30:04.513 [INFO ] [pdf] FLING-POST i=3 dy_per100ms=1143.9 docY=131185.1
+12-05 03:30:04.612 I/flutter ( 8979): 03:30:04.612 [INFO ] [pdf] FLING-POST i=4 dy_per100ms=1015.3 docY=132200.4
+12-05 03:30:04.712 I/flutter ( 8979): 03:30:04.712 [INFO ] [pdf] FLING-POST i=5 dy_per100ms=879.4 docY=133079.8
+12-05 03:30:05.748 I/flutter ( 8979): 03:30:04.818 [INFO ] [pdf] FLING-POST i=6 dy_per100ms=630.5 docY=133710.3
+12-05 03:30:05.748 I/flutter ( 8979): 03:30:04.824 [INFO ] [pdf] INT-START n=1 focal=337,479
+12-05 03:30:05.748 I/flutter ( 8979): 03:30:04.883 [INFO ] [pdf] INT-END n=4 v=2962,-3259 zoom=0.283
+12-05 03:30:05.748 I/flutter ( 8979): 03:30:04.883 [INFO ] [touch] TOUCH-SUM moves=4 durMs=108 frames=2 worstFrameGapMs=28 timings=0 buildSumMs=0 buildMaxMs=0 rasterSumMs=0 rasterMaxMs=0 uiFrames=2 uiAvgMs=0 uiMaxMs=0
+12-05 03:30:05.748 I/flutter ( 8979): 03:30:04.992 [INFO ] [pdf] FLING-POST i=1 dy_per100ms=- docY=135509.9
+12-05 03:30:05.748 I/flutter ( 8979): 03:30:05.095 [INFO ] [pdf] FLING-POST i=2 dy_per100ms=794.1 docY=136304.0
+12-05 03:30:05.748 I/flutter ( 8979): 03:30:05.192 [INFO ] [pdf] FLING-POST i=3 dy_per100ms=963.1 docY=137267.1
+12-05 03:30:05.748 I/flutter ( 8979): 03:30:05.296 [INFO ] [pdf] FLING-POST i=4 dy_per100ms=678.1 docY=137945.2
+12-05 03:30:05.748 I/flutter ( 8979): 03:30:05.383 [INFO ] [pdf] FLING-POST i=5 dy_per100ms=476.3 docY=138421.5
+12-05 03:30:05.748 I/flutter ( 8979): 03:30:05.453 [INFO ] [pdf] INT-START n=1 focal=344,469
+12-05 03:30:05.748 I/flutter ( 8979): 03:30:05.497 [INFO ] [pdf] FLING-POST i=6 dy_per100ms=325.8 docY=138747.3
+12-05 03:30:05.748 I/flutter ( 8979): 03:30:05.537 [INFO ] [pdf] INT-END n=3 v=2167,-3159 zoom=0.283
+12-05 03:30:05.748 I/flutter ( 8979): 03:30:05.537 [INFO ] [touch] TOUCH-SUM moves=3 durMs=83 frames=2 worstFrameGapMs=29 timings=0 buildSumMs=0 buildMaxMs=0 rasterSumMs=0 rasterMaxMs=0 uiFrames=2 uiAvgMs=0 uiMaxMs=0
+12-05 03:30:05.748 I/flutter ( 8979): 03:30:05.639 [INFO ] [pdf] FLING-POST i=1 dy_per100ms=- docY=140088.4
+12-05 03:30:05.748 I/flutter ( 8979): 03:30:05.747 [INFO ] [pdf] FLING-POST i=2 dy_per100ms=1097.0 docY=141185.4
+12-05 03:30:05.842 I/flutter ( 8979): 03:30:05.842 [INFO ] [pdf] FLING-POST i=3 dy_per100ms=801.9 docY=141987.4
+12-05 03:30:06.932 I/flutter ( 8979): 03:30:05.936 [INFO ] [pdf] FLING-POST i=4 dy_per100ms=568.7 docY=142556.1
+12-05 03:30:06.932 I/flutter ( 8979): 03:30:06.046 [INFO ] [pdf] FLING-POST i=5 dy_per100ms=573.7 docY=143129.7
+12-05 03:30:06.932 I/flutter ( 8979): 03:30:06.137 [INFO ] [pdf] FLING-POST i=6 dy_per100ms=520.9 docY=143650.7
+12-05 03:30:06.932 I/flutter ( 8979): 03:30:06.196 [INFO ] [pdf] INT-START n=1 focal=346,484
+12-05 03:30:06.932 I/flutter ( 8979): 03:30:06.283 [INFO ] [pdf] INT-END n=6 v=2360,-3837 zoom=0.283
+12-05 03:30:06.932 I/flutter ( 8979): 03:30:06.283 [INFO ] [touch] TOUCH-SUM moves=6 durMs=83 frames=3 worstFrameGapMs=41 timings=0 buildSumMs=0 buildMaxMs=0 rasterSumMs=0 rasterMaxMs=0 uiFrames=3 uiAvgMs=0 uiMaxMs=0
+12-05 03:30:06.932 I/flutter ( 8979): 03:30:06.405 [INFO ] [pdf] FLING-POST i=1 dy_per100ms=- docY=145466.3
+12-05 03:30:06.932 I/flutter ( 8979): 03:30:06.493 [INFO ] [pdf] FLING-POST i=2 dy_per100ms=1152.0 docY=146618.3
+12-05 03:30:06.932 I/flutter ( 8979): 03:30:06.598 [INFO ] [pdf] FLING-POST i=3 dy_per100ms=1023.2 docY=147641.4
+12-05 03:30:06.932 I/flutter ( 8979): 03:30:06.688 [INFO ] [pdf] FLING-POST i=4 dy_per100ms=886.9 docY=148528.4
+12-05 03:30:06.932 I/flutter ( 8979): 03:30:06.787 [INFO ] [pdf] FLING-POST i=5 dy_per100ms=749.1 docY=149277.5
+12-05 03:30:06.932 I/flutter ( 8979): 03:30:06.883 [INFO ] [pdf] FLING-POST i=6 dy_per100ms=533.2 docY=149810.7
+12-05 03:30:06.935 I/flutter ( 8979): 03:30:06.935 [INFO ] [pdf] INT-START n=1 focal=338,478
+12-05 03:30:07.032 I/flutter ( 8979): 03:30:07.032 [INFO ] [pdf] INT-END n=6 v=2158,-4167 zoom=0.283
+12-05 03:30:07.033 I/flutter ( 8979): 03:30:07.033 [INFO ] [touch] TOUCH-SUM moves=6 durMs=108 frames=3 worstFrameGapMs=46 timings=0 buildSumMs=0 buildMaxMs=0 rasterSumMs=0 rasterMaxMs=0 uiFrames=3 uiAvgMs=0 uiMaxMs=0
+12-05 03:30:08.054 I/flutter ( 8979): 03:30:07.141 [INFO ] [pdf] FLING-POST i=1 dy_per100ms=- docY=151948.5
+12-05 03:30:08.054 I/flutter ( 8979): 03:30:07.242 [INFO ] [pdf] FLING-POST i=2 dy_per100ms=1068.8 docY=153017.3
+12-05 03:30:08.054 I/flutter ( 8979): 03:30:07.345 [INFO ] [pdf] FLING-POST i=3 dy_per100ms=1326.4 docY=154343.7
+12-05 03:30:08.054 I/flutter ( 8979): 03:30:07.433 [INFO ] [pdf] FLING-POST i=4 dy_per100ms=991.9 docY=155335.5
+12-05 03:30:08.054 I/flutter ( 8979): 03:30:07.537 [INFO ] [pdf] FLING-POST i=5 dy_per100ms=848.9 docY=156184.4
+12-05 03:30:08.054 I/flutter ( 8979): 03:30:07.545 [INFO ] [pdf] INT-START n=1 focal=343,475
+12-05 03:30:08.054 I/flutter ( 8979): 03:30:07.642 [INFO ] [pdf] FLING-POST i=6 dy_per100ms=403.4 docY=156587.8
+12-05 03:30:08.054 I/flutter ( 8979): 03:30:07.655 [INFO ] [pdf] INT-END n=4 v=2642,-3715 zoom=0.283
+12-05 03:30:08.054 I/flutter ( 8979): 03:30:07.655 [INFO ] [touch] TOUCH-SUM moves=4 durMs=108 frames=3 worstFrameGapMs=51 timings=0 buildSumMs=0 buildMaxMs=0 rasterSumMs=0 rasterMaxMs=0 uiFrames=3 uiAvgMs=0 uiMaxMs=0
+12-05 03:30:08.054 I/flutter ( 8979): 03:30:07.766 [INFO ] [pdf] FLING-POST i=1 dy_per100ms=- docY=158117.3
+12-05 03:30:08.054 I/flutter ( 8979): 03:30:07.857 [INFO ] [pdf] FLING-POST i=2 dy_per100ms=922.0 docY=159039.3
+12-05 03:30:08.054 I/flutter ( 8979): 03:30:07.961 [INFO ] [pdf] FLING-POST i=3 dy_per100ms=983.2 docY=160022.4
+12-05 03:30:08.055 I/flutter ( 8979): 03:30:08.055 [INFO ] [pdf] FLING-POST i=4 dy_per100ms=848.5 docY=160870.9
+12-05 03:30:09.172 I/flutter ( 8979): 03:30:08.170 [INFO ] [pdf] FLING-POST i=5 dy_per100ms=822.6 docY=161693.5
+12-05 03:30:09.172 I/flutter ( 8979): 03:30:08.268 [INFO ] [pdf] FLING-POST i=6 dy_per100ms=576.6 docY=162270.2
+12-05 03:30:09.172 I/flutter ( 8979): 03:30:08.402 [INFO ] [pdf] INT-START n=1 focal=418,299
+12-05 03:30:09.174 I/flutter ( 8979): 03:30:08.807 [INFO ] [pdf] INT-END n=13 v=0,0 zoom=0.283
+12-05 03:30:09.174 I/flutter ( 8979): 03:30:08.807 [INFO ] [touch] TOUCH-SUM moves=13 durMs=399 frames=8 worstFrameGapMs=107 timings=36 buildSumMs=401 buildMaxMs=20 rasterSumMs=122 rasterMaxMs=5 uiFrames=8 uiAvgMs=0 uiMaxMs=0
+12-05 03:30:09.174 I/flutter ( 8979): 03:30:08.904 [INFO ] [pdf] FLING-POST i=1 dy_per100ms=- docY=162769.5
+12-05 03:30:09.174 I/flutter ( 8979): 03:30:09.004 [INFO ] [pdf] FLING-POST i=2 dy_per100ms=0.0 docY=162769.5
+12-05 03:30:09.174 I/flutter ( 8979): 03:30:09.104 [INFO ] [pdf] FLING-POST i=3 dy_per100ms=0.0 docY=162769.5
+12-05 03:30:09.204 I/flutter ( 8979): 03:30:09.204 [INFO ] [pdf] FLING-POST i=4 dy_per100ms=0.0 docY=162769.5
+12-05 03:30:09.304 I/flutter ( 8979): 03:30:09.304 [INFO ] [pdf] FLING-POST i=5 dy_per100ms=0.0 docY=162769.5
+12-05 03:30:09.404 I/flutter ( 8979): 03:30:09.404 [INFO ] [pdf] FLING-POST i=6 dy_per100ms=0.0 docY=162769.5
+12-05 07:57:05.558 I/flutter (27740): 07:57:05.558 [INFO ] [touch] TOUCH-SUM moves=0 durMs=58 frames=0 worstFrameGapMs=0 timings=0 buildSumMs=0 buildMaxMs=0 rasterSumMs=0 rasterMaxMs=0 uiFrames=0 uiAvgMs=-1 uiMaxMs=0
+12-05 07:57:06.564 I/flutter (27740): 07:57:06.564 [INFO ] [touch] TOUCH-SUM moves=0 durMs=74 frames=4 worstFrameGapMs=17 timings=0 buildSumMs=0 buildMaxMs=0 rasterSumMs=0 rasterMaxMs=0 uiFrames=4 uiAvgMs=0 uiMaxMs=0
+12-05 07:57:07.303 I/flutter (27740): 07:57:07.303 [INFO ] [pdf] INT-START n=1 focal=291,390
+12-05 07:57:07.533 I/flutter (27740): 07:57:07.533 [INFO ] [pdf] INT-END n=27 v=411,-86 zoom=0.999
+12-05 07:57:07.533 I/flutter (27740): 07:57:07.533 [INFO ] [touch] TOUCH-SUM moves=61 durMs=340 frames=15 worstFrameGapMs=101 timings=0 buildSumMs=0 buildMaxMs=0 rasterSumMs=0 rasterMaxMs=0 uiFrames=15 uiAvgMs=0 uiMaxMs=0
+12-05 07:57:07.535 I/flutter (27740): 07:57:07.535 [INFO ] [touch] TOUCH-SUM moves=61 durMs=-1 frames=15 worstFrameGapMs=101 timings=0 buildSumMs=0 buildMaxMs=0 rasterSumMs=0 rasterMaxMs=0 uiFrames=15 uiAvgMs=0 uiMaxMs=0
+12-05 07:57:07.639 I/flutter (27740): 07:57:07.639 [INFO ] [pdf] FLING-POST i=1 dy_per100ms=- docY=162919.1
+12-05 07:57:07.733 I/flutter (27740): 07:57:07.733 [INFO ] [pdf] FLING-POST i=2 dy_per100ms=0.0 docY=162919.1
+12-05 07:57:07.832 I/flutter (27740): 07:57:07.832 [INFO ] [pdf] FLING-POST i=3 dy_per100ms=0.0 docY=162919.1
+12-05 07:57:07.934 I/flutter (27740): 07:57:07.934 [INFO ] [pdf] FLING-POST i=4 dy_per100ms=0.0 docY=162919.1
+12-05 07:57:08.033 I/flutter (27740): 07:57:08.033 [INFO ] [pdf] FLING-POST i=5 dy_per100ms=0.0 docY=162919.1
+12-05 07:57:08.066 I/flutter (27740): 07:57:08.066 [INFO ] [pdf] INT-START n=2 focal=478,416
+12-05 07:57:08.133 I/flutter (27740): 07:57:08.133 [INFO ] [pdf] FLING-POST i=6 dy_per100ms=-88.5 docY=162830.6
+12-05 07:57:08.421 I/flutter (27740): 07:57:08.421 [INFO ] [pdf] INT-END n=47 v=0,0 zoom=0.586
+12-05 07:57:08.422 I/flutter (27740): 07:57:08.422 [INFO ] [touch] TOUCH-SUM moves=57 durMs=481 frames=12 worstFrameGapMs=132 timings=0 buildSumMs=0 buildMaxMs=0 rasterSumMs=0 rasterMaxMs=0 uiFrames=12 uiAvgMs=0 uiMaxMs=0
+12-05 07:57:08.446 I/flutter (27740): 07:57:08.446 [INFO ] [touch] TOUCH-SUM moves=57 durMs=-1 frames=12 worstFrameGapMs=132 timings=0 buildSumMs=0 buildMaxMs=0 rasterSumMs=0 rasterMaxMs=0 uiFrames=12 uiAvgMs=0 uiMaxMs=0
+12-05 07:57:08.520 I/flutter (27740): 07:57:08.520 [INFO ] [pdf] FLING-POST i=1 dy_per100ms=- docY=162631.4
+12-05 07:57:08.636 I/flutter (27740): 07:57:08.636 [INFO ] [pdf] FLING-POST i=2 dy_per100ms=0.0 docY=162631.4
+12-05 07:57:08.720 I/flutter (27740): 07:57:08.720 [INFO ] [pdf] FLING-POST i=3 dy_per100ms=0.0 docY=162631.4
+12-05 07:57:08.822 I/flutter (27740): 07:57:08.821 [INFO ] [pdf] FLING-POST i=4 dy_per100ms=0.0 docY=162631.4
+12-05 07:57:08.869 I/flutter (27740): 07:57:08.869 [INFO ] [pdf] INT-START n=1 focal=619,510
+12-05 07:57:08.937 I/flutter (27740): 07:57:08.937 [INFO ] [pdf] FLING-POST i=5 dy_per100ms=63.5 docY=162694.9
+12-05 07:57:08.988 I/flutter (27740): 07:57:08.988 [INFO ] [pdf] INT-END n=7 v=4111,-4193 zoom=0.586
+12-05 07:57:08.988 I/flutter (27740): 07:57:08.988 [INFO ] [touch] TOUCH-SUM moves=7 durMs=115 frames=3 worstFrameGapMs=43 timings=0 buildSumMs=0 buildMaxMs=0 rasterSumMs=0 rasterMaxMs=0 uiFrames=3 uiAvgMs=0 uiMaxMs=0
+12-05 07:57:09.024 I/flutter (27740): 07:57:09.024 [INFO ] [pdf] FLING-POST i=6 dy_per100ms=440.8 docY=163135.8
+12-05 07:57:09.090 I/flutter (27740): 07:57:09.090 [INFO ] [pdf] FLING-POST i=1 dy_per100ms=- docY=163591.3
+12-05 07:57:09.192 I/flutter (27740): 07:57:09.192 [INFO ] [pdf] FLING-POST i=2 dy_per100ms=613.9 docY=164205.2
+12-05 07:57:09.296 I/flutter (27740): 07:57:09.296 [INFO ] [pdf] FLING-POST i=3 dy_per100ms=550.4 docY=164755.6
+12-05 07:57:09.410 I/flutter (27740): 07:57:09.410 [INFO ] [pdf] FLING-POST i=4 dy_per100ms=482.7 docY=165238.3
+12-05 07:57:09.416 I/flutter (27740): 07:57:09.416 [INFO ] [pdf] INT-START n=1 focal=589,536
+12-05 07:57:09.497 I/flutter (27740): 07:57:09.497 [INFO ] [pdf] FLING-POST i=5 dy_per100ms=470.7 docY=165709.0
+12-05 07:57:09.503 I/flutter (27740): 07:57:09.503 [INFO ] [pdf] INT-END n=8 v=4924,-2565 zoom=0.586
+12-05 07:57:09.503 I/flutter (27740): 07:57:09.503 [INFO ] [touch] TOUCH-SUM moves=8 durMs=98 frames=3 worstFrameGapMs=36 timings=0 buildSumMs=0 buildMaxMs=0 rasterSumMs=0 rasterMaxMs=0 uiFrames=3 uiAvgMs=0 uiMaxMs=0
+12-05 07:57:09.606 I/flutter (27740): 07:57:09.606 [INFO ] [pdf] FLING-POST i=6 dy_per100ms=305.8 docY=166014.8
+12-05 07:57:09.608 I/flutter (27740): 07:57:09.608 [INFO ] [pdf] FLING-POST i=1 dy_per100ms=- docY=166014.8
+12-05 07:57:09.709 I/flutter (27740): 07:57:09.709 [INFO ] [pdf] FLING-POST i=2 dy_per100ms=417.2 docY=166432.0
+12-05 07:57:09.809 I/flutter (27740): 07:57:09.809 [INFO ] [pdf] FLING-POST i=3 dy_per100ms=294.8 docY=166726.8
+12-05 07:57:09.913 I/flutter (27740): 07:57:09.913 [INFO ] [pdf] FLING-POST i=4 dy_per100ms=238.0 docY=166964.8
+12-05 07:57:09.939 I/flutter (27740): 07:57:09.939 [INFO ] [pdf] INT-START n=1 focal=564,535
+12-05 07:57:10.011 I/flutter (27740): 07:57:10.011 [INFO ] [pdf] FLING-POST i=5 dy_per100ms=311.9 docY=167276.6
+12-05 07:57:10.015 I/flutter (27740): 07:57:10.015 [INFO ] [pdf] INT-END n=5 v=4792,-6406 zoom=0.586
+12-05 07:57:10.015 I/flutter (27740): 07:57:10.015 [INFO ] [touch] TOUCH-SUM moves=5 durMs=75 frames=3 worstFrameGapMs=32 timings=0 buildSumMs=0 buildMaxMs=0 rasterSumMs=0 rasterMaxMs=0 uiFrames=3 uiAvgMs=0 uiMaxMs=0
+12-05 07:57:10.104 I/flutter (27740): 07:57:10.104 [INFO ] [pdf] FLING-POST i=6 dy_per100ms=857.8 docY=168134.4
+12-05 07:57:10.130 I/flutter (27740): 07:57:10.130 [INFO ] [pdf] FLING-POST i=1 dy_per100ms=- docY=168473.2
+12-05 07:57:10.222 I/flutter (27740): 07:57:10.222 [INFO ] [pdf] FLING-POST i=2 dy_per100ms=813.1 docY=169286.2
+12-05 07:57:10.323 I/flutter (27740): 07:57:10.323 [INFO ] [pdf] FLING-POST i=3 dy_per100ms=1053.4 docY=170339.6
+12-05 07:57:10.417 I/flutter (27740): 07:57:10.417 [INFO ] [pdf] FLING-POST i=4 dy_per100ms=547.3 docY=170886.9
+12-05 07:57:10.509 I/flutter (27740): 07:57:10.509 [INFO ] [pdf] INT-START n=1 focal=586,519
+12-05 07:57:10.515 I/flutter (27740): 07:57:10.515 [INFO ] [pdf] FLING-POST i=5 dy_per100ms=881.8 docY=171768.7
+12-05 07:57:10.597 I/flutter (27740): 07:57:10.597 [INFO ] [pdf] INT-END n=6 v=5526,-5122 zoom=0.586
+12-05 07:57:10.597 I/flutter (27740): 07:57:10.597 [INFO ] [touch] TOUCH-SUM moves=6 durMs=82 frames=3 worstFrameGapMs=39 timings=0 buildSumMs=0 buildMaxMs=0 rasterSumMs=0 rasterMaxMs=0 uiFrames=3 uiAvgMs=0 uiMaxMs=0
+12-05 07:57:10.617 I/flutter (27740): 07:57:10.617 [INFO ] [pdf] FLING-POST i=6 dy_per100ms=430.4 docY=172199.0
+12-05 07:57:10.698 I/flutter (27740): 07:57:10.698 [INFO ] [pdf] FLING-POST i=1 dy_per100ms=- docY=172898.4
+12-05 07:57:10.806 I/flutter (27740): 07:57:10.806 [INFO ] [pdf] FLING-POST i=2 dy_per100ms=889.5 docY=173787.9
+12-05 07:57:10.909 I/flutter (27740): 07:57:10.909 [INFO ] [pdf] FLING-POST i=3 dy_per100ms=686.7 docY=174474.6
+12-05 07:57:10.993 I/flutter (27740): 07:57:10.993 [INFO ] [pdf] INT-START n=1 focal=594,461
+12-05 07:57:11.005 I/flutter (27740): 07:57:11.005 [INFO ] [pdf] FLING-POST i=4 dy_per100ms=451.2 docY=174925.9
+12-05 07:57:11.064 I/flutter (27740): 07:57:11.064 [INFO ] [pdf] INT-END n=4 v=4755,-3065 zoom=0.586
+12-05 07:57:11.065 I/flutter (27740): 07:57:11.065 [INFO ] [touch] TOUCH-SUM moves=4 durMs=74 frames=3 worstFrameGapMs=31 timings=0 buildSumMs=0 buildMaxMs=0 rasterSumMs=0 rasterMaxMs=0 uiFrames=3 uiAvgMs=0 uiMaxMs=0
+12-05 07:57:11.107 I/flutter (27740): 07:57:11.106 [INFO ] [pdf] FLING-POST i=5 dy_per100ms=397.1 docY=175323.0
+12-05 07:57:11.168 I/flutter (27740): 07:57:11.168 [INFO ] [pdf] FLING-POST i=1 dy_per100ms=- docY=175651.4
+12-05 07:57:11.202 I/flutter (27740): 07:57:11.202 [INFO ] [pdf] FLING-POST i=6 dy_per100ms=479.2 docY=175802.1
+12-05 07:57:11.271 I/flutter (27740): 07:57:11.271 [INFO ] [pdf] FLING-POST i=2 dy_per100ms=431.2 docY=176082.5
+12-05 07:57:11.370 I/flutter (27740): 07:57:11.370 [INFO ] [pdf] FLING-POST i=3 dy_per100ms=372.4 docY=176454.9
+12-05 07:57:11.468 I/flutter (27740): 07:57:11.468 [INFO ] [pdf] FLING-POST i=4 dy_per100ms=311.6 docY=176766.5
+12-05 07:57:11.511 I/flutter (27740): 07:57:11.511 [INFO ] [pdf] INT-START n=1 focal=598,560
+12-05 07:57:11.564 I/flutter (27740): 07:57:11.564 [INFO ] [pdf] FLING-POST i=5 dy_per100ms=324.5 docY=177091.0
+12-05 07:57:11.598 I/flutter (27740): 07:57:11.598 [INFO ] [pdf] INT-END n=6 v=5073,-6186 zoom=0.586
+12-05 07:57:11.598 I/flutter (27740): 07:57:11.598 [INFO ] [touch] TOUCH-SUM moves=6 durMs=99 frames=3 worstFrameGapMs=46 timings=0 buildSumMs=0 buildMaxMs=0 rasterSumMs=0 rasterMaxMs=0 uiFrames=3 uiAvgMs=0 uiMaxMs=0
+12-05 07:57:11.673 I/flutter (27740): 07:57:11.673 [INFO ] [pdf] FLING-POST i=6 dy_per100ms=675.9 docY=177766.9
+12-05 07:57:11.706 I/flutter (27740): 07:57:11.706 [INFO ] [pdf] FLING-POST i=1 dy_per100ms=- docY=178107.8
+12-05 07:57:11.813 I/flutter (27740): 07:57:11.812 [INFO ] [pdf] FLING-POST i=2 dy_per100ms=940.0 docY=179047.8
+12-05 07:57:11.906 I/flutter (27740): 07:57:11.906 [INFO ] [pdf] FLING-POST i=3 dy_per100ms=871.2 docY=179919.0
+12-05 07:57:12.007 I/flutter (27740): 07:57:12.007 [INFO ] [pdf] FLING-POST i=4 dy_per100ms=794.3 docY=180713.3
+12-05 07:57:12.041 I/flutter (27740): 07:57:12.041 [INFO ] [pdf] INT-START n=1 focal=587,538
+12-05 07:57:12.096 I/flutter (27740): 07:57:12.096 [INFO ] [pdf] FLING-POST i=5 dy_per100ms=483.3 docY=181196.6
+12-05 07:57:12.153 I/flutter (27740): 07:57:12.153 [INFO ] [pdf] INT-END n=5 v=4121,-6857 zoom=0.586
+12-05 07:57:12.153 I/flutter (27740): 07:57:12.153 [INFO ] [touch] TOUCH-SUM moves=5 durMs=83 frames=3 worstFrameGapMs=51 timings=0 buildSumMs=0 buildMaxMs=0 rasterSumMs=0 rasterMaxMs=0 uiFrames=3 uiAvgMs=0 uiMaxMs=0
+12-05 07:57:12.207 I/flutter (27740): 07:57:12.207 [INFO ] [pdf] FLING-POST i=6 dy_per100ms=570.4 docY=181767.0
+12-05 07:57:12.249 I/flutter (27740): 07:57:12.249 [INFO ] [pdf] FLING-POST i=1 dy_per100ms=- docY=182328.3
+12-05 07:57:12.349 I/flutter (27740): 07:57:12.349 [INFO ] [pdf] FLING-POST i=2 dy_per100ms=886.1 docY=183214.4
+12-05 07:57:12.449 I/flutter (27740): 07:57:12.449 [INFO ] [pdf] FLING-POST i=3 dy_per100ms=983.7 docY=184198.1
+12-05 07:57:12.561 I/flutter (27740): 07:57:12.561 [INFO ] [pdf] FLING-POST i=4 dy_per100ms=1062.0 docY=185260.1
+12-05 07:57:12.650 I/flutter (27740): 07:57:12.650 [INFO ] [pdf] FLING-POST i=5 dy_per100ms=688.8 docY=185949.0
+12-05 07:57:12.750 I/flutter (27740): 07:57:12.750 [INFO ] [pdf] FLING-POST i=6 dy_per100ms=875.2 docY=186824.2

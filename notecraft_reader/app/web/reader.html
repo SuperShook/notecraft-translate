@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Notecraft Reader</title>
+<style>
+  html, body {
+    margin: 0; padding: 0; height: 100%; overflow: hidden;
+    background: #FFFDF8; color: #1C1917;
+    /* 显式声明浅色，否则 Edge 的自动深色会把整页（含书页）反相 */
+    color-scheme: light;
+    font-family: system-ui, "Segoe UI", "Microsoft YaHei UI", sans-serif;
+  }
+
+  /* 窗格容器：拆分视图时放两个互不相干的阅读位置。
+     左右拆分用默认的 row，上下拆分由 .is-column 切成列（宿主按视图下发）。 */
+  #panes { position: absolute; inset: 0; display: flex; }
+  #panes.is-column { flex-direction: column; }
+  #panes > .pane { flex: 1 1 0; min-width: 0; min-height: 0; position: relative; }
+
+  /* 三层容器只为「撑满窗格 + 可滚动」，**不参与缩放**。
+     缩放（「缩放页面大小」而不是「改字号」）在 Flutter 侧做一层 Transform.scale：
+     foliate 的 paginator 会反复把 #container 平移回「当前页贴住宿主左上角」，
+     在这里再叠 transform / CSS zoom 都会和它抢坐标系，表现为「放大后一片空白」。
+     详见 reader-bridge.js 里 applyZoom 上方的注释与 design/DECISIONS-engine-v2.md。 */
+  #panes .viewport { position: absolute; inset: 0; overflow: auto; }
+  #panes .spacer { position: relative; }
+  #panes .zoomer { position: absolute; top: 0; left: 0; }
+
+  foliate-view { display: block; width: 100%; height: 100%; }
+
+  /* 滚动条只留宿主那一条：右缘的进度条由 Flutter 舞台层画，网页自己再冒一条
+     就是「两个滚动条」。这里只隐藏滚动条本身，**不动 overflow** —— 改成
+     overflow:hidden 会直接毁掉连续滚动视图（singleScroll / spreadScroll）与
+     pdf 侧的滚动能力（见上面 #panes .viewport 的 overflow:auto）。
+     foliate 的滚动容器在 shadow root 里，light DOM 样式进不去，那一半在
+     reader-bridge.js 的 applyScrollbarHide 里注入。 */
+  ::-webkit-scrollbar { width: 0; height: 0; display: none; }
+  html, body { scrollbar-width: none; -ms-overflow-style: none; }
+  #panes .viewport { scrollbar-width: none; -ms-overflow-style: none; }
+  foliate-view { scrollbar-width: none; -ms-overflow-style: none; }
+
+  /* foliate 的 paginator 把「纸」画在这个导出部件上 —— 它横跨整个宿主（grid 1/-1），
+     所以给了颜色才是满幅的纸；文书本体只按内容高度排版，只染文书就会看到一条悬空的纸带。 */
+  foliate-view::part(filter) { background: var(--nc-paper, #F5F0E8); }
+
+  /* 两个窗格之间的一条缝，省得两页糊在一起。缝的方向跟着主轴走：
+     并排时是竖线（画在第二格的左边），上下叠时是横线（画在第二格的上边）。 */
+  #panes:not(.is-column) > .pane + .pane { box-shadow: inset 1px 0 0 rgba(0,0,0,.14); }
+  #panes.is-column > .pane + .pane { box-shadow: inset 0 1px 0 rgba(0,0,0,.14); }
+
+  #boot {
+    position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+    font-size: 13px; opacity: .7; pointer-events: none; z-index: 5;
+  }
+  #boot.hide { display: none; }
+</style>
+<script>
+  // foliate 的 paginator 用 attachShadow({mode:'closed'})，外面拿不到它的 shadowRoot，
+  // 也就补不了它的一条样式（它的网格中间行取「内容高度」而不是撑满容器，短章节会把页高
+  // 锁死成内容高度、长章节又会被排成比窗口还高的一页）。这里把 mode 改成 open，
+  // 只是让样式进得去，不改它的任何行为。
+  const __attachShadow = Element.prototype.attachShadow
+  Element.prototype.attachShadow = function (init) {
+    return __attachShadow.call(this, Object.assign({}, init, { mode: 'open' }))
+  }
+</script>
+</head>
+<body>
+<div id="panes"></div>
+<div id="boot">正在打开…</div>
+<script type="module" src="./reader-bridge.js"></script>
+</body>
+</html>
