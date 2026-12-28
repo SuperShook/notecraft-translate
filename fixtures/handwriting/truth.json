@@ -1,0 +1,123 @@
+{
+  "note": "合成手写样本真值。不代表真人手写识别率，仅用于回归判卷。",
+  "dpi": 200,
+  "image": {
+    "width": 1654,
+    "height": 400
+  },
+  "tiers": {
+    "easy": {
+      "desc": "工整，无变形",
+      "cases": [
+        {
+          "file": "e1_kai_zh.png",
+          "text": "今天天气很好我们去公园散步吧",
+          "lang": "zh",
+          "font": "simkai"
+        },
+        {
+          "file": "e2_kai_zh2.png",
+          "text": "会议记录明天下午三点开始",
+          "lang": "zh",
+          "font": "simkai"
+        },
+        {
+          "file": "e3_inkfree_en.png",
+          "text": "meeting notes tomorrow at three",
+          "lang": "en",
+          "font": "Inkfree"
+        },
+        {
+          "file": "e4_inkfree_en2.png",
+          "text": "buy milk and bread on the way home",
+          "lang": "en",
+          "font": "Inkfree"
+        },
+        {
+          "file": "e5_script_en.png",
+          "text": "remember to call John",
+          "lang": "en",
+          "font": "segoepr"
+        }
+      ]
+    },
+    "hard": {
+      "desc": "倾斜 3.5-4 度 + 逐字抖动",
+      "dir": "hard",
+      "cases": [
+        {
+          "file": "h1_kai_tilt.png",
+          "text": "今天的会议改到下午四点",
+          "lang": "zh",
+          "font": "simkai"
+        },
+        {
+          "file": "h2_ink_jitter.png",
+          "text": "call the dentist tomorrow",
+          "lang": "en",
+          "font": "Inkfree"
+        },
+        {
+          "file": "h3_script_big.png",
+          "text": "finish the report by friday",
+          "lang": "en",
+          "font": "segoepr"
+        },
+        {
+          "file": "h4_kai_small.png",
+          "text": "笔记：记得买牛奶和面包",
+          "lang": "zh",
+          "font": "simkai"
+        }
+      ]
+    },
+    "real": {
+      "desc": "强变形：正负5度旋转 + 笔压双描边 + 模糊 + 噪声",
+      "dir": "real",
+      "cases": [
+        {
+          "file": "r1.png",
+          "text": "明天上午九点开会请准时参加",
+          "lang": "zh"
+        },
+        {
+          "file": "r2.png",
+          "text": "send the file to my email",
+          "lang": "en"
+        },
+        {
+          "file": "r3.png",
+          "text": "这本书我已经看完了",
+          "lang": "zh"
+        },
+        {
+          "file": "r4.png",
+          "text": "dont forget the meeting",
+          "lang": "en"
+        }
+      ]
+    }
+  },
+  "measured_2026_11_14": {
+    "model": "PP-OCRv6_small",
+    "easy": {
+      "lines_exact": "5/5",
+      "char_acc": "100.0%",
+      "ms_per_page": 900
+    },
+    "hard": {
+      "lines_exact": "4/4",
+      "char_acc": "100.0%",
+      "ms_per_page": 1160
+    },
+    "real": {
+      "lines_exact": "3/4 (75%)",
+      "char_acc": "96.8%",
+      "ms_per_page": 1090,
+      "failures": [
+        "r2: send the file to my email -> sind the fie tomy email (e认成i, 空格丢失)",
+        "r4: dont forget the meeting -> dontforgetthemeeting (空格全丢)"
+      ]
+    }
+  }
+}

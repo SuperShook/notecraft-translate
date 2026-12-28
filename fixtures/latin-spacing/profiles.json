@@ -1,0 +1,65 @@
+{
+  "dpi": 200,
+  "rows": [
+    {
+      "text": "Minimum width improves reading without moving the baseline",
+      "bbox_px": [
+        97.22222222222223,
+        125.0,
+        1083.4833333889644,
+        175.0
+      ],
+      "expected": "serif"
+    },
+    {
+      "text": "Wide words and thin letters need different advances in print",
+      "bbox_px": [
+        97.22222222222223,
+        263.8888888888889,
+        1029.2722248368793,
+        313.8888888888889
+      ],
+      "expected": "serif"
+    },
+    {
+      "text": "The model should preserve every explicit space and punctuation",
+      "bbox_px": [
+        97.22222222222223,
+        486.1111111111111,
+        1206.0611046022839,
+        536.1111111111111
+      ],
+      "expected": "sans"
+    },
+    {
+      "text": "Layout analysis describes page number mapping and footnotes",
+      "bbox_px": [
+        97.22222222222223,
+        625.0,
+        1188.833326101303,
+        675.0
+      ],
+      "expected": "sans"
+    },
+    {
+      "text": "This line checks narrow i and l among many wider m and w glyphs",
+      "bbox_px": [
+        97.22222222222223,
+        847.2222222222222,
+        1567.222280634774,
+        897.2222222222222
+      ],
+      "expected": null
+    },
+    {
+      "text": "Fixed width text must remain fixed width when measured",
+      "bbox_px": [
+        97.22222222222223,
+        986.1111111111111,
+        1357.2222722901238,
+        1036.111111111111
+      ],
+      "expected": null
+    }
+  ]
+}

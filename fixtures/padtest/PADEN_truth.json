@@ -1,0 +1,93 @@
+{
+ "book": "PADEN",
+ "dpi": 200,
+ "width": 1654,
+ "height": 2339,
+ "font": "arial.ttf",
+ "size": 40,
+ "pages": [
+  {
+   "index": 0,
+   "blocks": [
+    {
+     "kind": "body",
+     "text": "",
+     "lines": [
+      {
+       "text": "The generalization ability of a model depends on training data distribution",
+       "bbox": [
+        130,
+        188,
+        1415,
+        225
+       ]
+      },
+      {
+       "text": "Layout analysis describes page number mapping and footnote segmentation",
+       "bbox": [
+        130,
+        262,
+        1472,
+        299
+       ]
+      },
+      {
+       "text": "Reading order verifies line breaks around images and column detection",
+       "bbox": [
+        130,
+        336,
+        1382,
+        373
+       ]
+      },
+      {
+       "text": "This chapter discusses the minimal granularity of text layer objects",
+       "bbox": [
+        130,
+        410,
+        1297,
+        447
+       ]
+      },
+      {
+       "text": "Regression scripts cover mixed script boundaries and scaling matrix fixes",
+       "bbox": [
+        130,
+        484,
+        1419,
+        521
+       ]
+      },
+      {
+       "text": "Recognition fixes a zero pixel tolerance and checks every page carefully",
+       "bbox": [
+        130,
+        558,
+        1399,
+        595
+       ]
+      },
+      {
+       "text": "The parser restores zero pixel tolerance without any further splitting",
+       "bbox": [
+        130,
+        632,
+        1313,
+        669
+       ]
+      },
+      {
+       "text": "Two column layout exposes mixed script boundaries and matrix corrections",
+       "bbox": [
+        130,
+        706,
+        1451,
+        743
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

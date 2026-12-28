@@ -1,0 +1,1554 @@
+{
+  "book": "CJK",
+  "dpi": 200,
+  "page_size_pt": [
+    650,
+    400
+  ],
+  "latin_font": "cour",
+  "latin_font_scale": 1.0,
+  "cjk_font_sha256": "876af2cd4854644e7f3e7feb2f688997fdb3343c6df6693611209c9dfb47ccec",
+  "scan_sha256": "a06fcfe92077c8533bc81f30da07f9bef5d55752e67f0096ddbd495929ec8497",
+  "truth_kind": "printed origins, not ink edges",
+  "lines": [
+    {
+      "text": "酶，及下游的用于修复、凋亡、检验点激活的蛋白机制。",
+      "x": [
+        35.0,
+        49.0,
+        63.0,
+        77.0,
+        91.0,
+        105.0,
+        119.0,
+        133.0,
+        147.0,
+        161.0,
+        175.0,
+        189.0,
+        203.0,
+        217.0,
+        231.0,
+        245.0,
+        259.0,
+        273.0,
+        287.0,
+        301.0,
+        315.0,
+        329.0,
+        343.0,
+        357.0,
+        371.0
+      ],
+      "chars": [
+        {
+          "c": "酶",
+          "origin_pt": [
+            35.0,
+            55.0
+          ],
+          "advance_pt": 14.0,
+          "font_size_pt": 14.0
+        },
+        {
+          "c": "，",
+          "origin_pt": [
+            49.0,
+            55.0
+          ],
+          "advance_pt": 14.0,
+          "font_size_pt": 14.0
+        },
+        {
+          "c": "及",
+          "origin_pt": [
+            63.0,
+            55.0
+          ],
+          "advance_pt": 14.0,
+          "font_size_pt": 14.0
+        },
+        {
+          "c": "下",
+          "origin_pt": [
+            77.0,
+            55.0
+          ],
+          "advance_pt": 14.0,
+          "font_size_pt": 14.0
+        },
+        {
+          "c": "游",
+          "origin_pt": [
+            91.0,
+            55.0
+          ],
+          "advance_pt": 14.0,
+          "font_size_pt": 14.0
+        },
+        {
+          "c": "的",
+          "origin_pt": [
+            105.0,
+            55.0
+          ],
+          "advance_pt": 14.0,
+          "font_size_pt": 14.0
+        },
+        {
+          "c": "用",
+          "origin_pt": [
+            119.0,
+            55.0
+          ],
+          "advance_pt": 14.0,
+          "font_size_pt": 14.0
+        },
+        {
+          "c": "于",
+          "origin_pt": [
+            133.0,
+            55.0
+          ],
+          "advance_pt": 14.0,
+          "font_size_pt": 14.0
+        },
+        {
+          "c": "修",
+          "origin_pt": [
+            147.0,
+            55.0
+          ],
+          "advance_pt": 14.0,
+          "font_size_pt": 14.0
+        },
+        {
+          "c": "复",
+          "origin_pt": [
+            161.0,
+            55.0
+          ],
+          "advance_pt": 14.0,
+          "font_size_pt": 14.0
+        },
+        {
+          "c": "、",
+          "origin_pt": [
+            175.0,
+            55.0
+          ],
+          "advance_pt": 14.0,
+          "font_size_pt": 14.0
+        },
+        {
+          "c": "凋",
+          "origin_pt": [
+            189.0,
+            55.0
+          ],
+          "advance_pt": 14.0,
+          "font_size_pt": 14.0
+        },
+        {
+          "c": "亡",
+          "origin_pt": [
+            203.0,
+            55.0
+          ],
+          "advance_pt": 14.0,
+          "font_size_pt": 14.0
+        },
+        {
+          "c": "、",
+          "origin_pt": [
+            217.0,
+            55.0
+          ],
+          "advance_pt": 14.0,
+          "font_size_pt": 14.0
+        },
+        {
+          "c": "检",
+          "origin_pt": [
+            231.0,
+            55.0
+          ],
+          "advance_pt": 14.0,
+          "font_size_pt": 14.0
+        },
+        {
+          "c": "验",
+          "origin_pt": [
+            245.0,
+            55.0
+          ],
+          "advance_pt": 14.0,
+          "font_size_pt": 14.0
+        },
+        {
+          "c": "点",
+          "origin_pt": [
+            259.0,
+            55.0
+          ],
+          "advance_pt": 14.0,
+          "font_size_pt": 14.0
+        },
+        {
+          "c": "激",
+          "origin_pt": [
+            273.0,
+            55.0
+          ],
+          "advance_pt": 14.0,
+          "font_size_pt": 14.0
+        },
+        {
+          "c": "活",
+          "origin_pt": [
+            287.0,
+            55.0
+          ],
+          "advance_pt": 14.0,
+          "font_size_pt": 14.0
+        },
+        {
+          "c": "的",
+          "origin_pt": [
+            301.0,
+            55.0
+          ],
+          "advance_pt": 14.0,
+          "font_size_pt": 14.0
+        },
+        {
+          "c": "蛋",
+          "origin_pt": [
+            315.0,
+            55.0
+          ],
+          "advance_pt": 14.0,
+          "font_size_pt": 14.0
+        },
+        {
+          "c": "白",
+          "origin_pt": [
+            329.0,
+            55.0
+          ],
+          "advance_pt": 14.0,
+          "font_size_pt": 14.0
+        },
+        {
+          "c": "机",
+          "origin_pt": [
+            343.0,
+            55.0
+          ],
+          "advance_pt": 14.0,
+          "font_size_pt": 14.0
+        },
+        {
+          "c": "制",
+          "origin_pt": [
+            357.0,
+            55.0
+          ],
+          "advance_pt": 14.0,
+          "font_size_pt": 14.0
+        },
+        {
+          "c": "。",
+          "origin_pt": [
+            371.0,
+            55.0
+          ],
+          "advance_pt": 14.0,
+          "font_size_pt": 14.0
+        }
+      ]
+    },
+    {
+      "text": "损伤应答的一系列过程，由蛋白激酶参与调节。",
+      "x": [
+        35.0,
+        49.0,
+        63.0,
+        77.0,
+        91.0,
+        105.0,
+        119.0,
+        133.0,
+        147.0,
+        161.0,
+        175.0,
+        189.0,
+        203.0,
+        217.0,
+        231.0,
+        245.0,
+        259.0,
+        273.0,
+        287.0,
+        301.0,
+        315.0
+      ],
+      "chars": [
+        {
+          "c": "损",
+          "origin_pt": [
+            35.0,
+            100.0
+          ],
+          "advance_pt": 14.0,
+          "font_size_pt": 14.0
+        },
+        {
+          "c": "伤",
+          "origin_pt": [
+            49.0,
+            100.0
+          ],
+          "advance_pt": 14.0,
+          "font_size_pt": 14.0
+        },
+        {
+          "c": "应",
+          "origin_pt": [
+            63.0,
+            100.0
+          ],
+          "advance_pt": 14.0,
+          "font_size_pt": 14.0
+        },
+        {
+          "c": "答",
+          "origin_pt": [
+            77.0,
+            100.0
+          ],
+          "advance_pt": 14.0,
+          "font_size_pt": 14.0
+        },
+        {
+          "c": "的",
+          "origin_pt": [
+            91.0,
+            100.0
+          ],
+          "advance_pt": 14.0,
+          "font_size_pt": 14.0
+        },
+        {
+          "c": "一",
+          "origin_pt": [
+            105.0,
+            100.0
+          ],
+          "advance_pt": 14.0,
+          "font_size_pt": 14.0
+        },
+        {
+          "c": "系",
+          "origin_pt": [
+            119.0,
+            100.0
+          ],
+          "advance_pt": 14.0,
+          "font_size_pt": 14.0
+        },
+        {
+          "c": "列",
+          "origin_pt": [
+            133.0,
+            100.0
+          ],
+          "advance_pt": 14.0,
+          "font_size_pt": 14.0
+        },
+        {
+          "c": "过",
+          "origin_pt": [
+            147.0,
+            100.0
+          ],
+          "advance_pt": 14.0,
+          "font_size_pt": 14.0
+        },
+        {
+          "c": "程",
+          "origin_pt": [
+            161.0,
+            100.0
+          ],
+          "advance_pt": 14.0,
+          "font_size_pt": 14.0
+        },
+        {
+          "c": "，",
+          "origin_pt": [
+            175.0,
+            100.0
+          ],
+          "advance_pt": 14.0,
+          "font_size_pt": 14.0
+        },
+        {
+          "c": "由",
+          "origin_pt": [
+            189.0,
+            100.0
+          ],
+          "advance_pt": 14.0,
+          "font_size_pt": 14.0
+        },
+        {
+          "c": "蛋",
+          "origin_pt": [
+            203.0,
+            100.0
+          ],
+          "advance_pt": 14.0,
+          "font_size_pt": 14.0
+        },
+        {
+          "c": "白",
+          "origin_pt": [
+            217.0,
+            100.0
+          ],
+          "advance_pt": 14.0,
+          "font_size_pt": 14.0
+        },
+        {
+          "c": "激",
+          "origin_pt": [
+            231.0,
+            100.0
+          ],
+          "advance_pt": 14.0,
+          "font_size_pt": 14.0
+        },
+        {
+          "c": "酶",
+          "origin_pt": [
+            245.0,
+            100.0
+          ],
+          "advance_pt": 14.0,
+          "font_size_pt": 14.0
+        },
+        {
+          "c": "参",
+          "origin_pt": [
+            259.0,
+            100.0
+          ],
+          "advance_pt": 14.0,
+          "font_size_pt": 14.0
+        },
+        {
+          "c": "与",
+          "origin_pt": [
+            273.0,
+            100.0
+          ],
+          "advance_pt": 14.0,
+          "font_size_pt": 14.0
+        },
+        {
+          "c": "调",
+          "origin_pt": [
+            287.0,
+            100.0
+          ],
+          "advance_pt": 14.0,
+          "font_size_pt": 14.0
+        },
+        {
+          "c": "节",
+          "origin_pt": [
+            301.0,
+            100.0
+          ],
+          "advance_pt": 14.0,
+          "font_size_pt": 14.0
+        },
+        {
+          "c": "。",
+          "origin_pt": [
+            315.0,
+            100.0
+          ],
+          "advance_pt": 14.0,
+          "font_size_pt": 14.0
+        }
+      ]
+    },
+    {
+      "text": "磷酸化的效应，涉及修复及细胞周期。",
+      "x": [
+        35.0,
+        49.0,
+        63.0,
+        77.0,
+        91.0,
+        105.0,
+        119.0,
+        133.0,
+        147.0,
+        161.0,
+        175.0,
+        189.0,
+        203.0,
+        217.0,
+        231.0,
+        245.0,
+        259.0
+      ],
+      "chars": [
+        {
+          "c": "磷",
+          "origin_pt": [
+            35.0,
+            145.0
+          ],
+          "advance_pt": 14.0,
+          "font_size_pt": 14.0
+        },
+        {
+          "c": "酸",
+          "origin_pt": [
+            49.0,
+            145.0
+          ],
+          "advance_pt": 14.0,
+          "font_size_pt": 14.0
+        },
+        {
+          "c": "化",
+          "origin_pt": [
+            63.0,
+            145.0
+          ],
+          "advance_pt": 14.0,
+          "font_size_pt": 14.0
+        },
+        {
+          "c": "的",
+          "origin_pt": [
+            77.0,
+            145.0
+          ],
+          "advance_pt": 14.0,
+          "font_size_pt": 14.0
+        },
+        {
+          "c": "效",
+          "origin_pt": [
+            91.0,
+            145.0
+          ],
+          "advance_pt": 14.0,
+          "font_size_pt": 14.0
+        },
+        {
+          "c": "应",
+          "origin_pt": [
+            105.0,
+            145.0
+          ],
+          "advance_pt": 14.0,
+          "font_size_pt": 14.0
+        },
+        {
+          "c": "，",
+          "origin_pt": [
+            119.0,
+            145.0
+          ],
+          "advance_pt": 14.0,
+          "font_size_pt": 14.0
+        },
+        {
+          "c": "涉",
+          "origin_pt": [
+            133.0,
+            145.0
+          ],
+          "advance_pt": 14.0,
+          "font_size_pt": 14.0
+        },
+        {
+          "c": "及",
+          "origin_pt": [
+            147.0,
+            145.0
+          ],
+          "advance_pt": 14.0,
+          "font_size_pt": 14.0
+        },
+        {
+          "c": "修",
+          "origin_pt": [
+            161.0,
+            145.0
+          ],
+          "advance_pt": 14.0,
+          "font_size_pt": 14.0
+        },
+        {
+          "c": "复",
+          "origin_pt": [
+            175.0,
+            145.0
+          ],
+          "advance_pt": 14.0,
+          "font_size_pt": 14.0
+        },
+        {
+          "c": "及",
+          "origin_pt": [
+            189.0,
+            145.0
+          ],
+          "advance_pt": 14.0,
+          "font_size_pt": 14.0
+        },
+        {
+          "c": "细",
+          "origin_pt": [
+            203.0,
+            145.0
+          ],
+          "advance_pt": 14.0,
+          "font_size_pt": 14.0
+        },
+        {
+          "c": "胞",
+          "origin_pt": [
+            217.0,
+            145.0
+          ],
+          "advance_pt": 14.0,
+          "font_size_pt": 14.0
+        },
+        {
+          "c": "周",
+          "origin_pt": [
+            231.0,
+            145.0
+          ],
+          "advance_pt": 14.0,
+          "font_size_pt": 14.0
+        },
+        {
+          "c": "期",
+          "origin_pt": [
+            245.0,
+            145.0
+          ],
+          "advance_pt": 14.0,
+          "font_size_pt": 14.0
+        },
+        {
+          "c": "。",
+          "origin_pt": [
+            259.0,
+            145.0
+          ],
+          "advance_pt": 14.0,
+          "font_size_pt": 14.0
+        }
+      ]
+    },
+    {
+      "text": "中文标点和汉字的墨迹宽度，并不等于排版步长。",
+      "x": [
+        35.0,
+        49.0,
+        63.0,
+        77.0,
+        91.0,
+        105.0,
+        119.0,
+        133.0,
+        147.0,
+        161.0,
+        175.0,
+        189.0,
+        203.0,
+        217.0,
+        231.0,
+        245.0,
+        259.0,
+        273.0,
+        287.0,
+        301.0,
+        315.0,
+        329.0
+      ],
+      "chars": [
+        {
+          "c": "中",
+          "origin_pt": [
+            35.0,
+            190.0
+          ],
+          "advance_pt": 14.0,
+          "font_size_pt": 14.0
+        },
+        {
+          "c": "文",
+          "origin_pt": [
+            49.0,
+            190.0
+          ],
+          "advance_pt": 14.0,
+          "font_size_pt": 14.0
+        },
+        {
+          "c": "标",
+          "origin_pt": [
+            63.0,
+            190.0
+          ],
+          "advance_pt": 14.0,
+          "font_size_pt": 14.0
+        },
+        {
+          "c": "点",
+          "origin_pt": [
+            77.0,
+            190.0
+          ],
+          "advance_pt": 14.0,
+          "font_size_pt": 14.0
+        },
+        {
+          "c": "和",
+          "origin_pt": [
+            91.0,
+            190.0
+          ],
+          "advance_pt": 14.0,
+          "font_size_pt": 14.0
+        },
+        {
+          "c": "汉",
+          "origin_pt": [
+            105.0,
+            190.0
+          ],
+          "advance_pt": 14.0,
+          "font_size_pt": 14.0
+        },
+        {
+          "c": "字",
+          "origin_pt": [
+            119.0,
+            190.0
+          ],
+          "advance_pt": 14.0,
+          "font_size_pt": 14.0
+        },
+        {
+          "c": "的",
+          "origin_pt": [
+            133.0,
+            190.0
+          ],
+          "advance_pt": 14.0,
+          "font_size_pt": 14.0
+        },
+        {
+          "c": "墨",
+          "origin_pt": [
+            147.0,
+            190.0
+          ],
+          "advance_pt": 14.0,
+          "font_size_pt": 14.0
+        },
+        {
+          "c": "迹",
+          "origin_pt": [
+            161.0,
+            190.0
+          ],
+          "advance_pt": 14.0,
+          "font_size_pt": 14.0
+        },
+        {
+          "c": "宽",
+          "origin_pt": [
+            175.0,
+            190.0
+          ],
+          "advance_pt": 14.0,
+          "font_size_pt": 14.0
+        },
+        {
+          "c": "度",
+          "origin_pt": [
+            189.0,
+            190.0
+          ],
+          "advance_pt": 14.0,
+          "font_size_pt": 14.0
+        },
+        {
+          "c": "，",
+          "origin_pt": [
+            203.0,
+            190.0
+          ],
+          "advance_pt": 14.0,
+          "font_size_pt": 14.0
+        },
+        {
+          "c": "并",
+          "origin_pt": [
+            217.0,
+            190.0
+          ],
+          "advance_pt": 14.0,
+          "font_size_pt": 14.0
+        },
+        {
+          "c": "不",
+          "origin_pt": [
+            231.0,
+            190.0
+          ],
+          "advance_pt": 14.0,
+          "font_size_pt": 14.0
+        },
+        {
+          "c": "等",
+          "origin_pt": [
+            245.0,
+            190.0
+          ],
+          "advance_pt": 14.0,
+          "font_size_pt": 14.0
+        },
+        {
+          "c": "于",
+          "origin_pt": [
+            259.0,
+            190.0
+          ],
+          "advance_pt": 14.0,
+          "font_size_pt": 14.0
+        },
+        {
+          "c": "排",
+          "origin_pt": [
+            273.0,
+            190.0
+          ],
+          "advance_pt": 14.0,
+          "font_size_pt": 14.0
+        },
+        {
+          "c": "版",
+          "origin_pt": [
+            287.0,
+            190.0
+          ],
+          "advance_pt": 14.0,
+          "font_size_pt": 14.0
+        },
+        {
+          "c": "步",
+          "origin_pt": [
+            301.0,
+            190.0
+          ],
+          "advance_pt": 14.0,
+          "font_size_pt": 14.0
+        },
+        {
+          "c": "长",
+          "origin_pt": [
+            315.0,
+            190.0
+          ],
+          "advance_pt": 14.0,
+          "font_size_pt": 14.0
+        },
+        {
+          "c": "。",
+          "origin_pt": [
+            329.0,
+            190.0
+          ],
+          "advance_pt": 14.0,
+          "font_size_pt": 14.0
+        }
+      ]
+    },
+    {
+      "text": "检测基因表达，比较不同细胞的变化。",
+      "x": [
+        35.0,
+        49.0,
+        63.0,
+        77.0,
+        91.0,
+        105.0,
+        119.0,
+        133.0,
+        147.0,
+        161.0,
+        175.0,
+        189.0,
+        203.0,
+        217.0,
+        231.0,
+        245.0,
+        259.0
+      ],
+      "chars": [
+        {
+          "c": "检",
+          "origin_pt": [
+            35.0,
+            235.0
+          ],
+          "advance_pt": 14.0,
+          "font_size_pt": 14.0
+        },
+        {
+          "c": "测",
+          "origin_pt": [
+            49.0,
+            235.0
+          ],
+          "advance_pt": 14.0,
+          "font_size_pt": 14.0
+        },
+        {
+          "c": "基",
+          "origin_pt": [
+            63.0,
+            235.0
+          ],
+          "advance_pt": 14.0,
+          "font_size_pt": 14.0
+        },
+        {
+          "c": "因",
+          "origin_pt": [
+            77.0,
+            235.0
+          ],
+          "advance_pt": 14.0,
+          "font_size_pt": 14.0
+        },
+        {
+          "c": "表",
+          "origin_pt": [
+            91.0,
+            235.0
+          ],
+          "advance_pt": 14.0,
+          "font_size_pt": 14.0
+        },
+        {
+          "c": "达",
+          "origin_pt": [
+            105.0,
+            235.0
+          ],
+          "advance_pt": 14.0,
+          "font_size_pt": 14.0
+        },
+        {
+          "c": "，",
+          "origin_pt": [
+            119.0,
+            235.0
+          ],
+          "advance_pt": 14.0,
+          "font_size_pt": 14.0
+        },
+        {
+          "c": "比",
+          "origin_pt": [
+            133.0,
+            235.0
+          ],
+          "advance_pt": 14.0,
+          "font_size_pt": 14.0
+        },
+        {
+          "c": "较",
+          "origin_pt": [
+            147.0,
+            235.0
+          ],
+          "advance_pt": 14.0,
+          "font_size_pt": 14.0
+        },
+        {
+          "c": "不",
+          "origin_pt": [
+            161.0,
+            235.0
+          ],
+          "advance_pt": 14.0,
+          "font_size_pt": 14.0
+        },
+        {
+          "c": "同",
+          "origin_pt": [
+            175.0,
+            235.0
+          ],
+          "advance_pt": 14.0,
+          "font_size_pt": 14.0
+        },
+        {
+          "c": "细",
+          "origin_pt": [
+            189.0,
+            235.0
+          ],
+          "advance_pt": 14.0,
+          "font_size_pt": 14.0
+        },
+        {
+          "c": "胞",
+          "origin_pt": [
+            203.0,
+            235.0
+          ],
+          "advance_pt": 14.0,
+          "font_size_pt": 14.0
+        },
+        {
+          "c": "的",
+          "origin_pt": [
+            217.0,
+            235.0
+          ],
+          "advance_pt": 14.0,
+          "font_size_pt": 14.0
+        },
+        {
+          "c": "变",
+          "origin_pt": [
+            231.0,
+            235.0
+          ],
+          "advance_pt": 14.0,
+          "font_size_pt": 14.0
+        },
+        {
+          "c": "化",
+          "origin_pt": [
+            245.0,
+            235.0
+          ],
+          "advance_pt": 14.0,
+          "font_size_pt": 14.0
+        },
+        {
+          "c": "。",
+          "origin_pt": [
+            259.0,
+            235.0
+          ],
+          "advance_pt": 14.0,
+          "font_size_pt": 14.0
+        }
+      ]
+    },
+    {
+      "text": "全角ＤＮＡ、ＡＴＭ及中文标点，保持原来的字符宽度。",
+      "x": [
+        35.0,
+        49.0,
+        63.0,
+        77.0,
+        91.0,
+        105.0,
+        119.0,
+        133.0,
+        147.0,
+        161.0,
+        175.0,
+        189.0,
+        203.0,
+        217.0,
+        231.0,
+        245.0,
+        259.0,
+        273.0,
+        287.0,
+        301.0,
+        315.0,
+        329.0,
+        343.0,
+        357.0,
+        371.0
+      ],
+      "chars": [
+        {
+          "c": "全",
+          "origin_pt": [
+            35.0,
+            280.0
+          ],
+          "advance_pt": 14.0,
+          "font_size_pt": 14.0
+        },
+        {
+          "c": "角",
+          "origin_pt": [
+            49.0,
+            280.0
+          ],
+          "advance_pt": 14.0,
+          "font_size_pt": 14.0
+        },
+        {
+          "c": "Ｄ",
+          "origin_pt": [
+            63.0,
+            280.0
+          ],
+          "advance_pt": 14.0,
+          "font_size_pt": 14.0
+        },
+        {
+          "c": "Ｎ",
+          "origin_pt": [
+            77.0,
+            280.0
+          ],
+          "advance_pt": 14.0,
+          "font_size_pt": 14.0
+        },
+        {
+          "c": "Ａ",
+          "origin_pt": [
+            91.0,
+            280.0
+          ],
+          "advance_pt": 14.0,
+          "font_size_pt": 14.0
+        },
+        {
+          "c": "、",
+          "origin_pt": [
+            105.0,
+            280.0
+          ],
+          "advance_pt": 14.0,
+          "font_size_pt": 14.0
+        },
+        {
+          "c": "Ａ",
+          "origin_pt": [
+            119.0,
+            280.0
+          ],
+          "advance_pt": 14.0,
+          "font_size_pt": 14.0
+        },
+        {
+          "c": "Ｔ",
+          "origin_pt": [
+            133.0,
+            280.0
+          ],
+          "advance_pt": 14.0,
+          "font_size_pt": 14.0
+        },
+        {
+          "c": "Ｍ",
+          "origin_pt": [
+            147.0,
+            280.0
+          ],
+          "advance_pt": 14.0,
+          "font_size_pt": 14.0
+        },
+        {
+          "c": "及",
+          "origin_pt": [
+            161.0,
+            280.0
+          ],
+          "advance_pt": 14.0,
+          "font_size_pt": 14.0
+        },
+        {
+          "c": "中",
+          "origin_pt": [
+            175.0,
+            280.0
+          ],
+          "advance_pt": 14.0,
+          "font_size_pt": 14.0
+        },
+        {
+          "c": "文",
+          "origin_pt": [
+            189.0,
+            280.0
+          ],
+          "advance_pt": 14.0,
+          "font_size_pt": 14.0
+        },
+        {
+          "c": "标",
+          "origin_pt": [
+            203.0,
+            280.0
+          ],
+          "advance_pt": 14.0,
+          "font_size_pt": 14.0
+        },
+        {
+          "c": "点",
+          "origin_pt": [
+            217.0,
+            280.0
+          ],
+          "advance_pt": 14.0,
+          "font_size_pt": 14.0
+        },
+        {
+          "c": "，",
+          "origin_pt": [
+            231.0,
+            280.0
+          ],
+          "advance_pt": 14.0,
+          "font_size_pt": 14.0
+        },
+        {
+          "c": "保",
+          "origin_pt": [
+            245.0,
+            280.0
+          ],
+          "advance_pt": 14.0,
+          "font_size_pt": 14.0
+        },
+        {
+          "c": "持",
+          "origin_pt": [
+            259.0,
+            280.0
+          ],
+          "advance_pt": 14.0,
+          "font_size_pt": 14.0
+        },
+        {
+          "c": "原",
+          "origin_pt": [
+            273.0,
+            280.0
+          ],
+          "advance_pt": 14.0,
+          "font_size_pt": 14.0
+        },
+        {
+          "c": "来",
+          "origin_pt": [
+            287.0,
+            280.0
+          ],
+          "advance_pt": 14.0,
+          "font_size_pt": 14.0
+        },
+        {
+          "c": "的",
+          "origin_pt": [
+            301.0,
+            280.0
+          ],
+          "advance_pt": 14.0,
+          "font_size_pt": 14.0
+        },
+        {
+          "c": "字",
+          "origin_pt": [
+            315.0,
+            280.0
+          ],
+          "advance_pt": 14.0,
+          "font_size_pt": 14.0
+        },
+        {
+          "c": "符",
+          "origin_pt": [
+            329.0,
+            280.0
+          ],
+          "advance_pt": 14.0,
+          "font_size_pt": 14.0
+        },
+        {
+          "c": "宽",
+          "origin_pt": [
+            343.0,
+            280.0
+          ],
+          "advance_pt": 14.0,
+          "font_size_pt": 14.0
+        },
+        {
+          "c": "度",
+          "origin_pt": [
+            357.0,
+            280.0
+          ],
+          "advance_pt": 14.0,
+          "font_size_pt": 14.0
+        },
+        {
+          "c": "。",
+          "origin_pt": [
+            371.0,
+            280.0
+          ],
+          "advance_pt": 14.0,
+          "font_size_pt": 14.0
+        }
+      ]
+    },
+    {
+      "text": "正常排版的留白：括号（修复）及百分比５０％。",
+      "x": [
+        35.0,
+        49.0,
+        63.0,
+        77.0,
+        91.0,
+        105.0,
+        119.0,
+        133.0,
+        147.0,
+        161.0,
+        175.0,
+        189.0,
+        203.0,
+        217.0,
+        231.0,
+        245.0,
+        259.0,
+        273.0,
+        287.0,
+        301.0,
+        315.0,
+        329.0
+      ],
+      "chars": [
+        {
+          "c": "正",
+          "origin_pt": [
+            35.0,
+            325.0
+          ],
+          "advance_pt": 14.0,
+          "font_size_pt": 14.0
+        },
+        {
+          "c": "常",
+          "origin_pt": [
+            49.0,
+            325.0
+          ],
+          "advance_pt": 14.0,
+          "font_size_pt": 14.0
+        },
+        {
+          "c": "排",
+          "origin_pt": [
+            63.0,
+            325.0
+          ],
+          "advance_pt": 14.0,
+          "font_size_pt": 14.0
+        },
+        {
+          "c": "版",
+          "origin_pt": [
+            77.0,
+            325.0
+          ],
+          "advance_pt": 14.0,
+          "font_size_pt": 14.0
+        },
+        {
+          "c": "的",
+          "origin_pt": [
+            91.0,
+            325.0
+          ],
+          "advance_pt": 14.0,
+          "font_size_pt": 14.0
+        },
+        {
+          "c": "留",
+          "origin_pt": [
+            105.0,
+            325.0
+          ],
+          "advance_pt": 14.0,
+          "font_size_pt": 14.0
+        },
+        {
+          "c": "白",
+          "origin_pt": [
+            119.0,
+            325.0
+          ],
+          "advance_pt": 14.0,
+          "font_size_pt": 14.0
+        },
+        {
+          "c": "：",
+          "origin_pt": [
+            133.0,
+            325.0
+          ],
+          "advance_pt": 14.0,
+          "font_size_pt": 14.0
+        },
+        {
+          "c": "括",
+          "origin_pt": [
+            147.0,
+            325.0
+          ],
+          "advance_pt": 14.0,
+          "font_size_pt": 14.0
+        },
+        {
+          "c": "号",
+          "origin_pt": [
+            161.0,
+            325.0
+          ],
+          "advance_pt": 14.0,
+          "font_size_pt": 14.0
+        },
+        {
+          "c": "（",
+          "origin_pt": [
+            175.0,
+            325.0
+          ],
+          "advance_pt": 14.0,
+          "font_size_pt": 14.0
+        },
+        {
+          "c": "修",
+          "origin_pt": [
+            189.0,
+            325.0
+          ],
+          "advance_pt": 14.0,
+          "font_size_pt": 14.0
+        },
+        {
+          "c": "复",
+          "origin_pt": [
+            203.0,
+            325.0
+          ],
+          "advance_pt": 14.0,
+          "font_size_pt": 14.0
+        },
+        {
+          "c": "）",
+          "origin_pt": [
+            217.0,
+            325.0
+          ],
+          "advance_pt": 14.0,
+          "font_size_pt": 14.0
+        },
+        {
+          "c": "及",
+          "origin_pt": [
+            231.0,
+            325.0
+          ],
+          "advance_pt": 14.0,
+          "font_size_pt": 14.0
+        },
+        {
+          "c": "百",
+          "origin_pt": [
+            245.0,
+            325.0
+          ],
+          "advance_pt": 14.0,
+          "font_size_pt": 14.0
+        },
+        {
+          "c": "分",
+          "origin_pt": [
+            259.0,
+            325.0
+          ],
+          "advance_pt": 14.0,
+          "font_size_pt": 14.0
+        },
+        {
+          "c": "比",
+          "origin_pt": [
+            273.0,
+            325.0
+          ],
+          "advance_pt": 14.0,
+          "font_size_pt": 14.0
+        },
+        {
+          "c": "５",
+          "origin_pt": [
+            287.0,
+            325.0
+          ],
+          "advance_pt": 14.0,
+          "font_size_pt": 14.0
+        },
+        {
+          "c": "０",
+          "origin_pt": [
+            301.0,
+            325.0
+          ],
+          "advance_pt": 14.0,
+          "font_size_pt": 14.0
+        },
+        {
+          "c": "％",
+          "origin_pt": [
+            315.0,
+            325.0
+          ],
+          "advance_pt": 14.0,
+          "font_size_pt": 14.0
+        },
+        {
+          "c": "。",
+          "origin_pt": [
+            329.0,
+            325.0
+          ],
+          "advance_pt": 14.0,
+          "font_size_pt": 14.0
+        }
+      ]
+    }
+  ]
+}
