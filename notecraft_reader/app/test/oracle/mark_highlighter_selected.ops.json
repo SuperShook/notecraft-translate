@@ -1,0 +1,8 @@
+[
+  "drawRRect(RR(R(40.00,30.00,260.00,48.00),r=2.00),P(color=59ffc107,stroke=0.00,style=fill,blur=false))",
+  "drawRect(R(39.00,29.00,261.00,49.00),P(color=d92196f3,stroke=1.50,style=stroke,blur=false))",
+  "drawRRect(RR(R(40.00,52.00,220.00,70.00),r=2.00),P(color=59ffc107,stroke=0.00,style=fill,blur=false))",
+  "drawRect(R(39.00,51.00,221.00,71.00),P(color=d92196f3,stroke=1.50,style=stroke,blur=false))",
+  "drawRRect(RR(R(40.00,74.00,240.00,92.00),r=2.00),P(color=59ffc107,stroke=0.00,style=fill,blur=false))",
+  "drawRect(R(39.00,73.00,241.00,93.00),P(color=d92196f3,stroke=1.50,style=stroke,blur=false))"
+]
